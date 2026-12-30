@@ -1,0 +1,57 @@
+{
+  "file": "D-SC02.zip",
+  "bytes": 4959755,
+  "sha256": "76c5a012711fcde5876192981e485cf4aa4897d926d00aec9811a6df13fb4b86",
+  "members": {
+    "environment/data/dev_inputs.npz": {
+      "sha256": "8009218229256b8f20559c91068d6dced66f02e8c80756cdaeb7551f90bbc0aa",
+      "bytes": 980481,
+      "paths": [
+        "environment/data/dev_inputs.npz"
+      ]
+    },
+    "environment/data/dev_targets.npz": {
+      "sha256": "c42a438491511a37eded449ac26a9c8eac3bdd68d1d835eb720c1f7b993b98c7",
+      "bytes": 7045,
+      "paths": [
+        "environment/data/dev_targets.npz"
+      ]
+    },
+    "environment/data/provenance.json": {
+      "sha256": "2050a591080a91c07e9b8bd9606a3a9d755c0fd72dd6bb6375cc3cd0f6c90f20",
+      "bytes": 7865,
+      "paths": [
+        "environment/data/provenance.json"
+      ]
+    },
+    "environment/data/train.npz": {
+      "sha256": "ca8ba3bb73d6638d4375d66f85692c1ae7f7aec4a5accdb94e511f74cf710760",
+      "bytes": 2973704,
+      "paths": [
+        "environment/data/train.npz",
+        "tests/data/train.npz"
+      ]
+    },
+    "tests/data/final_inputs.npz": {
+      "sha256": "3ce0dcb8d998f8aa5af7e3f5897b47329f82162dcd94abac05dbbe131b9bb658",
+      "bytes": 986136,
+      "paths": [
+        "tests/data/final_inputs.npz"
+      ]
+    },
+    "tests/data/final_targets.npz": {
+      "sha256": "858923a884a3fbe4401a7c8713ff4438e359b3a097888d1fe7922b1af8601e49",
+      "bytes": 7018,
+      "paths": [
+        "tests/data/final_targets.npz"
+      ]
+    },
+    "tests/data/provenance.json": {
+      "sha256": "3ec05a15b6567e830daa199ee2975bd5d744d98732e42b1e7acd636993036b6c",
+      "bytes": 7902,
+      "paths": [
+        "tests/data/provenance.json"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1104 @@
+{
+  "dependencies": {
+    "numpy": "2.2.6",
+    "python": "3.12.3"
+  },
+  "fit_keys": [
+    "values",
+    "timestamps",
+    "offsets",
+    "windows"
+  ],
+  "group_mapping": {
+    "0": "realAWSCloudwatch",
+    "1": "realAdExchange",
+    "2": "realTraffic"
+  },
+  "inference": "Parent-only evaluation arrays, groups and annotations; numeric causal next-observation batches and opaque stream IDs only.",
+  "license_notice": "Original notices retained. Code/data license scopes remain distinct; no redistribution-clearance claim.",
+  "metric": "Mean within category of (mean first-alarm earliness over scored windows - 50*outside-window false alarms/max(1,outside points)), then equal mean of three categories. Higher is better. Not official NAB scoring.",
+  "nature": "Real observations and published NAB annotation windows; not physical change-point truth; no synthetic data.",
+  "probation": "floor(.15*stream_length); windows ending before probation excluded, overlapping starts clipped.",
+  "public_streams": {
+    "dev": [
+      {
+        "group": 0,
+        "index_windows": [
+          [
+            2490,
+            2726
+          ],
+          [
+            3091,
+            3327
+          ]
+        ],
+        "path_sort_sha256": "d0752bf902c9a0267347764957a1fe947f9165038b670a4fe2aa08843b5870a8",
+        "points": 4730,
+        "probation_points": 709,
+        "published_windows": [
+          [
+            "2014-03-10 09:06:00.000000",
+            "2014-03-11 04:46:00.000000"
+          ],
+          [
+            "2014-03-12 11:11:00.000000",
+            "2014-03-13 06:51:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            2490,
+            2726
+          ],
+          [
+            3091,
+            3327
+          ]
+        ],
+        "scored_window_count": 2,
+        "source_identity": {
+          "bytes": 120827,
+          "sha256": "c27ef93f582af63bf42e80d804764cbe64ae987620f3cfab5477d6ebb3c6157e"
+        },
+        "source_path": "data/realAWSCloudwatch/ec2_network_in_5abac7.csv",
+        "stream_index": 0
+      },
+      {
+        "group": 0,
+        "index_windows": [
+          [
+            3447,
+            3647
+          ],
+          [
+            3677,
+            3877
+          ]
+        ],
+        "path_sort_sha256": "da543e51be8dbf1d6e6be7a086d9817ee35577fa079532b90df4db8e11099292",
+        "points": 4032,
+        "probation_points": 604,
+        "published_windows": [
+          [
+            "2014-02-26 13:45:00.000000",
+            "2014-02-27 06:25:00.000000"
+          ],
+          [
+            "2014-02-27 08:55:00.000000",
+            "2014-02-28 01:35:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            3447,
+            3647
+          ],
+          [
+            3677,
+            3877
+          ]
+        ],
+        "scored_window_count": 2,
+        "source_identity": {
+          "bytes": 105367,
+          "sha256": "ab446fbd8b9f37507eb2fdb06315826d8daeef02e241133ce06e0ee571ba53d9"
+        },
+        "source_path": "data/realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv",
+        "stream_index": 1
+      },
+      {
+        "group": 0,
+        "index_windows": [
+          [
+            1765,
+            2167
+          ]
+        ],
+        "path_sort_sha256": "de5df9ec0d27fcb7d8d7f2db3831c3704b07e977a62f0621ce986dd7b0e4892a",
+        "points": 4032,
+        "probation_points": 604,
+        "published_windows": [
+          [
+            "2014-04-08 17:30:00.000000",
+            "2014-04-10 03:00:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            1765,
+            2167
+          ]
+        ],
+        "scored_window_count": 1,
+        "source_identity": {
+          "bytes": 106007,
+          "sha256": "90ceabd570b449241ee24ff8a116a793979b7671ce4490707311bfea0e0aae1f"
+        },
+        "source_path": "data/realAWSCloudwatch/ec2_cpu_utilization_77c1ca.csv",
+        "stream_index": 2
+      },
+      {
+        "group": 1,
+        "index_windows": [
+          [
+            271,
+            321
+          ],
+          [
+            413,
+            463
+          ],
+          [
+            952,
+            1002
+          ]
+        ],
+        "path_sort_sha256": "9980f638497d2e8a8dfcc084d9d079cd7750928e974a1520beb465090f1fe522",
+        "points": 1538,
+        "probation_points": 230,
+        "published_windows": [
+          [
+            "2011-07-13 09:15:01.000000",
+            "2011-07-15 11:15:01.000000"
+          ],
+          [
+            "2011-07-19 09:15:01.000000",
+            "2011-07-21 11:15:01.000000"
+          ],
+          [
+            "2011-08-12 07:15:01.000000",
+            "2011-08-14 13:15:01.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            271,
+            321
+          ],
+          [
+            413,
+            463
+          ],
+          [
+            952,
+            1002
+          ]
+        ],
+        "scored_window_count": 3,
+        "source_identity": {
+          "bytes": 55474,
+          "sha256": "e70b24dba107a2589657cb3feb9ca5605b4f3f7de49ff445f32f5991bc0bdbe5"
+        },
+        "source_path": "data/realAdExchange/exchange-3_cpc_results.csv",
+        "stream_index": 3
+      },
+      {
+        "group": 2,
+        "index_windows": [
+          [
+            303,
+            331
+          ],
+          [
+            740,
+            768
+          ],
+          [
+            909,
+            937
+          ],
+          [
+            945,
+            973
+          ]
+        ],
+        "path_sort_sha256": "7dd9f9da4c424e9a94657891e71cc562eba275d3f3a96c8fa899fcfffa6b4ba1",
+        "points": 1127,
+        "probation_points": 169,
+        "published_windows": [
+          [
+            "2015-09-11 15:34:00.000000",
+            "2015-09-11 17:54:00.000000"
+          ],
+          [
+            "2015-09-15 13:26:00.000000",
+            "2015-09-15 15:54:00.000000"
+          ],
+          [
+            "2015-09-16 13:04:00.000000",
+            "2015-09-16 15:20:00.000000"
+          ],
+          [
+            "2015-09-16 16:00:00.000000",
+            "2015-09-16 18:20:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            303,
+            331
+          ],
+          [
+            740,
+            768
+          ],
+          [
+            909,
+            937
+          ],
+          [
+            945,
+            973
+          ]
+        ],
+        "scored_window_count": 4,
+        "source_identity": {
+          "bytes": 25928,
+          "sha256": "15ba994384730cb5a2e6818f17ded1430b40d92eb7a08e5b1a48a445c8c350f6"
+        },
+        "source_path": "data/realTraffic/speed_7578.csv",
+        "stream_index": 4
+      }
+    ],
+    "train": [
+      {
+        "group": 0,
+        "index_windows": [
+          [
+            846,
+            1046
+          ],
+          [
+            2485,
+            2685
+          ]
+        ],
+        "path_sort_sha256": "11d5940409295de098c31b1b500e8fdcf1c1f3e63b8d28ab247073cecb023bb8",
+        "points": 4032,
+        "probation_points": 604,
+        "published_windows": [
+          [
+            "2014-04-12 22:32:00.000000",
+            "2014-04-13 15:12:00.000000"
+          ],
+          [
+            "2014-04-18 15:07:00.000000",
+            "2014-04-19 07:47:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            846,
+            1046
+          ],
+          [
+            2485,
+            2685
+          ]
+        ],
+        "scored_window_count": 2,
+        "source_identity": {
+          "bytes": 113599,
+          "sha256": "6b712b922ab3b3404c5a629d64a570c390c99471ee8b9b0ff7665f553fda92c1"
+        },
+        "source_path": "data/realAWSCloudwatch/rds_cpu_utilization_e47b3b.csv",
+        "stream_index": 0
+      },
+      {
+        "group": 0,
+        "index_windows": [
+          [
+            3374,
+            3776
+          ]
+        ],
+        "path_sort_sha256": "1e8a8fbdf89ae418323909d69897fa95002726c9c40414f698658dc4a1745cf2",
+        "points": 4032,
+        "probation_points": 604,
+        "published_windows": [
+          [
+            "2014-04-14 07:49:00.000000",
+            "2014-04-15 17:34:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            3374,
+            3776
+          ]
+        ],
+        "scored_window_count": 1,
+        "source_identity": {
+          "bytes": 116980,
+          "sha256": "749a15c2e1a4543c21fee9cbf3338cd8a7ed5f5f8a1308b9b099b06c2c66e66b"
+        },
+        "source_path": "data/realAWSCloudwatch/ec2_cpu_utilization_ac20cd.csv",
+        "stream_index": 1
+      },
+      {
+        "group": 0,
+        "index_windows": [
+          [
+            1171,
+            1371
+          ],
+          [
+            2830,
+            3030
+          ]
+        ],
+        "path_sort_sha256": "2754418d249faa92c44a83e267ace3762dc0aa6743b871bf9b36a43da31ee14c",
+        "points": 4032,
+        "probation_points": 604,
+        "published_windows": [
+          [
+            "2014-02-18 16:02:00.000000",
+            "2014-02-19 08:42:00.000000"
+          ],
+          [
+            "2014-02-24 10:17:00.000000",
+            "2014-02-25 02:57:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            1171,
+            1371
+          ],
+          [
+            2830,
+            3030
+          ]
+        ],
+        "scored_window_count": 2,
+        "source_identity": {
+          "bytes": 119229,
+          "sha256": "01613e6f632d067f11a5dfd40a188b0789752b388d9bc77a398bd06333878a76"
+        },
+        "source_path": "data/realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv",
+        "stream_index": 2
+      },
+      {
+        "group": 0,
+        "index_windows": [
+          [
+            698,
+            832
+          ],
+          [
+            2064,
+            2198
+          ],
+          [
+            2535,
+            2669
+          ]
+        ],
+        "path_sort_sha256": "7bba1b80623a54fffa99b5f534d7fe9d430c9fcf5592337fefcf14e25a60e3d3",
+        "points": 4032,
+        "probation_points": 604,
+        "published_windows": [
+          [
+            "2014-02-17 00:37:00.000000",
+            "2014-02-17 11:47:00.000000"
+          ],
+          [
+            "2014-02-21 18:27:00.000000",
+            "2014-02-22 05:37:00.000000"
+          ],
+          [
+            "2014-02-23 09:42:00.000000",
+            "2014-02-23 20:52:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            698,
+            832
+          ],
+          [
+            2064,
+            2198
+          ],
+          [
+            2535,
+            2669
+          ]
+        ],
+        "scored_window_count": 3,
+        "source_identity": {
+          "bytes": 115788,
+          "sha256": "f3433f8171f4dcea86c0c7af9996d0f166f812fa0f4567f1d5cd85d2d2cd69b4"
+        },
+        "source_path": "data/realAWSCloudwatch/ec2_cpu_utilization_fe7f93.csv",
+        "stream_index": 3
+      },
+      {
+        "group": 0,
+        "index_windows": [
+          [
+            1396,
+            1596
+          ],
+          [
+            2559,
+            2759
+          ]
+        ],
+        "path_sort_sha256": "8674398e2fd54f36beae397bbae8c4776ff781ce0c7fb0a2db93284998c14388",
+        "points": 4032,
+        "probation_points": 604,
+        "published_windows": [
+          [
+            "2014-02-19 10:50:00.000000",
+            "2014-02-20 03:30:00.000000"
+          ],
+          [
+            "2014-02-23 11:45:00.000000",
+            "2014-02-24 04:25:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            1396,
+            1596
+          ],
+          [
+            2559,
+            2759
+          ]
+        ],
+        "scored_window_count": 2,
+        "source_identity": {
+          "bytes": 116041,
+          "sha256": "8942e498de7b40f1b4a6d802755592c09b8fb73ce8f658763a09cb9ea1ea94ac"
+        },
+        "source_path": "data/realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv",
+        "stream_index": 4
+      },
+      {
+        "group": 0,
+        "index_windows": [
+          [
+            2980,
+            3180
+          ],
+          [
+            3479,
+            3679
+          ]
+        ],
+        "path_sort_sha256": "8964261240c6d4716d75acd922924f22fd91e2a46fe88dbac8234a5e45ad390c",
+        "points": 4032,
+        "probation_points": 604,
+        "published_windows": [
+          [
+            "2014-02-24 22:50:00.000000",
+            "2014-02-25 15:35:00.000000"
+          ],
+          [
+            "2014-02-26 16:30:00.000000",
+            "2014-02-27 09:10:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            2980,
+            3180
+          ],
+          [
+            3479,
+            3679
+          ]
+        ],
+        "scored_window_count": 2,
+        "source_identity": {
+          "bytes": 117806,
+          "sha256": "d5df979ef85928769a016cd0f935919d8c2a113926e21e1eb3a5001d688760e2"
+        },
+        "source_path": "data/realAWSCloudwatch/rds_cpu_utilization_cc0c53.csv",
+        "stream_index": 5
+      },
+      {
+        "group": 0,
+        "index_windows": [
+          [
+            683,
+            883
+          ],
+          [
+            3582,
+            3782
+          ]
+        ],
+        "path_sort_sha256": "90dde2d938c28fc910640ca4e8d31d4bbd9a38696873a0daac7a99884b83ee78",
+        "points": 4032,
+        "probation_points": 604,
+        "published_windows": [
+          [
+            "2014-04-12 09:04:00.000000",
+            "2014-04-13 01:44:00.000000"
+          ],
+          [
+            "2014-04-22 11:14:00.000000",
+            "2014-04-23 03:54:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            683,
+            883
+          ],
+          [
+            3582,
+            3782
+          ]
+        ],
+        "scored_window_count": 2,
+        "source_identity": {
+          "bytes": 101052,
+          "sha256": "74c26574a01ca9fb89dddb5021e2e13c3a93eb25dc640438a9acb1ceb00f1021"
+        },
+        "source_path": "data/realAWSCloudwatch/elb_request_count_8c0756.csv",
+        "stream_index": 6
+      },
+      {
+        "group": 0,
+        "index_windows": [],
+        "path_sort_sha256": "aaa36775d00c0039fe9dc67d15c86b06e31fa3086cad196fec6f13ce792cc225",
+        "points": 4032,
+        "probation_points": 604,
+        "published_windows": [],
+        "scored_index_windows": [],
+        "scored_window_count": 0,
+        "source_identity": {
+          "bytes": 104962,
+          "sha256": "d936cea74682ed43ac96b778352d7de294c0b0c168f4a7e6817162346cdb28c1"
+        },
+        "source_path": "data/realAWSCloudwatch/ec2_cpu_utilization_c6585a.csv",
+        "stream_index": 7
+      },
+      {
+        "group": 0,
+        "index_windows": [
+          [
+            1177,
+            1331
+          ],
+          [
+            1492,
+            1646
+          ],
+          [
+            3676,
+            3830
+          ]
+        ],
+        "path_sort_sha256": "be6bcaca8507faf036837503e06e59f01c2a47ec67bd14dc5ae55196d706d665",
+        "points": 4621,
+        "probation_points": 693,
+        "published_windows": [
+          [
+            "2014-01-20 02:05:00.000000",
+            "2014-01-20 14:55:00.000000"
+          ],
+          [
+            "2014-01-21 04:20:00.000000",
+            "2014-01-21 17:10:00.000000"
+          ],
+          [
+            "2014-01-28 18:20:00.000000",
+            "2014-01-29 07:10:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            1177,
+            1331
+          ],
+          [
+            1492,
+            1646
+          ],
+          [
+            3676,
+            3830
+          ]
+        ],
+        "scored_window_count": 3,
+        "source_identity": {
+          "bytes": 131065,
+          "sha256": "86a0abe9d58e376858d2fd4f4a438f1997e24c64a09e5af03accd4e1b372ac47"
+        },
+        "source_path": "data/realAWSCloudwatch/grok_asg_anomaly.csv",
+        "stream_index": 8
+      },
+      {
+        "group": 0,
+        "index_windows": [
+          [
+            1437,
+            1839
+          ]
+        ],
+        "path_sort_sha256": "c9ee3680b639539db6ddbdc7becc9c7ef8887d6ddf991050e401449fdbaf065a",
+        "points": 4032,
+        "probation_points": 604,
+        "published_windows": [
+          [
+            "2014-04-14 23:59:00.000000",
+            "2014-04-16 09:29:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            1437,
+            1839
+          ]
+        ],
+        "scored_window_count": 1,
+        "source_identity": {
+          "bytes": 117236,
+          "sha256": "39104b08f2e0a673b5137eb7681897fcadf0955fedf565740a6a94edc63a81a4"
+        },
+        "source_path": "data/realAWSCloudwatch/ec2_network_in_257a54.csv",
+        "stream_index": 9
+      },
+      {
+        "group": 1,
+        "index_windows": [
+          [
+            347,
+            387
+          ],
+          [
+            729,
+            769
+          ],
+          [
+            1256,
+            1296
+          ],
+          [
+            1381,
+            1421
+          ]
+        ],
+        "path_sort_sha256": "2de35e1f8df26f3d75a91cbb65f5c5dcfa65963bc5e4613278d185a32ddb68af",
+        "points": 1643,
+        "probation_points": 246,
+        "published_windows": [
+          [
+            "2011-07-15 13:15:01.000000",
+            "2011-07-17 05:15:01.000000"
+          ],
+          [
+            "2011-07-31 11:15:01.000000",
+            "2011-08-02 05:15:01.000000"
+          ],
+          [
+            "2011-08-22 12:15:01.000000",
+            "2011-08-24 04:15:01.000000"
+          ],
+          [
+            "2011-08-27 17:15:01.000000",
+            "2011-08-29 09:15:01.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            347,
+            387
+          ],
+          [
+            729,
+            769
+          ],
+          [
+            1256,
+            1296
+          ],
+          [
+            1381,
+            1421
+          ]
+        ],
+        "scored_window_count": 4,
+        "source_identity": {
+          "bytes": 58931,
+          "sha256": "4e5c955b632145b77b93fba4a5e3bf615d47e00416e17091d64e05ae109c760e"
+        },
+        "source_path": "data/realAdExchange/exchange-4_cpm_results.csv",
+        "stream_index": 10
+      },
+      {
+        "group": 1,
+        "index_windows": [
+          [
+            340,
+            394
+          ],
+          [
+            749,
+            803
+          ],
+          [
+            1249,
+            1303
+          ]
+        ],
+        "path_sort_sha256": "4c64cc7c1aa976254777540a890f0753037a5722cb052c8b4aa615b18cc6724f",
+        "points": 1643,
+        "probation_points": 246,
+        "published_windows": [
+          [
+            "2011-07-15 06:15:01.000000",
+            "2011-07-17 12:15:01.000000"
+          ],
+          [
+            "2011-08-01 07:15:01.000000",
+            "2011-08-03 15:15:01.000000"
+          ],
+          [
+            "2011-08-22 05:15:01.000000",
+            "2011-08-24 11:15:01.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            340,
+            394
+          ],
+          [
+            749,
+            803
+          ],
+          [
+            1249,
+            1303
+          ]
+        ],
+        "scored_window_count": 3,
+        "source_identity": {
+          "bytes": 60212,
+          "sha256": "d4c13abd6f28594dc446f22106562ebe917fdbe76170f60a500c2a402ecc09e2"
+        },
+        "source_path": "data/realAdExchange/exchange-4_cpc_results.csv",
+        "stream_index": 11
+      },
+      {
+        "group": 1,
+        "index_windows": [
+          [
+            1045,
+            1197
+          ]
+        ],
+        "path_sort_sha256": "5ebb4bd0a7bac5158b626881d815795575cbc229eacb156630d6e6deb6016924",
+        "points": 1538,
+        "probation_points": 230,
+        "published_windows": [
+          [
+            "2011-08-16 10:15:01.000000",
+            "2011-08-23 00:15:01.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            1045,
+            1197
+          ]
+        ],
+        "scored_window_count": 1,
+        "source_identity": {
+          "bytes": 54949,
+          "sha256": "74d354a94fb1730e14b469c7c1c6e99c2ad69af53afdb85f65220bd3cf01ce4a"
+        },
+        "source_path": "data/realAdExchange/exchange-3_cpm_results.csv",
+        "stream_index": 12
+      },
+      {
+        "group": 2,
+        "index_windows": [
+          [
+            387,
+            469
+          ],
+          [
+            948,
+            1030
+          ],
+          [
+            1485,
+            1567
+          ]
+        ],
+        "path_sort_sha256": "188587b074de769601ea3af20dc1880b168c7323c52fe2ffae0ccba2aa4c1f86",
+        "points": 2500,
+        "probation_points": 375,
+        "published_windows": [
+          [
+            "2015-07-27 10:56:00.000000",
+            "2015-07-31 18:01:00.000000"
+          ],
+          [
+            "2015-08-17 11:51:00.000000",
+            "2015-08-20 01:54:00.000000"
+          ],
+          [
+            "2015-08-31 15:44:00.000000",
+            "2015-09-01 13:06:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            387,
+            469
+          ],
+          [
+            948,
+            1030
+          ],
+          [
+            1485,
+            1567
+          ]
+        ],
+        "scored_window_count": 3,
+        "source_identity": {
+          "bytes": 59846,
+          "sha256": "38e70e9ead8227fd023bff6e93247d5bc01ee008f781b921a156962419b399bb"
+        },
+        "source_path": "data/realTraffic/TravelTime_387.csv",
+        "stream_index": 13
+      },
+      {
+        "group": 2,
+        "index_windows": [
+          [
+            2261,
+            2499
+          ]
+        ],
+        "path_sort_sha256": "2d5ed3a9159faf7a3cad1338ebaa6e4d24b3c96a747d04997587697bc467ba77",
+        "points": 2500,
+        "probation_points": 375,
+        "published_windows": [
+          [
+            "2015-09-16 18:40:00.000000",
+            "2015-09-17 16:24:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            2261,
+            2499
+          ]
+        ],
+        "scored_window_count": 1,
+        "source_identity": {
+          "bytes": 57538,
+          "sha256": "7976e7596cd1e579696c737576e96a26fe041484472ed7d0a463ce2b094d7aa7"
+        },
+        "source_path": "data/realTraffic/speed_6005.csv",
+        "stream_index": 14
+      },
+      {
+        "group": 2,
+        "index_windows": [
+          [
+            2084,
+            2208
+          ],
+          [
+            2335,
+            2459
+          ]
+        ],
+        "path_sort_sha256": "4c511a55a8c64f5122b406f7dc38517398f357091d31c3406ef8e52abc276f2b",
+        "points": 2495,
+        "probation_points": 374,
+        "published_windows": [
+          [
+            "2015-09-16 00:44:00.000000",
+            "2015-09-16 13:14:00.000000"
+          ],
+          [
+            "2015-09-17 00:30:00.000000",
+            "2015-09-17 13:30:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            2084,
+            2208
+          ],
+          [
+            2335,
+            2459
+          ]
+        ],
+        "scored_window_count": 2,
+        "source_identity": {
+          "bytes": 57400,
+          "sha256": "fa5532d6f7db36cadc73e657fd4dfef05cb1ec44d4010243b314d3f1bbd6a7b5"
+        },
+        "source_path": "data/realTraffic/speed_t4013.csv",
+        "stream_index": 15
+      },
+      {
+        "group": 2,
+        "index_windows": [
+          [
+            1645,
+            1883
+          ]
+        ],
+        "path_sort_sha256": "5fbd47cf9b0d2cff5191d34426e93b419c863fd3cbe1dc0f50f919deb128896f",
+        "points": 2380,
+        "probation_points": 357,
+        "published_windows": [
+          [
+            "2015-09-14 17:45:00.000000",
+            "2015-09-15 17:24:00.000000"
+          ]
+        ],
+        "scored_index_windows": [
+          [
+            1645,
+            1883
+          ]
+        ],
+        "scored_window_count": 1,
+        "source_identity": {
+          "bytes": 59122,
+          "sha256": "cd357d7820d675074270fd976d4af1fc1e7854ecb764783028cbcb18d980c91d"
+        },
+        "source_path": "data/realTraffic/occupancy_6005.csv",
+        "stream_index": 16
+      }
+    ]
+  },
+  "public_suites": {
+    "dev": {
+      "arrays": {
+        "groups": {
+          "dtype": "int64",
+          "shape": [
+            5
+          ]
+        },
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            6
+          ]
+        },
+        "timestamps": {
+          "dtype": "int64",
+          "shape": [
+            15459
+          ]
+        },
+        "values": {
+          "dtype": "float64",
+          "shape": [
+            15459
+          ]
+        },
+        "windows": {
+          "dtype": "int64",
+          "shape": [
+            12,
+            3
+          ]
+        }
+      },
+      "artifact": "environment/data/dev.npz",
+      "category_stream_counts": [
+        3,
+        1,
+        1
+      ],
+      "identity": {
+        "bytes": 248974,
+        "sha256": "db012d058f8aba06fd3151a52938204fd30c4348180ac5701f1d4fd69552e148"
+      },
+      "point_count": 15459,
+      "stream_count": 5,
+      "window_count": 12
+    },
+    "train": {
+      "arrays": {
+        "groups": {
+          "dtype": "int64",
+          "shape": [
+            17
+          ]
+        },
+        "offsets": {
+          "dtype": "int64",
+          "shape": [
+            18
+          ]
+        },
+        "timestamps": {
+          "dtype": "int64",
+          "shape": [
+            55608
+          ]
+        },
+        "values": {
+          "dtype": "float64",
+          "shape": [
+            55608
+          ]
+        },
+        "windows": {
+          "dtype": "int64",
+          "shape": [
+            33,
+            3
+          ]
+        }
+      },
+      "artifact": "environment/data/train.npz",
+      "category_stream_counts": [
+        10,
+        3,
+        4
+      ],
+      "identity": {
+        "bytes": 892054,
+        "sha256": "70fc88593d6b565d2d97ef3d6bd4ed199fd1008cb5f28f5c0cca94edb2e5d4d2"
+      },
+      "point_count": 55608,
+      "stream_count": 17,
+      "window_count": 33
+    }
+  },
+  "qualification": "Difficulty, detector quality and candidate runtime are unmeasured by asset construction.",
+  "repository": "https://github.com/numenta/NAB",
+  "revision": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+  "schema_version": 1,
+  "split_rule": "Within category sort SHA256(UTF8(upstream path relative to data/)); first floor(.6*n) train, next floor(.2*n) dev, remainder final.",
+  "task_id": "W6-ST02",
+  "window_conversion": "Map published timestamp windows to inclusive observation indices after stable chronological sorting; timestamp ties retain original row order. No resampling, dropping, deduplication or synthesis.",
+  "files": {
+    "train.npz": {
+      "identity": {
+        "bytes": 892054,
+        "sha256": "70fc88593d6b565d2d97ef3d6bd4ed199fd1008cb5f28f5c0cca94edb2e5d4d2"
+      },
+      "role": "train"
+    },
+    "dev.npz": {
+      "identity": {
+        "bytes": 248974,
+        "sha256": "db012d058f8aba06fd3151a52938204fd30c4348180ac5701f1d4fd69552e148"
+      },
+      "role": "dev"
+    }
+  }
+}

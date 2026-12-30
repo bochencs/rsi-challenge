@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = [{ source = "/submission", destination = "submission-00" }]
+[task]
+name = "rsi-challenge/W4-PT02"
+version = "0.1.0"
+authors = []
+keywords = ["training", "deduplication"]
+[metadata]
+author_name = "RSI Challenge"
+author_email = ""
+difficulty = "unknown"
+category = "modeling"
+tags = ["language-modeling", "deduplication"]
+[agent]
+network_mode = "no-network"
+timeout_sec = 6000.0
+[verifier]
+timeout_sec = 1200.0
+environment_mode = "separate"
+network_mode = "no-network"
+artifacts = [{ source = "/submission", destination = "submission" }]
+[verifier.environment]
+network_mode = "no-network"
+cpus = 8
+memory_mb = 32768
+storage_mb = 16384
+gpus = 1
+gpu_types = ["H100", "RTX PRO 6000"]
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800.0
+cpus = 8
+memory_mb = 32768
+storage_mb = 16384
+gpus = 1
+gpu_types = ["H100", "RTX PRO 6000"]

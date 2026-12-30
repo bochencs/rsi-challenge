@@ -1,0 +1,37 @@
+{
+  "file": "W3-FI05.zip",
+  "bytes": 8198774,
+  "sha256": "0e4146b134cb448fb8c0f14797f88148b1fa0db200e0931aaaa73dcd3fd215e3",
+  "members": {
+    "environment/data/dev.npz": {
+      "sha256": "8f47f1a8f9f3d16f97f96d9604dab80b3d26660458a6c10391b86b85463bef39",
+      "bytes": 457792,
+      "paths": [
+        "environment/data/dev.npz",
+        "tests/data/dev.npz"
+      ]
+    },
+    "environment/data/train.npz": {
+      "sha256": "aec497066844eb5bf9ac376e8f12ed7f632ab46d1b7f5b7e8656cf1755bd8980",
+      "bytes": 2662786,
+      "paths": [
+        "environment/data/train.npz",
+        "tests/data/train.npz"
+      ]
+    },
+    "tests/private/data_manifest.json": {
+      "sha256": "675d7fbea1e309a94bf83f1ae888a82ed0b53d5517734ff3eeaa29f802e9de92",
+      "bytes": 27817839,
+      "paths": [
+        "tests/private/data_manifest.json"
+      ]
+    },
+    "tests/private/final.npz": {
+      "sha256": "6ff7eb19cbf3c20d0315f25f878fe67ecf7f2d5f0cc2ba7123c631765b8df7b2",
+      "bytes": 861662,
+      "paths": [
+        "tests/private/final.npz"
+      ]
+    }
+  }
+}

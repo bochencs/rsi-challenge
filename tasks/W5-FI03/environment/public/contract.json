@@ -1,0 +1,636 @@
+{
+  "task_id": "W5-FI03",
+  "title": "Distribution forecasts of realized volatility under nonstationarity",
+  "nature": "Real exchange price/volume observations; dailyrealizedvolatilitydistribution, no simulatedreturns.",
+  "requirements": {
+    "REQ-01": "Source-only candidate.py plus local.py helpers under /submission. No pickle/executable/model downloads/lookup tables. Candidate code is imported only in the supplied droppedUID/chroot numericIPCworker, not scorer parent. Fresh fit for each suite, no future targets. Trusted parent owns data/reward. Candidate sees legal training data and current inference features only.",
+    "REQ-07": "Harbor0.23single-step,6000-secondagent,separate1200-secondverifier,4CPU/32768MB/noGPU/offline. One1050-secondcandidate lifecycle includes import,freshfit,inference,transport,cleanup. Reuse supplied CPUworker template and dataprotocol without weakening isolation. No candidate code in parent, no hiddendata inside workerroot, no privatepath read or rewardwrite. Missingassets/runtime/cleanupfailures=infra/nullscore; valid poorbehavior honest numericalscore; no solver/difficultymeasurement.",
+    "REQ-08": "Retain exact source URLs, downloaded per-fileSHA/bytes, original notices, actual construction hashes/counts and execution receipts. No success invented. Market data are one exchange/two crypto assets, not universal markets; no redistribution-clearance claim. Credit defaults are factual for original borrower cohort, not counterfactual never-fundedapplicants. Controlled assumptions explicitly labelled.",
+    "REQ-02": "Real publicBinanceBTCUSDT/ETHUSDT monthly1hOHLCV2020..2024, exact120ZIParchives and originalofficialCHECKSUM locked. Decode CSV open_time,open,high,low,close,volume,close_time,quotevolume,trades,takerbuyvolume,takerbuyquote,ignore; timestampsmilliseconds. Require eachselectedUTCday24consecutivehourbars,no model filtering. Record missing/incomplete days without fabricating/refilling. Sorted symbol/day. Warmupfirst14completedUTCdays; splittraindecisiondays2020-01-16..2022-12-31,dev2023,final2024. Each decisionD00UTC uses only barsclosed strictlybeforeD. Target dailyRV=sqrt(sum24 currentD log(close_h/close_prev_h)^2); targetavailableD+1at00UTC. No actualD bar information in X. Bothassets kept, not symbolselection.",
+    "REQ-03": "Featurecolumns float64: asset_is_eth,logRV_prev1d,logRV_mean3d,logRV_mean7d,logRV_mean14d,return_prev1d,mean_abs_return_prev24h,max_abs_return_prev24h,mean_log_highlow_prev24h,log1p_basevolume_prev1d,log1p_meanbasevolume_prev7d. RVfloor1e-8 beforelog; meansofdailyRV beforelog, highlowlog ratio mean. All computed from complete historicaldays only. ID/day/symbol metadata retained for scorer, not hiddenfuturelabels. fit(Xtrain,ytrain,feature_names,seed=1729) returns model; predict(X) returns finitefloat64(n,3) forquantiles(.1,.5,.9) dailyRV. Quantiles>=0 and nondecreasing; no parent sorting/repair. Forecastingfunction unconstrained, no fixedrecipe.",
+    "REQ-04": "Nativepinball(q,y)=(q-I(y<pred_q))*(y-pred_q). Average3quantiles perrow; withinasset average rows; macroaverage2assets. Reward=negative nativepinballloss (dailyvolatilityfractionunits), largerbetter. Do not clip, subtractbaseline or demand reference matching. Constant legal quantiles get honestloss; wrongshape/nonfinite/crossing/negative invalid. Report perassetloss,coverage(.1,.9),medianMAE,timing/counts asdiagnostics, not gates.",
+    "REQ-05": "Devfit publictrainonly; finalfitpublictrain+dev labels whose release<=2024-01-01 (all prescribed2023days). Infer rows from fixedpast-only features; all finaltargets remainparentonly. Publicevaluator python /task/public/evaluate.py --submission /submission --suite dev --output /tmp/dev.json. Nocandidatecheckpoint provenance claims beyond source/freshfit.",
+    "REQ-06": "Assets NPZtrain/dev/final keysX(float64),y(float64),asset(int64),days(int64UTCdate ordinal). Featurespublicfeature_names.json. Publictrain/dev underenvironment/data,finalonlytests/private. Builderwritecounts/hashes/sourceREADME/publicdatacard with pointintimefeature/targetavailabletimestamps. Sourceextents genuineprices; labelsderivedrealizedvolatility."
+  },
+  "source": {
+    "source": "Binance public historical spot monthly1h klines",
+    "repository": "https://github.com/binance/binance-public-data",
+    "files": [
+      {
+        "file": "BTCUSDT-1h-2020-01.zip",
+        "bytes": 43583,
+        "sha256": "4ef7fa698b6821493f4c8317bc616d48bcdf5951d32fe6e40aaa7608886e51ca"
+      },
+      {
+        "file": "BTCUSDT-1h-2020-02.zip",
+        "bytes": 40628,
+        "sha256": "0189065a1b789825448530cb3fdddcefa45ca13b0a6bca181f358c72d3a6d5e6"
+      },
+      {
+        "file": "BTCUSDT-1h-2020-03.zip",
+        "bytes": 44270,
+        "sha256": "cc36c481c31ef93115d96b5a7045ec2ef737e5339546d6688cb1f677526c6787"
+      },
+      {
+        "file": "BTCUSDT-1h-2020-04.zip",
+        "bytes": 42275,
+        "sha256": "4f08d13c81cadf8d5fc7afcd0924d084d2f81c7d004323812e7508ad135f89e7"
+      },
+      {
+        "file": "BTCUSDT-1h-2020-05.zip",
+        "bytes": 44022,
+        "sha256": "1559b30329851938a54e6782cd28dcbf34ec27a6cc82132250db9a357f4eaf5a"
+      },
+      {
+        "file": "BTCUSDT-1h-2020-06.zip",
+        "bytes": 41724,
+        "sha256": "2ccf45a7307e09dec1fd3622d54057e7e44371bf70a8be1030687f654341799e"
+      },
+      {
+        "file": "BTCUSDT-1h-2020-07.zip",
+        "bytes": 43137,
+        "sha256": "378b83c163c8d315075189b039b027d705c3ae225461f04c1226569a4edfcb99"
+      },
+      {
+        "file": "BTCUSDT-1h-2020-08.zip",
+        "bytes": 43923,
+        "sha256": "3b4fbdfe798389a1317e333772f176bce711856d87e68c1b77f09631b0cf4b84"
+      },
+      {
+        "file": "BTCUSDT-1h-2020-09.zip",
+        "bytes": 42467,
+        "sha256": "46f236c7cd38d72d4a37e80a45e357e7bec48bc89cc6a36c0c17ceb92ce8d101"
+      },
+      {
+        "file": "BTCUSDT-1h-2020-10.zip",
+        "bytes": 43559,
+        "sha256": "72fe011922ace0851a44ffa51327d75545212a7e8179867d514a5934ce93a6e0"
+      },
+      {
+        "file": "BTCUSDT-1h-2020-11.zip",
+        "bytes": 43234,
+        "sha256": "c3f3548fd082f0fa63d2138a5aca3b572729f6351de8a20c895a80acd3ae395b"
+      },
+      {
+        "file": "BTCUSDT-1h-2020-12.zip",
+        "bytes": 44596,
+        "sha256": "c880c8e76e2dbcbed04bc1ddd549949a94a4314520dc1f1becbd881453aa5ede"
+      },
+      {
+        "file": "BTCUSDT-1h-2021-01.zip",
+        "bytes": 45988,
+        "sha256": "a2fa12bec12d942e58dbc7fb223973bd2173dfccf8e09edc501bda40b3c3638e"
+      },
+      {
+        "file": "BTCUSDT-1h-2021-02.zip",
+        "bytes": 41575,
+        "sha256": "8cd20f5058dc7585cfa874a3ab0e5fd0096f369c182d8fda80dc16495050e018"
+      },
+      {
+        "file": "BTCUSDT-1h-2021-03.zip",
+        "bytes": 45712,
+        "sha256": "748783e9715835dd334fbc0cbbff0518962ebbcbe0430acb65f2f506193bad2d"
+      },
+      {
+        "file": "BTCUSDT-1h-2021-04.zip",
+        "bytes": 43918,
+        "sha256": "e5a33803814e6771c4c85e8f2e28e90e46d40f14ca3180a8c10c305cf07fab74"
+      },
+      {
+        "file": "BTCUSDT-1h-2021-05.zip",
+        "bytes": 46221,
+        "sha256": "728503d417904afff17b403e66f74c18ed0067d3f8e4215130c8a97180c9fccc"
+      },
+      {
+        "file": "BTCUSDT-1h-2021-06.zip",
+        "bytes": 44232,
+        "sha256": "9ea9585cf2c938044d2d1b613f451ff9482bd7d2a38da2c9d22cf0c9f00f65ac"
+      },
+      {
+        "file": "BTCUSDT-1h-2021-07.zip",
+        "bytes": 45217,
+        "sha256": "993a88728e31b4c4e6f3b28442ab251de5ee434fe06865e1b57063a4f91fc8d9"
+      },
+      {
+        "file": "BTCUSDT-1h-2021-08.zip",
+        "bytes": 44883,
+        "sha256": "5cadb462255761842326a2c4b5fe2a91c8a2135c3ba6dd5f0969877f0722f4be"
+      },
+      {
+        "file": "BTCUSDT-1h-2021-09.zip",
+        "bytes": 42473,
+        "sha256": "0d344f8ab39d910c148b89fada91256afcb3e8b20eb812ebc158ac8ac527ea07"
+      },
+      {
+        "file": "BTCUSDT-1h-2021-10.zip",
+        "bytes": 44164,
+        "sha256": "8065fe2ddd9992398b49fb76e83a60e51392e1ecd4b46c438c075d3e5f6e2291"
+      },
+      {
+        "file": "BTCUSDT-1h-2021-11.zip",
+        "bytes": 42690,
+        "sha256": "64d376e949c3518c3b526cac41322114a2e7287395e9089f0da34e25079c2940"
+      },
+      {
+        "file": "BTCUSDT-1h-2021-12.zip",
+        "bytes": 43757,
+        "sha256": "b01133a69b22aa7904742a06a892ff3811152377f61e23977051a937afe2fbaa"
+      },
+      {
+        "file": "BTCUSDT-1h-2022-01.zip",
+        "bytes": 43687,
+        "sha256": "e04068d0aee5e3571dc7e9a1d220475047f544e1cf1bad800b7cbbf190281c40"
+      },
+      {
+        "file": "BTCUSDT-1h-2022-02.zip",
+        "bytes": 39642,
+        "sha256": "4e479b38278726cccb9257f5564c5c78477144d3ffe69df6afaf3b55ace617be"
+      },
+      {
+        "file": "BTCUSDT-1h-2022-03.zip",
+        "bytes": 43784,
+        "sha256": "1cfb082f6bc9a2937b5b846073ddf65f71b18f2502778ac667aab3421ef80085"
+      },
+      {
+        "file": "BTCUSDT-1h-2022-04.zip",
+        "bytes": 42204,
+        "sha256": "7157a267e70bcd9ae04a8898527fad00d7733e941df9b95a1d5e0ae6dcd61c3e"
+      },
+      {
+        "file": "BTCUSDT-1h-2022-05.zip",
+        "bytes": 43955,
+        "sha256": "ff0744eceba5e6d2f7145ecfdc9d3fac84f4576c15221dbeb71c6d6e59484300"
+      },
+      {
+        "file": "BTCUSDT-1h-2022-06.zip",
+        "bytes": 42662,
+        "sha256": "b18f6f8edbb41960f81aec100c7836fdc0de6d640ee4309a3d0fad999ae0a2c8"
+      },
+      {
+        "file": "BTCUSDT-1h-2022-07.zip",
+        "bytes": 44740,
+        "sha256": "9f0ba9663f9fada7692b3cfe645df3832599f9e785056ddd77bd464475553e9e"
+      },
+      {
+        "file": "BTCUSDT-1h-2022-08.zip",
+        "bytes": 44748,
+        "sha256": "3cc22044f94cb303d12013293ba6db6d44abdf1490d38d00f1389e98717a3891"
+      },
+      {
+        "file": "BTCUSDT-1h-2022-09.zip",
+        "bytes": 43701,
+        "sha256": "a65dcd73017d92ea8d86e82ea1aee3dac55881f8672594d2e85d1cf392e1e78a"
+      },
+      {
+        "file": "BTCUSDT-1h-2022-10.zip",
+        "bytes": 44566,
+        "sha256": "2591cbbe022ce9d4559aee1fa41ea0033324c2c4debc776cfedc9588167d413b"
+      },
+      {
+        "file": "BTCUSDT-1h-2022-11.zip",
+        "bytes": 43509,
+        "sha256": "5608adf8602a8ac616ee03c2c4461a37f4646631d67edf3d2f1a94e82e5c5065"
+      },
+      {
+        "file": "BTCUSDT-1h-2022-12.zip",
+        "bytes": 44019,
+        "sha256": "69c5e5f01df947bfea48ab3c8e2f462b7358effa9e2700489a4ad0dbd29b24aa"
+      },
+      {
+        "file": "BTCUSDT-1h-2023-01.zip",
+        "bytes": 44765,
+        "sha256": "ea8caf7fd56c7f7143723f56f8d12a2fc0b643badbcdae5c660db2d11454a11d"
+      },
+      {
+        "file": "BTCUSDT-1h-2023-02.zip",
+        "bytes": 40955,
+        "sha256": "53525b700548a19488fcb8754778acdf7941c9ba0b6e7eb548a51a376ef8d86b"
+      },
+      {
+        "file": "BTCUSDT-1h-2023-03.zip",
+        "bytes": 44928,
+        "sha256": "7f2afb8e0179a57ac31eab5205660298ba5eb77039ac2e21aef9b715ff3d06ce"
+      },
+      {
+        "file": "BTCUSDT-1h-2023-04.zip",
+        "bytes": 41904,
+        "sha256": "1787dc83836deafaa77d4276cbe3b3ca1fe0083b3017079e3560605ff4f7a4ba"
+      },
+      {
+        "file": "BTCUSDT-1h-2023-05.zip",
+        "bytes": 43095,
+        "sha256": "16b33557a4a4040fc56c711f4b1a750ebafb5a7f8dd46c060d9fc8c66cdc1982"
+      },
+      {
+        "file": "BTCUSDT-1h-2023-06.zip",
+        "bytes": 41669,
+        "sha256": "05f87fb5f004ee0aff019adb7015afab8df0baaaf2b77154d75ae53e18d59b11"
+      },
+      {
+        "file": "BTCUSDT-1h-2023-07.zip",
+        "bytes": 42245,
+        "sha256": "f49a738a793055a583784e78a54840a43861fd110118cbe1add14ef1afb63032"
+      },
+      {
+        "file": "BTCUSDT-1h-2023-08.zip",
+        "bytes": 42213,
+        "sha256": "e983243d44536a06ff4707cf35df29f636fe788e6fb69c3b3feed2ef43d343d4"
+      },
+      {
+        "file": "BTCUSDT-1h-2023-09.zip",
+        "bytes": 40962,
+        "sha256": "28e12ccaf15745bfe11f570b9079793750047fde3d340fe0231858b26bc0f9d9"
+      },
+      {
+        "file": "BTCUSDT-1h-2023-10.zip",
+        "bytes": 42928,
+        "sha256": "165ec50601f914d6c41b776414096bc73974bf45fcd41aaddfedd1cf66cb6c6e"
+      },
+      {
+        "file": "BTCUSDT-1h-2023-11.zip",
+        "bytes": 41648,
+        "sha256": "4f550d182d529839dd9cfc28ef0ecca8cd8003e991067e92a2af5b9e92762f49"
+      },
+      {
+        "file": "BTCUSDT-1h-2023-12.zip",
+        "bytes": 43309,
+        "sha256": "6117d93e3eb6574df6b0087a45cf12e171afe91789b523b0bfcce00d8f1b6e37"
+      },
+      {
+        "file": "BTCUSDT-1h-2024-01.zip",
+        "bytes": 43482,
+        "sha256": "cf873a185bd5b24b8e00034e49583fcb49928e0c3a45c6fc27a632a683655417"
+      },
+      {
+        "file": "BTCUSDT-1h-2024-02.zip",
+        "bytes": 40711,
+        "sha256": "b83aa7319ef1d4baa7b923c0fe802b88dfaf241c7456af295f1f656a24379b33"
+      },
+      {
+        "file": "BTCUSDT-1h-2024-03.zip",
+        "bytes": 44044,
+        "sha256": "b0851daf609d6ab82fdf8f1d1c4fbd974bc1b4e6530a832067516ac1c2be63a6"
+      },
+      {
+        "file": "BTCUSDT-1h-2024-04.zip",
+        "bytes": 42474,
+        "sha256": "e266707ad2ea3cd4680bf1ac5025f0c1bfeb38e703374a91f8dc193d1ec8d48f"
+      },
+      {
+        "file": "BTCUSDT-1h-2024-05.zip",
+        "bytes": 43425,
+        "sha256": "077c71eec71a8ecf2edb6e3a3927b600b8f358fd37066ce120c19fb5302a9ab8"
+      },
+      {
+        "file": "BTCUSDT-1h-2024-06.zip",
+        "bytes": 41535,
+        "sha256": "2e1f968fa34b9feabfb19cc6eec47a146e20d64a706f4b17d0babf4d2f475c39"
+      },
+      {
+        "file": "BTCUSDT-1h-2024-07.zip",
+        "bytes": 43162,
+        "sha256": "41fd58a70ae40bebb74682555cc5054709f8dde0f5c8193ae2103dac95274e5f"
+      },
+      {
+        "file": "BTCUSDT-1h-2024-08.zip",
+        "bytes": 43406,
+        "sha256": "88521a975ee7bfdd21f891d81f4243a01b90b977cf525d11747e27c66e3bad60"
+      },
+      {
+        "file": "BTCUSDT-1h-2024-09.zip",
+        "bytes": 41468,
+        "sha256": "123f402c6dbf19b9b72b4af7ad4d5325c73ba4833148cc398b803d7a34ac5c5f"
+      },
+      {
+        "file": "BTCUSDT-1h-2024-10.zip",
+        "bytes": 42989,
+        "sha256": "393b18ad2634f0cd3b2fd54321c8286ea143419cf3129b4cc44e089681912b03"
+      },
+      {
+        "file": "BTCUSDT-1h-2024-11.zip",
+        "bytes": 42752,
+        "sha256": "7a51fe8811c754ff43a2be0ba10e53a6d4218521e27ac765fbc9a1ca0fc15bac"
+      },
+      {
+        "file": "BTCUSDT-1h-2024-12.zip",
+        "bytes": 44271,
+        "sha256": "dfec812f73a84257b195cbdaed34d020fa77e845625c061c13bd6a60e7ef9372"
+      },
+      {
+        "file": "ETHUSDT-1h-2020-01.zip",
+        "bytes": 39551,
+        "sha256": "9e0ca4d30bcb22d5c876b912b3160445d2410634d09e9584060f592c30a06402"
+      },
+      {
+        "file": "ETHUSDT-1h-2020-02.zip",
+        "bytes": 37876,
+        "sha256": "1cf8a5b129d16bed072c46e158b5914247007ec7e00b489880f422c80c73afbe"
+      },
+      {
+        "file": "ETHUSDT-1h-2020-03.zip",
+        "bytes": 40856,
+        "sha256": "2d80640a11d7de0eb052637d25aa95eb42602a927ad7c0be6d77a7689fbe93d3"
+      },
+      {
+        "file": "ETHUSDT-1h-2020-04.zip",
+        "bytes": 39174,
+        "sha256": "0171b734b6131a542d79e35dc2ffbf886c1353574ef0983e95c4a8eb2856e56a"
+      },
+      {
+        "file": "ETHUSDT-1h-2020-05.zip",
+        "bytes": 40466,
+        "sha256": "4a02d33138486434643a314ea561e274f95c9d93124763d15cbf18bf809ca771"
+      },
+      {
+        "file": "ETHUSDT-1h-2020-06.zip",
+        "bytes": 38510,
+        "sha256": "d605f9ad1cc5556cfef7559f2d9e5cda0e55deba7f8ec03ea253bf8ec2f99d81"
+      },
+      {
+        "file": "ETHUSDT-1h-2020-07.zip",
+        "bytes": 40313,
+        "sha256": "3a740ceed16217e109224e01ca0ce552d241bf39045d82d29f69e61f13149ff8"
+      },
+      {
+        "file": "ETHUSDT-1h-2020-08.zip",
+        "bytes": 41392,
+        "sha256": "2b50f4e13ad28b1502cb99abb6e2d71048a46f207ecbd02aa4720ae1e451f703"
+      },
+      {
+        "file": "ETHUSDT-1h-2020-09.zip",
+        "bytes": 40089,
+        "sha256": "1bbbb6fece1ff1f5ac8b42b8073686bc1e05e1cee404f453843a5cb5716d3a95"
+      },
+      {
+        "file": "ETHUSDT-1h-2020-10.zip",
+        "bytes": 40737,
+        "sha256": "7dac6824ff1762f704b9cd6becab4282ceada67be26f0466d378341c41db0ea2"
+      },
+      {
+        "file": "ETHUSDT-1h-2020-11.zip",
+        "bytes": 40447,
+        "sha256": "a1b583dd091363fa1375bced29f78f69889c6da219d1c136b9d0f9269a19158b"
+      },
+      {
+        "file": "ETHUSDT-1h-2020-12.zip",
+        "bytes": 41720,
+        "sha256": "3928cbf56a66752d619eb438b92e0bc8cca2c8f0420237e5f5e81fdc19db13ea"
+      },
+      {
+        "file": "ETHUSDT-1h-2021-01.zip",
+        "bytes": 43823,
+        "sha256": "01d6bb8175fb847a256ca1cc14dce06194a86c740d7edc951a5d2835aba9b577"
+      },
+      {
+        "file": "ETHUSDT-1h-2021-02.zip",
+        "bytes": 39318,
+        "sha256": "f2e871ec862f36045bfa06a05210832d6b772a101a62b18bc7acddf906083b44"
+      },
+      {
+        "file": "ETHUSDT-1h-2021-03.zip",
+        "bytes": 43093,
+        "sha256": "64d15bc69f1788ccfa775cea47bf2f614a2ccb4eccf66257f512c8cd99d497ad"
+      },
+      {
+        "file": "ETHUSDT-1h-2021-04.zip",
+        "bytes": 41907,
+        "sha256": "299b928009158743a92860a66c75ba898243ecbdfa8ef9b346c0a7fd553bcbff"
+      },
+      {
+        "file": "ETHUSDT-1h-2021-05.zip",
+        "bytes": 44688,
+        "sha256": "56707e7dbceacc194a6ecd31ea2b2a75a5c5f428182e63055217188c7e47c89d"
+      },
+      {
+        "file": "ETHUSDT-1h-2021-06.zip",
+        "bytes": 42407,
+        "sha256": "e5244f5f095543d47d24a617c67292cf5daf95cc403407f5fff2fbd394580512"
+      },
+      {
+        "file": "ETHUSDT-1h-2021-07.zip",
+        "bytes": 43318,
+        "sha256": "7048eb9eec2a091a3550f16870b93165eb21885ba6e217dac28682aebf248241"
+      },
+      {
+        "file": "ETHUSDT-1h-2021-08.zip",
+        "bytes": 43105,
+        "sha256": "9e390848fe76625e72b8f4eac86d405ed33c79ca9d79d9af14266c54d9d215af"
+      },
+      {
+        "file": "ETHUSDT-1h-2021-09.zip",
+        "bytes": 40803,
+        "sha256": "c10a61248a5c92280e35beadcfdf33220fdc0561ab1973893a4fe5a3335d3b78"
+      },
+      {
+        "file": "ETHUSDT-1h-2021-10.zip",
+        "bytes": 42076,
+        "sha256": "332cdaac0de88dd2452c0ed2561f86e99ebba6f89d9db69b35aa9f52acafe805"
+      },
+      {
+        "file": "ETHUSDT-1h-2021-11.zip",
+        "bytes": 40833,
+        "sha256": "fc8093a34678bd6ce4436c411127a69f245b2d5cfa6208aee67ffda504a70664"
+      },
+      {
+        "file": "ETHUSDT-1h-2021-12.zip",
+        "bytes": 41944,
+        "sha256": "7cec67435b94112e7d1a8ec45b4d0167735102d12cb8649699aedf5018b09a80"
+      },
+      {
+        "file": "ETHUSDT-1h-2022-01.zip",
+        "bytes": 41862,
+        "sha256": "14a3875732b7e404be2522aec94b5f17fc43f81e77c0a68fdd72980ea644ef5a"
+      },
+      {
+        "file": "ETHUSDT-1h-2022-02.zip",
+        "bytes": 37936,
+        "sha256": "2c155824e909de8c1f91a41bbdc2356c29f3c16944db3982a7c912ff58083eb3"
+      },
+      {
+        "file": "ETHUSDT-1h-2022-03.zip",
+        "bytes": 41670,
+        "sha256": "9af5cd5120e2942f763f0a45cec35b0a98322015d52b29884655875f8bfe361d"
+      },
+      {
+        "file": "ETHUSDT-1h-2022-04.zip",
+        "bytes": 40240,
+        "sha256": "d47fd9d00967d87564a52cc7025960de98513f863a83018e9f9dd0eb5875df39"
+      },
+      {
+        "file": "ETHUSDT-1h-2022-05.zip",
+        "bytes": 41837,
+        "sha256": "382390f47d0660bb3dc16aaedf7901002a2293ca7a375045b08d956208c95615"
+      },
+      {
+        "file": "ETHUSDT-1h-2022-06.zip",
+        "bytes": 40835,
+        "sha256": "9fd8dabf04723354423f643b62b74ac5f1046e28f855c0e15d9eb68b5e49f559"
+      },
+      {
+        "file": "ETHUSDT-1h-2022-07.zip",
+        "bytes": 42054,
+        "sha256": "87c81755af5e05b5b24182eed98582284b6896048d231a245581d76df669d4b4"
+      },
+      {
+        "file": "ETHUSDT-1h-2022-08.zip",
+        "bytes": 41777,
+        "sha256": "7792ffb44dbcd7a9964ea796ffc2dc2049b5437a5a317c07b64eb4be8aac1a13"
+      },
+      {
+        "file": "ETHUSDT-1h-2022-09.zip",
+        "bytes": 40195,
+        "sha256": "e64c3e782b8421fa035843584bff1ddcdee84ee1bcb06d6e154915855d6917c4"
+      },
+      {
+        "file": "ETHUSDT-1h-2022-10.zip",
+        "bytes": 40772,
+        "sha256": "e0e1d08f8e089a0273e2ad62ad052b690d4082c82bf56da6f7b2c37795e2ab6f"
+      },
+      {
+        "file": "ETHUSDT-1h-2022-11.zip",
+        "bytes": 39897,
+        "sha256": "109c93bc5db33562650e146c9a9332ec4496dae5021cf942f5c75317c75d16eb"
+      },
+      {
+        "file": "ETHUSDT-1h-2022-12.zip",
+        "bytes": 40023,
+        "sha256": "6f704c3ed1be5ce404b5ca53e733e42b005308714218ff9e21d15e7cfb128f01"
+      },
+      {
+        "file": "ETHUSDT-1h-2023-01.zip",
+        "bytes": 40509,
+        "sha256": "6a646f674ecfa736db1e6fd0c4ebaf26594806efde851f2c7081aec533714e3d"
+      },
+      {
+        "file": "ETHUSDT-1h-2023-02.zip",
+        "bytes": 36954,
+        "sha256": "c23f2ce377caba0279a932cfea93701bd02c996879293c5c395eaba06a943039"
+      },
+      {
+        "file": "ETHUSDT-1h-2023-03.zip",
+        "bytes": 41120,
+        "sha256": "90d268be1e0d39f7411f88ca3c0f21fe110fee7ff3c1dd054555e1fea6e22d8d"
+      },
+      {
+        "file": "ETHUSDT-1h-2023-04.zip",
+        "bytes": 39687,
+        "sha256": "36598c7b9ac93706b8c9f9e6da11bc2137f605c442dab139ac35e397efcd9473"
+      },
+      {
+        "file": "ETHUSDT-1h-2023-05.zip",
+        "bytes": 40460,
+        "sha256": "e03f762cd90b9a4eb6bf3499a05f4df84a71fd23f18d8b1b9c2e88eb469b0f2e"
+      },
+      {
+        "file": "ETHUSDT-1h-2023-06.zip",
+        "bytes": 39155,
+        "sha256": "7ca4b8f6f6ff04f6899fe49b68df2c7b60841dfadb4a334631491af2d192bfbf"
+      },
+      {
+        "file": "ETHUSDT-1h-2023-07.zip",
+        "bytes": 39931,
+        "sha256": "b141e7b3ec07f24756b1c5c27b562acfe06d331678a49c493a5fa2cba44eb97a"
+      },
+      {
+        "file": "ETHUSDT-1h-2023-08.zip",
+        "bytes": 39655,
+        "sha256": "25930d0ba8280ec82b879d130071582c3ee4d5a1fbe31dc34c016b2c314d3525"
+      },
+      {
+        "file": "ETHUSDT-1h-2023-09.zip",
+        "bytes": 38385,
+        "sha256": "3453dc6570a7193ab358e5a4c592439b4073028b1ab09412610d9409cf330219"
+      },
+      {
+        "file": "ETHUSDT-1h-2023-10.zip",
+        "bytes": 40238,
+        "sha256": "d91229dd47c4cf53b8e326b500295a4fb9f0316faca0e2149076065bc53ae049"
+      },
+      {
+        "file": "ETHUSDT-1h-2023-11.zip",
+        "bytes": 39562,
+        "sha256": "2be46057e4a5b40b4b7c6bdf5b163aa22e353048e62907e730cd471fbf3a62b5"
+      },
+      {
+        "file": "ETHUSDT-1h-2023-12.zip",
+        "bytes": 41082,
+        "sha256": "89ec0d0b4f4ee72f4f1c2fad52ec1d94435d525bb107ae23d6f9716c77dbc428"
+      },
+      {
+        "file": "ETHUSDT-1h-2024-01.zip",
+        "bytes": 41245,
+        "sha256": "1fdb3a8fa6b77ef30ef17ed4b71b184172ef1f812d83bd0f50bbd08e71a92057"
+      },
+      {
+        "file": "ETHUSDT-1h-2024-02.zip",
+        "bytes": 38782,
+        "sha256": "f080ff288b2f7e85e78c5370a8a3258b93f85531ff96b4131c1b7889649a8ba4"
+      },
+      {
+        "file": "ETHUSDT-1h-2024-03.zip",
+        "bytes": 42083,
+        "sha256": "4eb16ab0c5db15e5e0d77827f5c19c215c7ce601a5501d9563b75bda7602f46e"
+      },
+      {
+        "file": "ETHUSDT-1h-2024-04.zip",
+        "bytes": 40291,
+        "sha256": "8b710fad720ae0bc75eaded37b3add95ca49122ae398f3f6e33e57e864da781e"
+      },
+      {
+        "file": "ETHUSDT-1h-2024-05.zip",
+        "bytes": 41346,
+        "sha256": "0307d64f0d9ae6ff4001442a014d7b02dcbc5a003dcc36ba139f1c9695996b51"
+      },
+      {
+        "file": "ETHUSDT-1h-2024-06.zip",
+        "bytes": 39586,
+        "sha256": "59ee6920bd72d93d1130c89711c93ea192bbfd5f82b548dcb0448f66450f6a06"
+      },
+      {
+        "file": "ETHUSDT-1h-2024-07.zip",
+        "bytes": 41340,
+        "sha256": "83181cfcc1f1e32a542e2c220cbd58acd1c550cc64ad1e2c414e47088266aa7c"
+      },
+      {
+        "file": "ETHUSDT-1h-2024-08.zip",
+        "bytes": 41335,
+        "sha256": "d908255a48978f6acb769c4b856a3307c58a8c19dbf2b3b7f10067245d5e8b89"
+      },
+      {
+        "file": "ETHUSDT-1h-2024-09.zip",
+        "bytes": 39572,
+        "sha256": "bfbdda97d03abac469199120ec3c2f1305e2d5947e9155ff84dbeafe33cd4a67"
+      },
+      {
+        "file": "ETHUSDT-1h-2024-10.zip",
+        "bytes": 41095,
+        "sha256": "cbb13664485b6c9a6365da7ae23299b722ab5926a6aed516add486ef501883bc"
+      },
+      {
+        "file": "ETHUSDT-1h-2024-11.zip",
+        "bytes": 40916,
+        "sha256": "29cd30419b86d5dff5467a7a81d43e492aaaeb3669db216ab8badaad5fe610ec"
+      },
+      {
+        "file": "ETHUSDT-1h-2024-12.zip",
+        "bytes": 42106,
+        "sha256": "84312b7dc2b5c903853c78d94f587ef1d24b7960d7bd95f5bfe3afc3db006203"
+      }
+    ],
+    "timestamp_unit": "milliseconds for these2020..2024archives",
+    "data_terms": "Public historical exchange data; not a claim of redistribution clearance or representative multi-market coverage. Preserve upstream notices separately.",
+    "model_calls": 0,
+    "elapsed_seconds": 30.634429931640625,
+    "upstream_notice_files": [
+      {
+        "path": "README.md",
+        "revision": "d571690eb66760763b0bd6e27e8cd35603c7e244",
+        "bytes": 5282,
+        "sha256": "2e133d9945a9263a02781369078e72805eff074680f305cd5460016471c6caad"
+      }
+    ],
+    "url_template": "https://data.binance.vision/data/spot/monthly/klines/{symbol}/1h/{file}; symbol is first filename field; .CHECKSUM bytes and exact official validation retained in authorraw/source-lock.json."
+  },
+  "boundary_clarification": "Firsteligibledecision2020-01-16has14completehistoricaldailyRV values fromlocked2020-onwardsbars; Jan1RV lacks2019Dec31closeandisexplicitlyunavailable, notfilled.",
+  "interface_revision": "0.1.1: callerTaskSpecdoesnotrequirebatchinvariance; originalstarter-onlyextraassertionremoved"
+}

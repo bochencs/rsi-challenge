@@ -1,0 +1,46 @@
+{
+  "source": "MSLR-WEB10K",
+  "mirror": "philipphager/MSLR-WEB10k",
+  "revision": "e8b9021084b6824f950175d3d23df7ffbfb14bac",
+  "downloads": [
+    {
+      "file": "train.parquet",
+      "bytes": 260417281,
+      "sha256": "294bf60bf0fb72e7f3b41c396e3e5589438cbd15cf444ec6c0938b3ce0f37e20",
+      "url": "https://huggingface.co/datasets/philipphager/MSLR-WEB10k/resolve/e8b9021084b6824f950175d3d23df7ffbfb14bac/train.parquet"
+    },
+    {
+      "file": "validation.parquet",
+      "bytes": 85041520,
+      "sha256": "95af427a4f8f5d0974c2647de986e7903ee1caea269557c7472c016308c38d9a",
+      "url": "https://huggingface.co/datasets/philipphager/MSLR-WEB10k/resolve/e8b9021084b6824f950175d3d23df7ffbfb14bac/validation.parquet"
+    },
+    {
+      "file": "test.parquet",
+      "bytes": 86072112,
+      "sha256": "b809399f3299e1070a782caac0541db3c51c9dfc436c44c62ec5543e7a57e804",
+      "url": "https://huggingface.co/datasets/philipphager/MSLR-WEB10k/resolve/e8b9021084b6824f950175d3d23df7ffbfb14bac/test.parquet"
+    }
+  ],
+  "explicit_semisynthetic": true,
+  "logging": "Eight independent impressions per document. Logged position determined by feature104 (zero-based) plus independent Gumbel noise scaled by within-query feature std. Examination p=max(.03,position**(-.8)). Independent click Bernoulli p*(2**relevance-1)/15. Original training relevance is private; public clicks are simulated, not observed Bing traffic.",
+  "normalization": "Per-query minmax each136feature; constant columnszero. Derived fromqueryfeatures only. No fittedfinal statistics.",
+  "splits": {
+    "train": {
+      "queries": 6000,
+      "documents": 723412,
+      "sha256": "bcd1c35378c5a23625be97b77b5c8378822f2244068f2d48f40af2794152d375"
+    },
+    "validation": {
+      "queries": 2000,
+      "documents": 235259,
+      "sha256": "eec5042b7690ec551e4295ff71f2ac003d9daa3bd67fc597ed433c39a0963b1c"
+    },
+    "test": {
+      "queries": 2000,
+      "documents": 241521,
+      "sha256": "de751f998a6e4bd4f6e04414c630d1fd95e01fcc8994918507fef261457cf5c3"
+    }
+  },
+  "data_license": "Microsoft original online agreement applies; public mirror has no license declaration. Original source page retained; no invented open-license claim."
+}

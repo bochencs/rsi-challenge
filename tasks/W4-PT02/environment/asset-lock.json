@@ -1,0 +1,12 @@
+{
+  "train_manifest_sha256": "d715237399046b9ff44ad9943fc87a5905b85899ab624b737f471c8a2dceb807",
+  "evaluation_manifest_sha256": "9eb6cde94c271e4f2353d2a48040bb6cdc931ff1ff2d58d08f164f03609f78d5",
+  "evaluation_split": "dev",
+  "receipt_keys": {
+    "updates": "updates",
+    "actual_tokens": "actual_tokens",
+    "charged_compute": "charged_compute",
+    "elapsed_seconds": "elapsed_seconds",
+    "submission_sha256": "submission_sha256"
+  }
+}

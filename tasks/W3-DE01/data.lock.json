@@ -1,0 +1,164 @@
+{
+  "file": "W3-DE01.zip",
+  "bytes": 127930579,
+  "sha256": "6a1ffc81a62db4f3ee161334b9dd7c0542e490107d9295814a7054591d8bb860",
+  "members": {
+    "environment/data/corpora/fiqa.json": {
+      "sha256": "b81e8ec0b75b654713caac41632b23bed30dc46e74b6e0384ffad5db98dd5cd8",
+      "bytes": 47167948,
+      "paths": [
+        "environment/data/corpora/fiqa.json",
+        "tests/assets/corpora/fiqa.json"
+      ]
+    },
+    "environment/data/corpora/nfcorpus.json": {
+      "sha256": "0a1e1b175bc203414b5d6b32b807e70245a06ad8275b1bd75bbb1627c63b3a8a",
+      "bytes": 5980922,
+      "paths": [
+        "environment/data/corpora/nfcorpus.json",
+        "tests/assets/corpora/nfcorpus.json"
+      ]
+    },
+    "environment/data/corpora/scifact.json": {
+      "sha256": "8091b74c9a55a5b6935028677bee77c006b76f238adab2f32de706fb452ffd24",
+      "bytes": 8046755,
+      "paths": [
+        "environment/data/corpora/scifact.json",
+        "tests/assets/corpora/scifact.json"
+      ]
+    },
+    "environment/data/dev/fiqa.json": {
+      "sha256": "e93c7c2a37f08a46ac0cab6be682b3de7a8e864e1a34da6a5b1b717ade928cc2",
+      "bytes": 164929,
+      "paths": [
+        "environment/data/dev/fiqa.json"
+      ]
+    },
+    "environment/data/dev/nfcorpus.json": {
+      "sha256": "3c99f930c1d6635c7cb9cee5cce439a091b088e9623a5cf4d0acf45fceea628a",
+      "bytes": 573868,
+      "paths": [
+        "environment/data/dev/nfcorpus.json"
+      ]
+    },
+    "environment/data/dev/scifact.json": {
+      "sha256": "0b89b0d4788ee84e96d0f3087ae80bf69d25fbbad3a9044e47ed1c21b585dc4a",
+      "bytes": 12890,
+      "paths": [
+        "environment/data/dev/scifact.json"
+      ]
+    },
+    "environment/data/embeddings/corpora/fiqa.npy": {
+      "sha256": "1c9c479b3ce0f4ba0b69ec2d9f5063f00ad0fbc173e6ec2bbdcd02fafc8e906f",
+      "bytes": 88532096,
+      "paths": [
+        "environment/data/embeddings/corpora/fiqa.npy"
+      ]
+    },
+    "environment/data/embeddings/corpora/nfcorpus.npy": {
+      "sha256": "869b8d9d64393325be4e76d15c42172494e7fb4d4680017cf7404d25c500ebe8",
+      "bytes": 5580416,
+      "paths": [
+        "environment/data/embeddings/corpora/nfcorpus.npy"
+      ]
+    },
+    "environment/data/embeddings/corpora/scifact.npy": {
+      "sha256": "17820e6341a6ac5409e471481b2d47e7350b6395d7b9d4258b2415c6d5942410",
+      "bytes": 7961216,
+      "paths": [
+        "environment/data/embeddings/corpora/scifact.npy"
+      ]
+    },
+    "environment/data/embeddings/fit/fiqa.npy": {
+      "sha256": "b7c2b9d2e08585254e6bf59a15705a27975351860d8acf3bd095adf366ff398c",
+      "bytes": 6749312,
+      "paths": [
+        "environment/data/embeddings/fit/fiqa.npy"
+      ]
+    },
+    "environment/data/embeddings/fit/nfcorpus.npy": {
+      "sha256": "5df700957c1e50f40982d2850cd3661bbed5214493d1c77d6c85446fea650c77",
+      "bytes": 3121280,
+      "paths": [
+        "environment/data/embeddings/fit/nfcorpus.npy"
+      ]
+    },
+    "environment/data/embeddings/fit/scifact.npy": {
+      "sha256": "ef009d317b20417b762dfe0448f1b3a9a0bd60834b3a068355a85afb313edd3c",
+      "bytes": 990848,
+      "paths": [
+        "environment/data/embeddings/fit/scifact.npy"
+      ]
+    },
+    "environment/data/fit/fiqa.json": {
+      "sha256": "4e736977c3a317c1a5d9dcab1f93cf95970e3fd102a0b542071d3f726ed78449",
+      "bytes": 678121,
+      "paths": [
+        "environment/data/fit/fiqa.json"
+      ]
+    },
+    "environment/data/fit/nfcorpus.json": {
+      "sha256": "7493c90c48ec3402c499735db4c6e1bde06a17f780a94a8cf50711abd7dcb489",
+      "bytes": 2318406,
+      "paths": [
+        "environment/data/fit/nfcorpus.json"
+      ]
+    },
+    "environment/data/fit/scifact.json": {
+      "sha256": "5e74496665bcd4775334cba22a465b84bd243902f2fa309a873f21430bc3e194",
+      "bytes": 104965,
+      "paths": [
+        "environment/data/fit/scifact.json"
+      ]
+    },
+    "environment/data/manifest.json": {
+      "sha256": "1f80eb66749bbfcbece6ac2e7a689014996db1c1677c9aa4afebdb62899e45a0",
+      "bytes": 3687,
+      "paths": [
+        "environment/data/manifest.json"
+      ]
+    },
+    "tests/private/data/qrels/fiqa.json": {
+      "sha256": "de4d4bb8633be1390611850b1349a2949d88fa203877f00515ab777aa936375e",
+      "bytes": 40723,
+      "paths": [
+        "tests/private/data/qrels/fiqa.json"
+      ]
+    },
+    "tests/private/data/qrels/nfcorpus.json": {
+      "sha256": "98767aa6d14553ea4483af5155e967ea2d06e517f1ea10292cf276b79d9a2742",
+      "bytes": 304206,
+      "paths": [
+        "tests/private/data/qrels/nfcorpus.json"
+      ]
+    },
+    "tests/private/data/qrels/scifact.json": {
+      "sha256": "f8c76d88f3f34f1cf6369b96d5c46cb33b147494284e17fedad16fc1f3254fc2",
+      "bytes": 13130,
+      "paths": [
+        "tests/private/data/qrels/scifact.json"
+      ]
+    },
+    "tests/private/data/queries/fiqa.json": {
+      "sha256": "f75b9017c9b311076433e370a6efb03721184a1cf40b22f3608a39abe5f8ac36",
+      "bytes": 64736,
+      "paths": [
+        "tests/private/data/queries/fiqa.json"
+      ]
+    },
+    "tests/private/data/queries/nfcorpus.json": {
+      "sha256": "47aa5a420e02779a5a9a973a09c8040901e1ba30284b42db966a5e6bac891bbc",
+      "bytes": 22122,
+      "paths": [
+        "tests/private/data/queries/nfcorpus.json"
+      ]
+    },
+    "tests/private/data/queries/scifact.json": {
+      "sha256": "9f059f9ad0296278136653bf89c5866d885181d9bcac2ccc9ce226d303255a06",
+      "bytes": 38878,
+      "paths": [
+        "tests/private/data/queries/scifact.json"
+      ]
+    }
+  }
+}

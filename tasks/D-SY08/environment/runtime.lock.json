@@ -1,0 +1,20 @@
+{
+  "base_id": "rsi-cpu-ml-v1",
+  "dockerfile_from": "rsi-cpu-ml-v1",
+  "archive_sha256": "1f794624ede64969e4447a7197e736b11d94ffa88dc30db267872a7febb4149f",
+  "digest_kind": "sha256-of-Charliecloud-tar.gz-not-OCI-registry-digest",
+  "python_version": "Python 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\n",
+  "python_packages": [
+    "joblib==1.5.2",
+    "numpy==2.2.6",
+    "pandas==2.3.3",
+    "pyarrow==20.0.0",
+    "python-dateutil==2.9.0.post0",
+    "pytz==2025.2",
+    "scikit-learn==1.7.2",
+    "scipy==1.15.3",
+    "six==1.17.0",
+    "threadpoolctl==3.6.0",
+    "tzdata==2025.2"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "task_id": "W2-PT06A",
+  "selection_namespace": "W2-PT06A/group-selection/v1/2026-11-02",
+  "split_namespace": "W2-PT06A/component-split/v1/2026-11-02",
+  "selection_caps": {"technical_thread_groups": 10000, "general_url_document_groups": 20000},
+  "selection": "For each source, census all distinct valid native canonical group keys. Rank by SHA256(namespace + NUL + source_id + NUL + group_key), then group_key; select the first cap. Selection precedes attribution/token eligibility and has no refill. Keep every eligible full row in a selected group. No model losses are consulted.",
+  "split": "Group eligible selected rows into components across both pools, then hash SHA256(split_namespace + NUL + component_id). Interpret all 256 bits as an unsigned integer h. train if 100*h < 80*2^256; dev if below 90*2^256; qualification if below 95*2^256; otherwise final.",
+  "component_id": "component: followed by SHA256 of the sorted document IDs, each followed by LF",
+  "document_id": "source_id:immutable_source_revision:zero-based-source-row-index padded to 12 decimal digits",
+  "ordering": "Strict lexicographic UTF-8 document ID order within each exported split",
+  "technical_group": "stackoverflow.com:question_id",
+  "general_group": "Conservative canonical URL; all rows for that URL stay together",
+  "canonical_url": "Accept HTTP/HTTPS with hostname, no credentials. Lowercase hostname; remove original scheme default port; use https; empty path becomes /. Remove fragments and query fields whose raw key starts utm_ or equals fbclid/gclid. Preserve other raw query fields and path. For stackoverflow.com, /questions/<qid>[/slug...] and /q/<qid>[/...] become /questions/<qid>. Derived selected-thread answer aliases /a/<answer_id> join that thread. No percent-decoding, path case-folding or external URL resolution.",
+  "text": {
+    "technical": "Question LF LF + HTML-to-text of the whole original question, followed by every original answer sorted by numeric answer_id, each prefixed by LF LF --- Answer <id> --- LF LF. Duplicate answer IDs are an error. HTML parser suppresses script/style; block tags and br produce line boundaries; pre/code character data preserves whitespace; other character-data whitespace runs become one space. Character references are decoded. No byte/token truncation.",
+    "general": "Original text string unchanged",
+    "attribution": "Retain source row provenance and original metadata. Technical question needs one consistent cached API owner with positive user_id, nonempty display_name, and matching stackoverflow.com/users/<id> link, plus a question link matching qid. Every answer needs original nonempty author, positive author_id and matching author_profile. Missing/conflicting/unresolvable attribution excludes the whole row, with exact reason counts and no refill. General records retain original URL and all original non-text fields; no unknown author identity is invented. Source license strings are upstream declarations, not a newly established per-post legal finding."
+  },
+  "duplicate_normalization": "NFKC followed by split/join of Unicode whitespace; case and punctuation preserved",
+  "exact_edges": "Star edges for equal normalized text, native thread identities and all declared canonical URL aliases",
+  "near_duplicates": {
+    "words": "Whitespace-separated normalized words, case and punctuation preserved",
+    "shingles": "Sets of consecutive 5-word tuples; a document with fewer than 5 words uses its entire tuple as one shingle",
+    "serialization": "UTF-8 compact ensure_ascii=false JSON array for each tuple",
+    "minhash": {"library": "datasketch==1.6.5", "num_perm": 128, "seed": 0, "bands": 16, "rows_per_band": 8},
+    "candidate_matching": "LSH query against all earlier eligible documents in ID order; skip equal-normalized-text pairs already connected by exact edges",
+    "verified_edge": "Exact original-shingle-set intersection and union cardinalities; add edge iff 5*intersection >= 4*union",
+    "scope": "Declared LSH candidate matching, not exhaustive semantic deduplication"
+  },
+  "tokenization": {"tokenizers": "0.20.3", "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624", "add_special_tokens": false, "truncation": false, "padding": false, "minimum_content_tokens": 1, "eos_id": 0, "eos_storage": "Not stored; appended by sampler/evaluator", "usable_target_count": "Number of content tokens"},
+  "storage": "documents.jsonl contains public ID/order, full text, attribution, group_id, usable_target_count and token_offset; tokens.u32 is little-endian uint32 content IDs; offsets.u64 is little-endian uint64 N+1 offsets; manifest.json binds all three files and the ID order",
+  "publication": "Only train/dev trees and public aggregate census/source-lock/data-manifest are public. Full duplicate edges, exclusions, selection membership, qualification/final documents and membership manifests remain author/verifier-side. Historical pretraining overlap is unknown; no contamination-free claim.",
+  "phases": "Loss-free constructor only. It never trains or invokes qualification. Completion is recorded separately from progress; insufficient domains block admission. Independent construction audit remains required."
+}

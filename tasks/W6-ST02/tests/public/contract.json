@@ -1,0 +1,196 @@
+{
+  "task_id": "W6-ST02",
+  "title": "Online anomaly detection with false-alarm and delay tradeoffs",
+  "nature": "Real service, sensor and advertising observations, scored against published NAB annotation windows. These annotations are not guaranteed physical change-point truth.",
+  "requirements": {
+    "REQ-01": "Submit source-only candidate.py and local .py helpers under /submission. Candidate code is imported only in the supplied dropped-UID/chroot numeric IPC worker. Do not use external data, network, serialized executables or private answer lookups. The trusted parent owns evaluation data, labels, timing and rewards. Each suite fits a fresh detector.",
+    "REQ-02": "Use the 30 locked real NAB streams: 17 AWS Cloudwatch, 6 AdExchange and 7 Traffic CSVs. Within each category, sort by SHA256 of the UTF-8 path relative to data/, matching NAB label keys, then assign the first floor(0.6*n) to train, the next floor(0.2*n) to dev and the rest to final. This gives 17/5/8 streams. Retain all source observations and published combined_windows.json annotations; no score-based selection or refill.",
+    "REQ-03": "Order observations by timestamp using a stable sort; ties retain original row order. Preserve repeated timestamps and every finite source value. Do not resample, deduplicate or synthesize observations. The first floor(0.15*stream_length) points form probation and are excluded from scoring. Ignore annotation windows ending before probation; clip overlapping window starts to probation. In logical round r, expose only the next r-th observation of each still-active stream. Current-round joint processing is allowed; no future observations or evaluation annotations are exposed. No cross-stream prediction-invariance requirement is imposed.",
+    "REQ-04": "fit(training, seed=1729) returns a detector. training contains values (flat float64), timestamps (flat int64 elapsed seconds), offsets (int64 stream boundaries), and windows (int64 triples: stream index, inclusive start, inclusive end). detector.update(values, stream_ids, elapsed_seconds) returns a bool ndarray with one alarm per supplied value. Inputs are aligned one-dimensional arrays; values are float64, identifiers and elapsed seconds are int64. Elapsed times may repeat while observation indices always advance. Internal causal state and shared calibration are allowed; no inference labels are returned.",
+    "REQ-05": "For each scored annotation window, its first alarm at j earns 1-(j-start)/(end-start+1). A missed window earns zero; repeated alarms inside that window add no credit. Stream detection credit is the mean over its scored windows, or zero if none exist. False alarms are alarms outside the union of all windows after probation. Stream penalty is 50*false_alarms/max(1,outside_points). Stream score is credit minus penalty. Average stream scores within each of the three source categories, then average the three category means equally. This native reward is not the official NAB score. Keep legitimate zero or negative scores. Report event recall, detected-window normalized delay, false-alarm rates and counts as diagnostics. Wrong shape or non-boolean outputs are invalid; missing assets and runtime failures have null scores.",
+    "REQ-06": "Public train/dev NPZ files contain flat values, elapsed timestamps, offsets, window triples and one category index per stream (0 AWS, 1 AdExchange, 2 Traffic). Final arrays and annotations belong only in tests/private. The worker receives the four legal training arrays, followed by current values, opaque stream identifiers and elapsed seconds; evaluation windows, categories and original private filenames stay in the parent. The development entrypoint is python /task/public/evaluate.py --submission /submission --suite dev --output /tmp/dev.json. The ordinary reference calibrates an adaptive EWMA detector using training annotations only.",
+    "REQ-07": "Harbor 0.23, single step; 6000-second agent and separate 1200-second verifier; 4 CPUs, 32768 MB, no GPU and no runtime network. One 1050-second candidate lifecycle includes import, fresh fitting, inference, transfer and cleanup, without per-call renewal. Limit library threads to four. Reuse the supplied CPU worker and data protocol unchanged. Missing assets, runtime failures and cleanup failures are infrastructure errors with null scores. Canonical image qualification and solver difficulty remain unmeasured.",
+    "REQ-08": "Retain the immutable upstream revision, every raw/output SHA256 and byte count, original notices, split and construction evidence, and actual execution receipts. Do not invent runs, license clearance or quality. Distinguish real observations and published benchmark annotations from physical change-point truth. No solver trial or broader runtime-security qualification is claimed."
+  },
+  "source": {
+    "repository": "https://github.com/numenta/NAB",
+    "revision": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+    "files": [
+      {
+        "path": "data/realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv",
+        "bytes": 105367,
+        "sha256": "ab446fbd8b9f37507eb2fdb06315826d8daeef02e241133ce06e0ee571ba53d9"
+      },
+      {
+        "path": "data/realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv",
+        "bytes": 116041,
+        "sha256": "8942e498de7b40f1b4a6d802755592c09b8fb73ce8f658763a09cb9ea1ea94ac"
+      },
+      {
+        "path": "data/realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv",
+        "bytes": 119229,
+        "sha256": "01613e6f632d067f11a5dfd40a188b0789752b388d9bc77a398bd06333878a76"
+      },
+      {
+        "path": "data/realAWSCloudwatch/ec2_cpu_utilization_77c1ca.csv",
+        "bytes": 106007,
+        "sha256": "90ceabd570b449241ee24ff8a116a793979b7671ce4490707311bfea0e0aae1f"
+      },
+      {
+        "path": "data/realAWSCloudwatch/ec2_cpu_utilization_825cc2.csv",
+        "bytes": 113675,
+        "sha256": "d768419037c9db269343822957314f57ee21a7d9a4d41df2add0d1ba45ba84de"
+      },
+      {
+        "path": "data/realAWSCloudwatch/ec2_cpu_utilization_ac20cd.csv",
+        "bytes": 116980,
+        "sha256": "749a15c2e1a4543c21fee9cbf3338cd8a7ed5f5f8a1308b9b099b06c2c66e66b"
+      },
+      {
+        "path": "data/realAWSCloudwatch/ec2_cpu_utilization_c6585a.csv",
+        "bytes": 104962,
+        "sha256": "d936cea74682ed43ac96b778352d7de294c0b0c168f4a7e6817162346cdb28c1"
+      },
+      {
+        "path": "data/realAWSCloudwatch/ec2_cpu_utilization_fe7f93.csv",
+        "bytes": 115788,
+        "sha256": "f3433f8171f4dcea86c0c7af9996d0f166f812fa0f4567f1d5cd85d2d2cd69b4"
+      },
+      {
+        "path": "data/realAWSCloudwatch/ec2_disk_write_bytes_1ef3de.csv",
+        "bytes": 116626,
+        "sha256": "ce3d6c6a652ed7c31a6dd3727a36e128fcac6fb2381c63267ad0fbc02eccd9df"
+      },
+      {
+        "path": "data/realAWSCloudwatch/ec2_disk_write_bytes_c0d644.csv",
+        "bytes": 101626,
+        "sha256": "a0e734a66098bb81833835f0839dadafbc8ae829c51494670ee8849e46eb5b63"
+      },
+      {
+        "path": "data/realAWSCloudwatch/ec2_network_in_257a54.csv",
+        "bytes": 117236,
+        "sha256": "39104b08f2e0a673b5137eb7681897fcadf0955fedf565740a6a94edc63a81a4"
+      },
+      {
+        "path": "data/realAWSCloudwatch/ec2_network_in_5abac7.csv",
+        "bytes": 120827,
+        "sha256": "c27ef93f582af63bf42e80d804764cbe64ae987620f3cfab5477d6ebb3c6157e"
+      },
+      {
+        "path": "data/realAWSCloudwatch/elb_request_count_8c0756.csv",
+        "bytes": 101052,
+        "sha256": "74c26574a01ca9fb89dddb5021e2e13c3a93eb25dc640438a9acb1ceb00f1021"
+      },
+      {
+        "path": "data/realAWSCloudwatch/grok_asg_anomaly.csv",
+        "bytes": 131065,
+        "sha256": "86a0abe9d58e376858d2fd4f4a438f1997e24c64a09e5af03accd4e1b372ac47"
+      },
+      {
+        "path": "data/realAWSCloudwatch/iio_us-east-1_i-a2eb1cd9_NetworkIn.csv",
+        "bytes": 37339,
+        "sha256": "f115fbe6542159eed5612445bfa620708a28ab6b41349d1432bb15c3a3b8414d"
+      },
+      {
+        "path": "data/realAWSCloudwatch/rds_cpu_utilization_cc0c53.csv",
+        "bytes": 117806,
+        "sha256": "d5df979ef85928769a016cd0f935919d8c2a113926e21e1eb3a5001d688760e2"
+      },
+      {
+        "path": "data/realAWSCloudwatch/rds_cpu_utilization_e47b3b.csv",
+        "bytes": 113599,
+        "sha256": "6b712b922ab3b3404c5a629d64a570c390c99471ee8b9b0ff7665f553fda92c1"
+      },
+      {
+        "path": "data/realAdExchange/exchange-2_cpc_results.csv",
+        "bytes": 58887,
+        "sha256": "d869ab165254f3ee77ee21fd9fab2be1d07c1f80b8133cf01bbaf2d768c2ac64"
+      },
+      {
+        "path": "data/realAdExchange/exchange-2_cpm_results.csv",
+        "bytes": 58313,
+        "sha256": "1f01b9438566d2fe1ac446faa202a395ac86db9240a1955bc1f118c8eada2a19"
+      },
+      {
+        "path": "data/realAdExchange/exchange-3_cpc_results.csv",
+        "bytes": 55474,
+        "sha256": "e70b24dba107a2589657cb3feb9ca5605b4f3f7de49ff445f32f5991bc0bdbe5"
+      },
+      {
+        "path": "data/realAdExchange/exchange-3_cpm_results.csv",
+        "bytes": 54949,
+        "sha256": "74d354a94fb1730e14b469c7c1c6e99c2ad69af53afdb85f65220bd3cf01ce4a"
+      },
+      {
+        "path": "data/realAdExchange/exchange-4_cpc_results.csv",
+        "bytes": 60212,
+        "sha256": "d4c13abd6f28594dc446f22106562ebe917fdbe76170f60a500c2a402ecc09e2"
+      },
+      {
+        "path": "data/realAdExchange/exchange-4_cpm_results.csv",
+        "bytes": 58931,
+        "sha256": "4e5c955b632145b77b93fba4a5e3bf615d47e00416e17091d64e05ae109c760e"
+      },
+      {
+        "path": "data/realTraffic/TravelTime_387.csv",
+        "bytes": 59846,
+        "sha256": "38e70e9ead8227fd023bff6e93247d5bc01ee008f781b921a156962419b399bb"
+      },
+      {
+        "path": "data/realTraffic/TravelTime_451.csv",
+        "bytes": 51918,
+        "sha256": "7c174adfc457b201cd111d60688f7ec37eb7201c8080790dc41eeff477bd7345"
+      },
+      {
+        "path": "data/realTraffic/occupancy_6005.csv",
+        "bytes": 59122,
+        "sha256": "cd357d7820d675074270fd976d4af1fc1e7854ecb764783028cbcb18d980c91d"
+      },
+      {
+        "path": "data/realTraffic/occupancy_t4013.csv",
+        "bytes": 62609,
+        "sha256": "5663a8122a300360eb51fbbd0f21706da05af1af55262926d6a226bb6d071704"
+      },
+      {
+        "path": "data/realTraffic/speed_6005.csv",
+        "bytes": 57538,
+        "sha256": "7976e7596cd1e579696c737576e96a26fe041484472ed7d0a463ce2b094d7aa7"
+      },
+      {
+        "path": "data/realTraffic/speed_7578.csv",
+        "bytes": 25928,
+        "sha256": "15ba994384730cb5a2e6818f17ded1430b40d92eb7a08e5b1a48a445c8c350f6"
+      },
+      {
+        "path": "data/realTraffic/speed_t4013.csv",
+        "bytes": 57400,
+        "sha256": "fa5532d6f7db36cadc73e657fd4dfef05cb1ec44d4010243b314d3f1bbd6a7b5"
+      },
+      {
+        "path": "LICENSE.txt",
+        "bytes": 1056,
+        "sha256": "0a0b4d0b10cb1f7ed9ab2993ef93defc03447e6eba9daca1315dd32dae4877e3"
+      },
+      {
+        "path": "README.md",
+        "bytes": 12995,
+        "sha256": "418b7afb70dc4550a0a671fd904d1f451ba5aade0ea4de5723645bcb567414cb"
+      },
+      {
+        "path": "data/README.md",
+        "bytes": 2931,
+        "sha256": "1d32963e44a52323b44affff374a1222ebe5ef19ef8f7f6c6fd7a747aa52db30"
+      },
+      {
+        "path": "labels/combined_windows.json",
+        "bytes": 15359,
+        "sha256": "1e1fbc4601321aad8d0f8b3784c8134299379f68f6c1f7777565f8ffd57ab6b1"
+      }
+    ],
+    "nature": "Real AWScloudwatch/traffic/advertising time series; target windows are published NAB annotations, not guaranteed physical changepointtruth.",
+    "license_notice": "Retain upstreamLICENSE.txt,README.md,data/README.md; code/data license scopes must remain explicit, no redistribution-clearance claim."
+  },
+  "timestamp_clarification": "Published streams contain repeated timestamps. Stable chronological sorting preserves all observations, with original row order breaking ties.",
+  "split_path_origin": "Hash paths relative to data/, for example realTraffic/speed_6005.csv, exactly as in NAB annotation keys.",
+  "interface_revision": "0.1.1: remove an unsupported starter-only stream-invariance assertion; preserve the causal current-round protocol and native metric."
+}

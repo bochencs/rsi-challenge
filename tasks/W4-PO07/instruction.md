@@ -1,0 +1,3 @@
+Combine three task-specialized LoRA adapters into one model that works well across math, reading comprehension and science questions. You may change the parameter merge, compress or concatenate ranks, or tune the result using public calibration data.
+
+Leave only `adapter.safetensors` and `adapter_config.json` in `/submission`; the same merged adapter is evaluated on every task. Run `python /task/public/evaluate.py --submission /submission --suite dev --output /tmp/dev.json` for feedback. You have one H100 or RTX PRO 6000 GPU and 6000 seconds, offline. The real source adapters, calibration data and format contract are under `/task/`.

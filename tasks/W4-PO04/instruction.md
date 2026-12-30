@@ -1,0 +1,3 @@
+Improve a small math model using preference pairs whose labels are sometimes wrong. The four training groups have known flip rates; a clean calibration set is available. Your learned model is judged against mathematical correctness on new questions.
+
+Train with the supplied public data and leave only `adapter.safetensors` and `adapter_config.json` in `/submission`. Run `python /task/public/evaluate.py --submission /submission --suite dev --output /tmp/dev.json` for feedback. You have one H100 or RTX PRO 6000 GPU and 6000 seconds, offline. The exact adapter format, noise mechanism and likelihood score are defined in `/task/public/contract.json` and `/task/data/README.md`.

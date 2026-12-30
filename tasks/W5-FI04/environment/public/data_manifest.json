@@ -1,0 +1,58 @@
+{
+  "construction": "complete UTC days and actual previous-day context; no resampling",
+  "date_encoding": "YYYYMMDD",
+  "feature_names": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "asset_is_eth"
+  ],
+  "files": {
+    "environment/data/dev.npz": {
+      "bytes": 750415,
+      "sha256": "32f1c33382f10c9d0ada917eefc1fcf358714f264efcd47b46d71ac0e9bbe28f"
+    },
+    "environment/data/train.npz": {
+      "bytes": 2286399,
+      "sha256": "b6505cc15caa44f6bb1f7890d0be35b5883b66cef7c50b979c151c5bc3e5eb12"
+    },
+    "environment/public/DATACARD.md": {
+      "bytes": 4189,
+      "sha256": "674385f3df2f32e6c7c57dc42d55a4511946357e3af804cd30152d63ac1b06b8"
+    },
+    "environment/public/feature_names.json": {
+      "bytes": 73,
+      "sha256": "d12342d011638112932db62b35a1c028fb7c6951a290c554b90c827022e29000"
+    }
+  },
+  "redistribution_clearance": "not established",
+  "scope": "one exchange, two crypto assets, controlled execution model",
+  "source": "Binance public historical spot monthly 1h klines",
+  "source_url_template": "https://data.binance.vision/data/spot/monthly/klines/{symbol}/1h/{file}",
+  "splits": {
+    "dev": {
+      "dated_batches": 363,
+      "episodes": 726,
+      "episodes_by_asset": {
+        "BTCUSDT": 363,
+        "ETHUSDT": 363
+      },
+      "first_date": 20230101,
+      "last_date": 20231231
+    },
+    "train": {
+      "dated_batches": 1067,
+      "episodes": 2134,
+      "episodes_by_asset": {
+        "BTCUSDT": 1067,
+        "ETHUSDT": 1067
+      },
+      "first_date": 20200102,
+      "last_date": 20221231
+    }
+  },
+  "task_id": "W5-FI04",
+  "timestamp_unit": "milliseconds"
+}

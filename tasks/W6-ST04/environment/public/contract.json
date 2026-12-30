@@ -1,0 +1,43 @@
+{
+  "task_id": "W6-ST04",
+  "title": "Budgeted uplift policies with controlled potential outcomes",
+  "nature": "Explicitly semisynthetic potential outcomes and randomized treatment on real borrower covariates. This is not a real randomized trial or evidence about credit-treatment effects.",
+  "requirements": {
+    "REQ-01": "Submit source-only candidate.py and local .py helpers under /submission. Import candidate code only inside the supplied dropped-UID/chroot numeric IPC worker. No external data, network, serialized executables, private answer lookups or candidate-owned rewards. The trusted parent owns evaluation arrays, tie-breaking, policy selection and scoring. Fit a fresh model for each suite.",
+    "REQ-02": "Use the 23 real covariate columns from all 30,000 UCI Default of Credit Card Clients records; do not use the original default label as an outcome or counterfactual. Sort IDs by SHA256(ASCII W6-ST04/split/v1: + decimal ID): train 18000, dev 6000, final 6000. Standardize all 23 numeric columns using train-only mean and population standard deviation, replacing zero standard deviation with one, then clip to [-5,5]. Public normalization metadata records these values. Candidate-facing X is this standardized z; original covariates remain in author evidence.",
+    "REQ-03": "The controlled generator draws fixed private w0,w1 in R^23 with iid Normal(0,0.35) entries and b1~Normal(0,0.2), with b0=-0.3. Set mu0=sigmoid(w0 dot z+b0), delta=0.15*tanh(w1 dot z+0.4*sin(z0)*z5+b1), and mu1=clip(mu0+delta,0.02,0.98). Independently draw T~Bernoulli(0.5), then factual Y~Bernoulli(muT). One private PCG64 seed fixes coefficients and all draws once; do not reroll or search seeds. Publish the family and known propensity 0.5, but never publish the exact coefficients or potential means. These are controlled outcomes on real covariates, not real causal credit outcomes.",
+    "REQ-04": "fit(Xtrain, Ttrain, Ytrain, propensity, feature_names, seed=1729) returns a model. model.score(X) returns finite float64 priorities with shape (n,), larger meaning higher treatment priority. Causal estimators and objectives are unrestricted within the source/data budget. Dev fits train facts only; final fits train+dev factual X,T,Y,p only. Never stage IDs, potential means or generator parameters for fitting or inference.",
+    "REQ-05": "The parent selects exactly ceil(0.2*n) heldout rows, by descending priority then ascending original ID for ties. Final native reward is sum(selected*(mu1-mu0))/n, expected incremental outcome probability per population member. Keep legitimate negative values; do not clip or normalize by a baseline. Report selected mean CATE, treatment fraction and private oracle-budget regret as diagnostics. Public dev estimates the same gain from factual randomized outcomes with mean(selected*(T*Y/p-(1-T)*Y/(1-p))). This fixed-policy IPW estimator is noisy; it is not an exact oracle score. Dev standard error is reported. Invalid output and infrastructure failures are distinct from poor policy value.",
+    "REQ-06": "Public train/dev NPZs contain exactly X,T,Y,p. Public row-ID metadata is for parent-owned tie-breaking and must not enter the candidate fit input. Dev potential means remain author-only. Private final contains X,ids,mu0,mu1, with known p=0.5; final factual Y is unnecessary for expected-value scoring. The final fit uses public facts only. Development entrypoint: python /task/public/evaluate.py --submission /submission --suite dev --output /tmp/dev.json. No public evaluation service or public counterfactual supervision is introduced.",
+    "REQ-07": "Harbor 0.23 single step; 6000-second agent and separate 1200-second verifier; 4 CPUs, 32768 MB, no GPU or runtime network. A single 1050-second candidate lifecycle includes import, fresh fitting, scoring, transfer and cleanup. Reuse the supplied CPU worker and transport unchanged, with library threads limited to four. Missing assets, runtime errors or cleanup failures have null scores. Canonical image qualification and solver difficulty remain unmeasured.",
+    "REQ-08": "Retain exact source identities, actual raw/output SHA256 and byte counts, original notices, train-only normalization, private generator evidence, split records and execution receipts. Label all treatment and outcome generation as semisynthetic. Do not claim a real trial, factual counterfactual outcomes, runtime qualification or difficulty."
+  },
+  "source": {
+    "source": "UCI Default of credit card clients",
+    "source_id": 350,
+    "archive_url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+    "files": {
+      "default-credit.zip": {
+        "bytes": 5539494,
+        "sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602"
+      },
+      "uci-metadata.json": {
+        "bytes": 7253,
+        "sha256": "b92ff7a69d5b65179f61f0b01c456dc6cf69e783fbd02eb2be0a014abce1ad2b"
+      }
+    },
+    "license": "CC BY4.0 per UCI metadata; attribution required; factual defaults are observed for original borrower cohort, not counterfactual rejected applicants.",
+    "license_evidence": {
+      "url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+      "local_file": "uci-source-page.html",
+      "bytes": 172377,
+      "sha256": "8bcac08c6a3624839b8ed0b2040644e9d827e07d7dcb8f5c713c0f9f1231d643",
+      "link_present": "https://creativecommons.org/licenses/by/4.0/legalcode"
+    }
+  },
+  "public_dev_feedback_clarification": {
+    "final_metric": "Exact expected population gain using private controlled mu1-mu0.",
+    "public_dev_estimator": "Factual randomized-outcome IPW estimates the same policy-value estimand. Its finite-sample noise is reported.",
+    "data_access": "Dev mu0/mu1 and exact generator coefficients are never public or passed to candidate code. Final fitting may use dev factual X,T,Y,p only."
+  }
+}

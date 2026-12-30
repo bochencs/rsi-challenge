@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "pythia70m-pinned",
+      "kind": "hf_model",
+      "repo": "EleutherAI/pythia-70m",
+      "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+      "targets": [
+        "environment/model/base",
+        "tests/model/base"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 14256,
+          "sha256": "9a572054d777a1380b67740844abf986e5e077f53e518afbf7dd2193935f4de7"
+        },
+        {
+          "path": "config.json",
+          "bytes": 567,
+          "sha256": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43"
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 166029852,
+          "sha256": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "bytes": 99,
+          "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 2113710,
+          "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 396,
+          "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+        }
+      ]
+    }
+  ]
+}

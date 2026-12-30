@@ -1,0 +1,53 @@
+{
+  "file": "W6-ST04.zip",
+  "bytes": 2804201,
+  "sha256": "948b218a07cc3e22da56a0057fe9ab0e53c752dadd3c5391beb3406891827bd4",
+  "members": {
+    "environment/data/dev.npz": {
+      "sha256": "7ae08b3bc35866fbd1775a405646f042228a85510bf00c478d24a84ce7e7034a",
+      "bytes": 490757,
+      "paths": [
+        "environment/data/dev.npz",
+        "tests/data/dev.npz"
+      ]
+    },
+    "environment/data/train.npz": {
+      "sha256": "43192aa511203964613c5c11ea0b69df85ae538601be30193b848db10e937679",
+      "bytes": 1466538,
+      "paths": [
+        "environment/data/train.npz",
+        "tests/data/train.npz"
+      ]
+    },
+    "environment/public/row_ids.json": {
+      "sha256": "460990684ec368f1626e589aa06c33c01ada19565126f5cadfcf88a1d47515f3",
+      "bytes": 255312,
+      "paths": [
+        "environment/public/row_ids.json",
+        "tests/public/row_ids.json"
+      ]
+    },
+    "environment/public/split_ids.npz": {
+      "sha256": "035715941704ae3dd1d22440107e87e9b3d4ea84a2d98cfa8a092d28344934ca",
+      "bytes": 192502,
+      "paths": [
+        "environment/public/split_ids.npz",
+        "tests/public/split_ids.npz"
+      ]
+    },
+    "tests/private/final.npz": {
+      "sha256": "ab470904823f85a43956c84d66b7ffddcd4431b8066b05d2e5cc0de12be4c79d",
+      "bytes": 586742,
+      "paths": [
+        "tests/private/final.npz"
+      ]
+    },
+    "tests/private/manifest.json": {
+      "sha256": "e100932682dee6494f7e31b92f0d95bf7dd3dba6ec7c029050b8f3afb71faab4",
+      "bytes": 3130,
+      "paths": [
+        "tests/private/manifest.json"
+      ]
+    }
+  }
+}

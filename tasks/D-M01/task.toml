@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = [{ source = "/submission", destination = "submission-00" }, { source = "/logs/artifacts", destination = "excluded-implicit-artifacts", exclude = ["*"] }]
+
+[task]
+name = "rsi-challenge/D-M01"
+version = "1.0.0"
+authors = []
+keywords = ["cpu", "molecular-graphs", "source-only"]
+
+[metadata]
+author_name = "RSI Challenge"
+author_email = ""
+difficulty = "unknown"
+category = "modeling"
+tags = ["ogbg-molhiv", "implementation-only"]
+
+[agent]
+timeout_sec = 5400.0
+network_mode = "no-network"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+network_mode = "no-network"
+artifacts = [{ source = "/submission", destination = "submission" }, { source = "/logs/artifacts", exclude = ["*"] }]
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 8
+memory_mb = 32768
+storage_mb = 16384
+gpus = 0
+
+[environment]
+build_timeout_sec = 600.0
+network_mode = "no-network"
+cpus = 8
+memory_mb = 32768
+storage_mb = 16384
+gpus = 0

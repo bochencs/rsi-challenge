@@ -1,0 +1,11 @@
+Source: UCI Machine Learning Repository, Default of credit card clients, dataset 350.
+Dataset creators: I-Cheng Yeh and Che-hui Lien.
+Source page: https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients
+CC BY 4.0 according to the supplied UCI metadata/license evidence.
+License: https://creativecommons.org/licenses/by/4.0/legalcode
+The original source metadata and license-evidence page are preserved in sources/.
+Changes: deterministic 18000/6000/6000 split; training-only standardization and
+clipping of all 23 numeric covariates; controlled semisynthetic treatments,
+potential outcome probabilities and factual outcomes. Original credit-default
+labels are not used. This is not a real randomized trial or a claim of
+observed counterfactual credit outcomes. No source endorsement is implied.

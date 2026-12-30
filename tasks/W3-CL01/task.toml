@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = [{ source = "/submission", destination = "submission-00" }, { source = "/logs/artifacts", destination = "excluded-implicit-artifacts", exclude = ["*"] }]
+
+[task]
+name = "rsi-challenge/W3-CL01"
+version = "0.1.0"
+authors = []
+keywords = ["calibration", "multiclass", "cpu"]
+
+[metadata]
+author_name = "RSI Challenge"
+author_email = ""
+difficulty = "unknown"
+category = "machine-learning"
+tags = ["calibration", "data-only-submission"]
+
+[agent]
+timeout_sec = 6000.0
+network_mode = "no-network"
+
+[verifier]
+artifacts = [{ source = "/submission", destination = "submission" }, { source = "/logs/artifacts", exclude = ["*"] }]
+timeout_sec = 1200.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 4
+memory_mb = 16384
+storage_mb = 16384
+gpus = 0
+
+[environment]
+build_timeout_sec = 1200.0
+network_mode = "no-network"
+cpus = 4
+memory_mb = 16384
+storage_mb = 16384
+gpus = 0

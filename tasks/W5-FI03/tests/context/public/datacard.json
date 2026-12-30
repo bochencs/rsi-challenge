@@ -1,0 +1,51 @@
+{
+  "asset_mapping": {
+    "0": "BTCUSDT",
+    "1": "ETHUSDT"
+  },
+  "days_semantics": "UTC date.toordinal()",
+  "feature_asof": "decision D 00:00 UTC; every contributing bar close_time < D 00:00 UTC",
+  "feature_dtype": "float64",
+  "features": [
+    "asset_is_eth",
+    "logRV_prev1d",
+    "logRV_mean3d",
+    "logRV_mean7d",
+    "logRV_mean14d",
+    "return_prev1d",
+    "mean_abs_return_prev24h",
+    "max_abs_return_prev24h",
+    "mean_log_highlow_prev24h",
+    "log1p_basevolume_prev1d",
+    "log1p_meanbasevolume_prev7d"
+  ],
+  "fit": {
+    "dev": "2020-01-16 through 2022-12-31 legal rows only",
+    "final": "train plus prescribed 2023 labels released by 2024-01-01"
+  },
+  "highlow": "mean log(high/low) over previous complete UTC day",
+  "limitations": "One exchange and two crypto assets; not universal market coverage or redistribution clearance",
+  "metadata_dtype": "int64",
+  "missing_policy": "no refill; record incomplete days and unavailable historical windows",
+  "nature": "Real Binance spot OHLCV-derived daily realized volatility; no simulated returns",
+  "public_counts": {
+    "dev": {
+      "BTCUSDT": 350,
+      "ETHUSDT": 350
+    },
+    "train": {
+      "BTCUSDT": 898,
+      "ETHUSDT": 898
+    }
+  },
+  "return_prev1d": "sum of previous day hourly close-to-close log returns",
+  "row_order": "symbol, then UTC decision day",
+  "rv": "sqrt(sum of 24 squared log(close_h/close_previous_hour)))",
+  "rv_floor_before_log": 1e-08,
+  "rv_mean": "arithmetic mean of daily RV before log",
+  "target_available": "D+1 00:00 UTC",
+  "target_dtype": "float64",
+  "task_id": "W5-FI03",
+  "volume": "sum of base volume within complete UTC day; seven-day arithmetic mean before log1p",
+  "source_quality": "Reportedclose_timewithinopenhourbucket retained includingearlyhaltcloses; recordswithreportedcloseoutsidebucket excluded as invalid, causingwholeincomplete-day/history exclusion. Allrawbytes retained and exactrejectionsauthorinventory."
+}

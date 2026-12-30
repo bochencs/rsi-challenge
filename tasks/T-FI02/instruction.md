@@ -1,0 +1,7 @@
+Improve the online second-moment forecasts for complete return vectors when individual returns arrive late or go unreported. The score is the improvement in Gaussian log-score over the frozen baseline, averaged equally across three final synthetic panels; the UCI control is reported separately.
+
+Submit `/submission/candidate.py` with `create(asset_ids, seed, artifact_dir)`, returning an object with `observe(records)` and `predict(origin)`. Include required local source modules; put any numeric or JSON artifacts under `/submission/artifacts/`. The causal observation rules, matrix validity requirements, data conventions and scoring formula are specified in `/task/public/contract.md`; the public generator and data manifest are alongside it.
+
+You may fit on the supplied synthetic training and development data and generate additional independent panels with the unchanged public generator. UCI fitting is limited to rows 1–300. Use only permitted public data, respect observation availability, and keep experiment outputs outside the submission. Each final panel starts with fresh online state; permitted fitted artifacts may be reused read-only.
+
+Run `python /task/public/evaluate.py --candidate /submission --suite dev` for development feedback. You have 6000 seconds, eight CPUs and 32768 MB of reserved memory. Final candidate execution has a shared 900-second allowance within the separate 1200-second verifier allocation. Follow the contract's data-access, state and execution constraints.

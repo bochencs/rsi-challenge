@@ -1,0 +1,63 @@
+{
+  "file": "W6-CV04.zip",
+  "bytes": 378874340,
+  "sha256": "99685b258af59ea279ff3397762f98bcc6b61e8076ed0e40a9cd5e6cc8f46c05",
+  "members": {
+    "environment/data/dev.jsonl": {
+      "sha256": "e7b8609f5466ee09965001c493cd07f214dd1a6256bc0bd4961fa18800904f01",
+      "bytes": 8156,
+      "paths": [
+        "environment/data/dev.jsonl"
+      ]
+    },
+    "environment/data/dev.npz": {
+      "sha256": "cf135350058a7f55413669dcb07d87dfa14beb1bcafebec204c27b000ddb177b",
+      "bytes": 24360710,
+      "paths": [
+        "environment/data/dev.npz"
+      ]
+    },
+    "environment/data/manifest.json": {
+      "sha256": "f093cace23f2512fa7c6ff031418b3909c08e150cc6262f04472310559bfed1a",
+      "bytes": 3383,
+      "paths": [
+        "environment/data/manifest.json"
+      ]
+    },
+    "environment/data/train.jsonl": {
+      "sha256": "1c4dcaa15025f671b27ac2da16899e1c5b49be8588936ec44f2b16ff26b9e96d",
+      "bytes": 48096,
+      "paths": [
+        "environment/data/train.jsonl"
+      ]
+    },
+    "environment/data/train.npz": {
+      "sha256": "8e425ebe0615b5ac3f432aa77d3ed3af652769936f7701808e8a67ee9d4ff18c",
+      "bytes": 317769560,
+      "paths": [
+        "environment/data/train.npz"
+      ]
+    },
+    "tests/private/final.audit.json": {
+      "sha256": "33a6b7cf16c4f7b67604f35a22ce93c1d2f39c2f639651810053cd7e2fa158eb",
+      "bytes": 6319,
+      "paths": [
+        "tests/private/final.audit.json"
+      ]
+    },
+    "tests/private/final.jsonl": {
+      "sha256": "fa8689def1a21c02991d325f94747bf4e3176ac71c16c4c6f01a71297add4074",
+      "bytes": 11885,
+      "paths": [
+        "tests/private/final.jsonl"
+      ]
+    },
+    "tests/private/final.npz": {
+      "sha256": "15e34d5a230a34ab65ed4315a7ea4e7b826dafe8b28c56715b49be5233b8fa40",
+      "bytes": 36714570,
+      "paths": [
+        "tests/private/final.npz"
+      ]
+    }
+  }
+}

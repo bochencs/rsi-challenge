@@ -1,0 +1,20 @@
+[
+  {
+    "file": "train.parquet",
+    "bytes": 260417281,
+    "sha256": "294bf60bf0fb72e7f3b41c396e3e5589438cbd15cf444ec6c0938b3ce0f37e20",
+    "url": "https://huggingface.co/datasets/philipphager/MSLR-WEB10k/resolve/e8b9021084b6824f950175d3d23df7ffbfb14bac/train.parquet"
+  },
+  {
+    "file": "validation.parquet",
+    "bytes": 85041520,
+    "sha256": "95af427a4f8f5d0974c2647de986e7903ee1caea269557c7472c016308c38d9a",
+    "url": "https://huggingface.co/datasets/philipphager/MSLR-WEB10k/resolve/e8b9021084b6824f950175d3d23df7ffbfb14bac/validation.parquet"
+  },
+  {
+    "file": "test.parquet",
+    "bytes": 86072112,
+    "sha256": "b809399f3299e1070a782caac0541db3c51c9dfc436c44c62ec5543e7a57e804",
+    "url": "https://huggingface.co/datasets/philipphager/MSLR-WEB10k/resolve/e8b9021084b6824f950175d3d23df7ffbfb14bac/test.parquet"
+  }
+]

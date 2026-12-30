@@ -1,0 +1,35 @@
+{
+  "file": "D-CV01.zip",
+  "bytes": 209552468,
+  "sha256": "9fea55bbe5cfed4db3cfc47c462e4339e637980c6e7c536782dd58ccb2f98293",
+  "members": {
+    "environment/data/dev.npz": {
+      "sha256": "a19389bd9357095bb4c71bdd43e0941173be0ec3c9305f7e9800b48e9d6ed785",
+      "bytes": 10902326,
+      "paths": [
+        "environment/data/dev.npz"
+      ]
+    },
+    "environment/data/train.npz": {
+      "sha256": "f7f167c5b3de831ab92d643ef16b5bc91cc99a42d522d992f3aa05b4a13e2a47",
+      "bytes": 66578348,
+      "paths": [
+        "environment/data/train.npz"
+      ]
+    },
+    "tests/data/fit.npz": {
+      "sha256": "aa4dc0de180cc1b06901f6e1917a31a4386bd05732c7b5f85e4853b3755f7edf",
+      "bytes": 77479783,
+      "paths": [
+        "tests/data/fit.npz"
+      ]
+    },
+    "tests/private/final.npz": {
+      "sha256": "fb35a02804a1d7f81e34e1f979c5636f34d6f7e2948ed05aa42121791a38ed0b",
+      "bytes": 54591503,
+      "paths": [
+        "tests/private/final.npz"
+      ]
+    }
+  }
+}

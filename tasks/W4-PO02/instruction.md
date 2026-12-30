@@ -1,0 +1,3 @@
+Improve the order in which a small reasoning model learns from the supplied worked math problems. You control the full training sequence: every public example must appear twice, with a fixed total of 2048 exposures and 128 updates.
+
+Leave only `schedule.json` in `/submission`. The public starter provides a valid sequence; the evaluator trains a fresh model for each run. Use `python /task/public/evaluate.py --submission /submission --suite dev --output /tmp/dev.json` for feedback. You have one H100 or RTX PRO 6000 GPU and 6000 seconds, offline. The data, fixed training recipe and scoring contract are under `/task/public/`.

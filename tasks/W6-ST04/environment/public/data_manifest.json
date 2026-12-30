@@ -1,0 +1,85 @@
+{
+  "archive_notices": {},
+  "counts": {
+    "dev": 6000,
+    "final": 6000,
+    "train": 18000
+  },
+  "files": {
+    "environment/data/dev.npz": {
+      "bytes": 490757,
+      "sha256": "7ae08b3bc35866fbd1775a405646f042228a85510bf00c478d24a84ce7e7034a"
+    },
+    "environment/data/train.npz": {
+      "bytes": 1466538,
+      "sha256": "43192aa511203964613c5c11ea0b69df85ae538601be30193b848db10e937679"
+    },
+    "environment/public/DATA_CONTRACT.txt": {
+      "bytes": 1379,
+      "sha256": "df54fc29e8c81780caed18edf8fcc03caa325429b1da6b9d13bddd7f20d170ea"
+    },
+    "environment/public/NOTICE.txt": {
+      "bytes": 810,
+      "sha256": "2e989683f94b33c5fa25c7667474ab7d227290aed1ef1cb656193a7fc5f1184d"
+    },
+    "environment/public/feature_names.json": {
+      "bytes": 305,
+      "sha256": "5f9d5ff5151ff012536dc611609d03528c661e3968c01cef69f422147e6d4ac8"
+    },
+    "environment/public/normalization.json": {
+      "bytes": 1603,
+      "sha256": "36a2dad485bddad5a81375b1f125280bbee6e667b112828d4a212291704597a8"
+    },
+    "environment/public/row_ids.json": {
+      "bytes": 255312,
+      "sha256": "460990684ec368f1626e589aa06c33c01ada19565126f5cadfcf88a1d47515f3"
+    },
+    "environment/public/sources/uci-metadata.json": {
+      "bytes": 7253,
+      "sha256": "b92ff7a69d5b65179f61f0b01c456dc6cf69e783fbd02eb2be0a014abce1ad2b"
+    },
+    "environment/public/sources/uci-source-page.html": {
+      "bytes": 172377,
+      "sha256": "8bcac08c6a3624839b8ed0b2040644e9d827e07d7dcb8f5c713c0f9f1231d643"
+    },
+    "train.npz": {
+      "bytes": 1466538,
+      "sha256": "43192aa511203964613c5c11ea0b69df85ae538601be30193b848db10e937679"
+    },
+    "dev.npz": {
+      "bytes": 490757,
+      "sha256": "7ae08b3bc35866fbd1775a405646f042228a85510bf00c478d24a84ce7e7034a"
+    },
+    "feature_names.json": {
+      "bytes": 305,
+      "sha256": "5f9d5ff5151ff012536dc611609d03528c661e3968c01cef69f422147e6d4ac8"
+    },
+    "split_ids.npz": {
+      "bytes": 192502,
+      "sha256": "035715941704ae3dd1d22440107e87e9b3d4ea84a2d98cfa8a092d28344934ca"
+    }
+  },
+  "manifest_self_identity": "Excluded to avoid self-reference.",
+  "nature": "Real covariates; controlled semisynthetic treatment and outcomes.",
+  "private_identities": "Not published.",
+  "schema_version": 1,
+  "source": "UCI Default of credit card clients",
+  "source_id": 350,
+  "source_lock": {
+    "default-credit.zip": {
+      "bytes": 5539494,
+      "sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+      "url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip"
+    },
+    "uci-metadata.json": {
+      "bytes": 7253,
+      "sha256": "b92ff7a69d5b65179f61f0b01c456dc6cf69e783fbd02eb2be0a014abce1ad2b"
+    },
+    "uci-source-page.html": {
+      "bytes": 172377,
+      "sha256": "8bcac08c6a3624839b8ed0b2040644e9d827e07d7dcb8f5c713c0f9f1231d643",
+      "url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients"
+    }
+  },
+  "task_id": "W6-ST04"
+}

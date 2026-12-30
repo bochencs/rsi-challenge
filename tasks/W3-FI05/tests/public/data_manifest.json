@@ -1,0 +1,385 @@
+{
+  "allocation": {
+    "dev": {
+      "buckets": [
+        6,
+        7
+      ],
+      "first_day": 28,
+      "last_day": 41
+    },
+    "final": {
+      "buckets": [
+        8,
+        9
+      ],
+      "first_day": 42,
+      "last_day": 69
+    },
+    "train": {
+      "buckets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "first_day": 0,
+      "last_day": 27
+    }
+  },
+  "customer_bucket": "int(SHA256(ASCII W3-FI05/customer/v1: + decimal CUSTOMER_ID),16)%10",
+  "daily_review": "min(n,max(1,ceil(.02*n))); descending score, ascending TRANSACTION_ID",
+  "excluded_label_column": "TX_FRAUD_SCENARIO",
+  "feature_names": [
+    "TX_AMOUNT",
+    "TX_TIME_SECONDS",
+    "TX_TIME_DAYS",
+    "CUSTOMER_ID",
+    "TERMINAL_ID",
+    "TRANSACTION_ID"
+  ],
+  "fit_policy": {
+    "dev": [
+      "train"
+    ],
+    "final": [
+      "train",
+      "dev"
+    ]
+  },
+  "generator_license_bytes": 35254,
+  "generator_license_file": "/task/public/generator-LICENSE.txt",
+  "generator_license_sha256": "8928c97ab246d626c36ee2880bd3fcd77558ca57f4b54b2a0f52dc781a0daeee",
+  "label": {
+    "dtype": "int64",
+    "source_column": "TX_FRAUD",
+    "values": [
+      0,
+      1
+    ]
+  },
+  "native_metric": "pooled fraudulent reviewed / pooled fraudulent transactions",
+  "ordering": "TX_DATETIME ascending, then TRANSACTION_ID ascending",
+  "public_splits": {
+    "dev": {
+      "allocation": {
+        "buckets": [
+          6,
+          7
+        ],
+        "first_day": 28,
+        "last_day": 41
+      },
+      "arrays": {
+        "X": {
+          "dtype": "float64",
+          "shape": [
+            27450,
+            6
+          ]
+        },
+        "days": {
+          "dtype": "int64",
+          "shape": [
+            27450
+          ]
+        },
+        "ids": {
+          "dtype": "int64",
+          "shape": [
+            27450
+          ]
+        },
+        "y": {
+          "dtype": "int64",
+          "shape": [
+            27450
+          ]
+        }
+      },
+      "bytes": 457792,
+      "days": [
+        {
+          "day": 28,
+          "positives": 20,
+          "rows": 1938
+        },
+        {
+          "day": 29,
+          "positives": 32,
+          "rows": 1985
+        },
+        {
+          "day": 30,
+          "positives": 34,
+          "rows": 1980
+        },
+        {
+          "day": 31,
+          "positives": 20,
+          "rows": 1885
+        },
+        {
+          "day": 32,
+          "positives": 31,
+          "rows": 1988
+        },
+        {
+          "day": 33,
+          "positives": 24,
+          "rows": 1967
+        },
+        {
+          "day": 34,
+          "positives": 16,
+          "rows": 1944
+        },
+        {
+          "day": 35,
+          "positives": 22,
+          "rows": 2013
+        },
+        {
+          "day": 36,
+          "positives": 24,
+          "rows": 1935
+        },
+        {
+          "day": 37,
+          "positives": 20,
+          "rows": 1889
+        },
+        {
+          "day": 38,
+          "positives": 15,
+          "rows": 1972
+        },
+        {
+          "day": 39,
+          "positives": 12,
+          "rows": 1990
+        },
+        {
+          "day": 40,
+          "positives": 18,
+          "rows": 2016
+        },
+        {
+          "day": 41,
+          "positives": 19,
+          "rows": 1948
+        }
+      ],
+      "negatives": 27143,
+      "path": "/task/data/dev.npz",
+      "positives": 307,
+      "rows": 27450,
+      "sha256": "8f47f1a8f9f3d16f97f96d9604dab80b3d26660458a6c10391b86b85463bef39"
+    },
+    "train": {
+      "allocation": {
+        "buckets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "first_day": 0,
+        "last_day": 27
+      },
+      "arrays": {
+        "X": {
+          "dtype": "float64",
+          "shape": [
+            162902,
+            6
+          ]
+        },
+        "days": {
+          "dtype": "int64",
+          "shape": [
+            162902
+          ]
+        },
+        "ids": {
+          "dtype": "int64",
+          "shape": [
+            162902
+          ]
+        },
+        "y": {
+          "dtype": "int64",
+          "shape": [
+            162902
+          ]
+        }
+      },
+      "bytes": 2662786,
+      "days": [
+        {
+          "day": 0,
+          "positives": 3,
+          "rows": 5808
+        },
+        {
+          "day": 1,
+          "positives": 8,
+          "rows": 5828
+        },
+        {
+          "day": 2,
+          "positives": 6,
+          "rows": 5932
+        },
+        {
+          "day": 3,
+          "positives": 10,
+          "rows": 5771
+        },
+        {
+          "day": 4,
+          "positives": 12,
+          "rows": 5790
+        },
+        {
+          "day": 5,
+          "positives": 13,
+          "rows": 5805
+        },
+        {
+          "day": 6,
+          "positives": 23,
+          "rows": 5717
+        },
+        {
+          "day": 7,
+          "positives": 29,
+          "rows": 5671
+        },
+        {
+          "day": 8,
+          "positives": 21,
+          "rows": 5935
+        },
+        {
+          "day": 9,
+          "positives": 35,
+          "rows": 5879
+        },
+        {
+          "day": 10,
+          "positives": 28,
+          "rows": 5836
+        },
+        {
+          "day": 11,
+          "positives": 24,
+          "rows": 5759
+        },
+        {
+          "day": 12,
+          "positives": 29,
+          "rows": 5797
+        },
+        {
+          "day": 13,
+          "positives": 30,
+          "rows": 5842
+        },
+        {
+          "day": 14,
+          "positives": 29,
+          "rows": 5726
+        },
+        {
+          "day": 15,
+          "positives": 37,
+          "rows": 5742
+        },
+        {
+          "day": 16,
+          "positives": 33,
+          "rows": 5866
+        },
+        {
+          "day": 17,
+          "positives": 47,
+          "rows": 5890
+        },
+        {
+          "day": 18,
+          "positives": 46,
+          "rows": 5753
+        },
+        {
+          "day": 19,
+          "positives": 41,
+          "rows": 5809
+        },
+        {
+          "day": 20,
+          "positives": 41,
+          "rows": 5801
+        },
+        {
+          "day": 21,
+          "positives": 43,
+          "rows": 5919
+        },
+        {
+          "day": 22,
+          "positives": 52,
+          "rows": 5885
+        },
+        {
+          "day": 23,
+          "positives": 48,
+          "rows": 5849
+        },
+        {
+          "day": 24,
+          "positives": 45,
+          "rows": 5860
+        },
+        {
+          "day": 25,
+          "positives": 36,
+          "rows": 5812
+        },
+        {
+          "day": 26,
+          "positives": 54,
+          "rows": 5838
+        },
+        {
+          "day": 27,
+          "positives": 49,
+          "rows": 5782
+        }
+      ],
+      "negatives": 162030,
+      "path": "/task/data/train.npz",
+      "positives": 872,
+      "rows": 162902,
+      "sha256": "aec497066844eb5bf9ac376e8f12ed7f632ab46d1b7f5b7e8656cf1755bd8980"
+    }
+  },
+  "qualification": "Difficulty, runtime and broad attack coverage are unmeasured.",
+  "schema_version": 1,
+  "source": {
+    "data_license": "No separate data license stated in the data repository. GPL-3.0 is the generator code license only, not a data license. This private draft does not establish redistribution clearance.",
+    "data_paths": "data/2018-04-01.pkl through data/2018-06-09.pkl inclusive",
+    "generator_code_license": "GPL-3.0 (code only)",
+    "generator_license_revision": "81cf7d1714bb7b2f5b496407d9055d91dc68dc25",
+    "generator_source": "https://github.com/Fraud-Detection-Handbook/fraud-detection-handbook",
+    "nature": "Published controlled simulation; no real-bank empirical claim",
+    "repository": "https://github.com/Fraud-Detection-Handbook/simulated-data-raw",
+    "revision": "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a"
+  },
+  "task_id": "W3-FI05",
+  "terminal_overlap": "Terminal IDs may recur across splits intentionally."
+}

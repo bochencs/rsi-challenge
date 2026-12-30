@@ -1,0 +1,21 @@
+{
+  "file": "W4-SY04.zip",
+  "bytes": 1173,
+  "sha256": "517acfef92d15c87ec219ee73595afb5f06849fa932b515ddb9c1e67943eb0da",
+  "members": {
+    "environment/public_cases.json": {
+      "sha256": "526e36f67e9f4dcb7e0c05fc9b1d569fb048d9a85d4af328dadddc603dd9e725",
+      "bytes": 1283,
+      "paths": [
+        "environment/public_cases.json"
+      ]
+    },
+    "tests/private_cases.json": {
+      "sha256": "a62c4a907cc370c6ebd0159bcae64114554b22e58af4fadf8465d8802362e033",
+      "bytes": 1252,
+      "paths": [
+        "tests/private_cases.json"
+      ]
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "file": "W4-PO07.zip",
+  "bytes": 12463215,
+  "sha256": "089e17099e9c24ee9872ba8ca433e5e66046e5717e98de4039f84f9fb01ab639",
+  "members": {
+    "environment/adapters/boolq/adapter.safetensors": {
+      "sha256": "6e4de9b0ed818868711efa90323e55bd224f39c1f38c5213ca60e7207fc41ef7",
+      "bytes": 4370128,
+      "paths": [
+        "environment/adapters/boolq/adapter.safetensors"
+      ]
+    },
+    "environment/adapters/gsm8k/adapter.safetensors": {
+      "sha256": "8c4770cc4b08b1725348cf2c59eed6d474c5daff922bb9e3f484df3ded0a8e7c",
+      "bytes": 4370128,
+      "paths": [
+        "environment/adapters/gsm8k/adapter.safetensors"
+      ]
+    },
+    "environment/adapters/sciq/adapter.safetensors": {
+      "sha256": "783053e7a0b37b517df9e4920efe92731daa535b19dc341cd6988cef73fa8c23",
+      "bytes": 4370128,
+      "paths": [
+        "environment/adapters/sciq/adapter.safetensors"
+      ]
+    },
+    "environment/data/calibration.jsonl": {
+      "sha256": "22f1d93d6916d674edbedae5bd8520d66432887f683a7ae7678c440efa083c32",
+      "bytes": 116436,
+      "paths": [
+        "environment/data/calibration.jsonl"
+      ]
+    },
+    "environment/data/dev.jsonl": {
+      "sha256": "fdaa680ce70b73af9b9445db82fbfe8d1cc1689bac722b642e221b7649f86e0b",
+      "bytes": 62844,
+      "paths": [
+        "environment/data/dev.jsonl"
+      ]
+    },
+    "environment/data/manifest.json": {
+      "sha256": "2f55870ea9728e691582d67218cd614346a3468d27a62ca58eae0ca465a51590",
+      "bytes": 258812,
+      "paths": [
+        "environment/data/manifest.json"
+      ]
+    },
+    "environment/data/source_adapter_boolq_provenance.json": {
+      "sha256": "31432e3949f99992b48caf23862101a5b57ecdf75f4fc6d49cd0172d69f85e41",
+      "bytes": 21529,
+      "paths": [
+        "environment/data/source_adapter_boolq_provenance.json"
+      ]
+    },
+    "environment/data/source_adapter_gsm8k_provenance.json": {
+      "sha256": "9041233149042e78a5b36017d901c92ebe85273dfb823de17bce75b2a29c9d22",
+      "bytes": 21529,
+      "paths": [
+        "environment/data/source_adapter_gsm8k_provenance.json"
+      ]
+    },
+    "environment/data/source_adapter_sciq_provenance.json": {
+      "sha256": "1d8fd7ea57760a533cf325ee0466363f8200014f4249b8e233e937ba3e702652",
+      "bytes": 21338,
+      "paths": [
+        "environment/data/source_adapter_sciq_provenance.json"
+      ]
+    },
+    "environment/data/source_train_boolq.jsonl": {
+      "sha256": "b36326514ab6b0859b9c52e8d197bada2b2fcffcd5b9c4408a4ac3dab1324401",
+      "bytes": 146577,
+      "paths": [
+        "environment/data/source_train_boolq.jsonl"
+      ]
+    },
+    "environment/data/source_train_gsm8k.jsonl": {
+      "sha256": "6dcbe06bae7fed0e7b530c72797218a196e21d7859d3b6f7dac1f986b448e4d9",
+      "bytes": 77174,
+      "paths": [
+        "environment/data/source_train_gsm8k.jsonl"
+      ]
+    },
+    "environment/data/source_train_sciq.jsonl": {
+      "sha256": "27520589cf19a94699435f1c995482af5424deff4976cc50cab6d49e8850909d",
+      "bytes": 142868,
+      "paths": [
+        "environment/data/source_train_sciq.jsonl"
+      ]
+    },
+    "tests/private/final.jsonl": {
+      "sha256": "576675014e306f845363ac33b5c29a0ff32a9f9509d5ce1be543f45eceae0f47",
+      "bytes": 126039,
+      "paths": [
+        "tests/private/final.jsonl"
+      ]
+    },
+    "tests/private/manifest.json": {
+      "sha256": "f479ad5064be1a5e8211e7da67e9452a459c222b7e0c7d29f16857969f3f8beb",
+      "bytes": 61553,
+      "paths": [
+        "tests/private/manifest.json"
+      ]
+    }
+  }
+}

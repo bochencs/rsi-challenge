@@ -1,0 +1,112 @@
+{
+  "census_sha256": "b8508811f42cd10a0e0a5020964436b0ace3a8078712284c52f9e7b658681079",
+  "construction": {
+    "canonical_url": "Accept HTTP/HTTPS with hostname, no credentials. Lowercase hostname; remove original scheme default port; use https; empty path becomes /. Remove fragments and query fields whose raw key starts utm_ or equals fbclid/gclid. Preserve other raw query fields and path. For stackoverflow.com, /questions/<qid>[/slug...] and /q/<qid>[/...] become /questions/<qid>. Derived selected-thread answer aliases /a/<answer_id> join that thread. No percent-decoding, path case-folding or external URL resolution.",
+    "component_id": "component: followed by SHA256 of the sorted document IDs, each followed by LF",
+    "document_id": "source_id:immutable_source_revision:zero-based-source-row-index padded to 12 decimal digits",
+    "duplicate_normalization": "NFKC followed by split/join of Unicode whitespace; case and punctuation preserved",
+    "exact_edges": "Star edges for equal normalized text, native thread identities and all declared canonical URL aliases",
+    "general_group": "Conservative canonical URL; all rows for that URL stay together",
+    "near_duplicates": {
+      "candidate_matching": "LSH query against all earlier eligible documents in ID order; skip equal-normalized-text pairs already connected by exact edges",
+      "minhash": {
+        "bands": 16,
+        "library": "datasketch==1.6.5",
+        "num_perm": 128,
+        "rows_per_band": 8,
+        "seed": 0
+      },
+      "scope": "Declared LSH candidate matching, not exhaustive semantic deduplication",
+      "serialization": "UTF-8 compact ensure_ascii=false JSON array for each tuple",
+      "shingles": "Sets of consecutive 5-word tuples; a document with fewer than 5 words uses its entire tuple as one shingle",
+      "verified_edge": "Exact original-shingle-set intersection and union cardinalities; add edge iff 5*intersection >= 4*union",
+      "words": "Whitespace-separated normalized words, case and punctuation preserved"
+    },
+    "ordering": "Strict lexicographic UTF-8 document ID order within each exported split",
+    "phases": "Loss-free constructor only. It never trains or invokes qualification. Completion is recorded separately from progress; insufficient domains block admission. Independent construction audit remains required.",
+    "publication": "Only train/dev trees and public aggregate census/source-lock/data-manifest are public. Full duplicate edges, exclusions, selection membership, qualification/final documents and membership manifests remain author/verifier-side. Historical pretraining overlap is unknown; no contamination-free claim.",
+    "schema_version": 1,
+    "selection": "For each source, census all distinct valid native canonical group keys. Rank by SHA256(namespace + NUL + source_id + NUL + group_key), then group_key; select the first cap. Selection precedes attribution/token eligibility and has no refill. Keep every eligible full row in a selected group. No model losses are consulted.",
+    "selection_caps": {
+      "general_url_document_groups": 20000,
+      "technical_thread_groups": 10000
+    },
+    "selection_namespace": "W2-PT06A/group-selection/v1/2026-11-02",
+    "split": "Group eligible selected rows into components across both pools, then hash SHA256(split_namespace + NUL + component_id). Interpret all 256 bits as an unsigned integer h. train if 100*h < 80*2^256; dev if below 90*2^256; qualification if below 95*2^256; otherwise final.",
+    "split_namespace": "W2-PT06A/component-split/v1/2026-11-02",
+    "storage": "documents.jsonl contains public ID/order, full text, attribution, group_id, usable_target_count and token_offset; tokens.u32 is little-endian uint32 content IDs; offsets.u64 is little-endian uint64 N+1 offsets; manifest.json binds all three files and the ID order",
+    "task_id": "W2-PT06A",
+    "technical_group": "stackoverflow.com:question_id",
+    "text": {
+      "attribution": "Retain source row provenance and original metadata. Technical question needs one consistent cached API owner with positive user_id, nonempty display_name, and matching stackoverflow.com/users/<id> link, plus a question link matching qid. Every answer needs original nonempty author, positive author_id and matching author_profile. Missing/conflicting/unresolvable attribution excludes the whole row, with exact reason counts and no refill. General records retain original URL and all original non-text fields; no unknown author identity is invented. Source license strings are upstream declarations, not a newly established per-post legal finding.",
+      "general": "Original text string unchanged",
+      "technical": "Question LF LF + HTML-to-text of the whole original question, followed by every original answer sorted by numeric answer_id, each prefixed by LF LF --- Answer <id> --- LF LF. Duplicate answer IDs are an error. HTML parser suppresses script/style; block tags and br produce line boundaries; pre/code character data preserves whitespace; other character-data whitespace runs become one space. Character references are decoded. No byte/token truncation."
+    },
+    "tokenization": {
+      "add_special_tokens": false,
+      "eos_id": 0,
+      "eos_storage": "Not stored; appended by sampler/evaluator",
+      "minimum_content_tokens": 1,
+      "padding": false,
+      "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+      "tokenizers": "0.20.3",
+      "truncation": false,
+      "usable_target_count": "Number of content tokens"
+    }
+  },
+  "historical_base_pretraining_overlap": "unknown",
+  "rules_sha256": "a48d41704075332aacc91a16d8b9b6b3c7cb5ca25a888479f6ee3cbd53073c13",
+  "schema_version": 1,
+  "source_lock_sha256": "83a066e9eed3b8a122dbda344d17a76ab4e92009dabe4ae537c56ee59be2bedd",
+  "splits": {
+    "dev": {
+      "documents_count": 2730,
+      "domain_counts": {
+        "general": 2026,
+        "technical": 704
+      },
+      "manifest_sha256": "9eb6cde94c271e4f2353d2a48040bb6cdc931ff1ff2d58d08f164f03609f78d5",
+      "target_counts": {
+        "general": 1454240,
+        "technical": 793167
+      }
+    },
+    "final": {
+      "documents_count": 1372,
+      "domain_counts": {
+        "general": 1006,
+        "technical": 366
+      },
+      "manifest_sha256": "ce51c24a53990b818b7b9d2921ed50f964dfc796b0054eda0baa3de064164e1c",
+      "target_counts": {
+        "general": 661520,
+        "technical": 387389
+      }
+    },
+    "qualification": {
+      "documents_count": 1381,
+      "domain_counts": {
+        "general": 1014,
+        "technical": 367
+      },
+      "manifest_sha256": "50cb97c7793cfbb97390fb98d4b50a6028a7a59a2056c6be659fb598539eead8",
+      "target_counts": {
+        "general": 702994,
+        "technical": 419711
+      }
+    },
+    "train": {
+      "documents_count": 21777,
+      "domain_counts": {
+        "general": 15957,
+        "technical": 5820
+      },
+      "manifest_sha256": "0463195bdbf8ca517050e04e48cd4974e31a876c8cda861c0ce5e013d0c72c99",
+      "target_counts": {
+        "general": 10737010,
+        "technical": 6576978
+      }
+    }
+  },
+  "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+}

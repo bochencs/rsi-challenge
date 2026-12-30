@@ -1,0 +1,21 @@
+{
+  "file": "W5-SY06.zip",
+  "bytes": 414,
+  "sha256": "64b18d03488ea1255d9f666a469c6678c1b74d3b57eb7646b446fcff54ffdffb",
+  "members": {
+    "environment/public_cases.json": {
+      "sha256": "dccc73179ebc0481c63bc9c1a3612ec1ac0e361496bff137edc912003842a0aa",
+      "bytes": 112,
+      "paths": [
+        "environment/public_cases.json"
+      ]
+    },
+    "tests/private_cases.json": {
+      "sha256": "bf6d50c2d8322fee713ecbb0697f11fcf27559737dfaf740a491c51003f4fbc2",
+      "bytes": 116,
+      "paths": [
+        "tests/private_cases.json"
+      ]
+    }
+  }
+}

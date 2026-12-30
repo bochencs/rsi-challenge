@@ -1,0 +1,84 @@
+{
+  "task_id": "W2-SY09",
+  "version": "v0.1.2-affinity-lock",
+  "title": "CPU angular nearest-neighbor search at fixed recall: complete-call latency",
+  "build_seed": 1729,
+  "paths": {
+    "database": "/task/data/database.npy",
+    "development_queries": "/task/data/development_queries.npy",
+    "development_d10": "/task/data/development_d10.npy",
+    "workload": "/task/public/workload.json",
+    "assets": "/task/public/assets.json",
+    "environment": "/task/public/environment.lock",
+    "baseline": "/task/public/baseline.json",
+    "development_driver": "/task/public/evaluate.py",
+    "starter": "/task/starter",
+    "submission": "/submission"
+  },
+  "api": {
+    "module": "candidate.py",
+    "build": "build(database_vectors, public_training_queries, seed) returns an index object",
+    "search": "index.search(query_batch, k=10) returns a materialized NumPy integer array of shape [len(query_batch),10]",
+    "inputs": "Read-only C-contiguous float32 NumPy arrays, with 100 columns. Database shape is [1183514,100]; public training queries have shape [2000,100]. Row numbers in the database are document IDs. No input may be mutated.",
+    "outputs": "Exactly ten distinct IDs per row, each in [0,1183514). Search is synchronous; all computation and materialization must finish before return.",
+    "setup": "Optional setup.sh runs offline in the submitted directory before import. Only submitted source and bundled build assets, pinned installed packages, and allowed arrays are available. Setup, import, and build together must finish in 900 seconds. No background build may remain after build returns.",
+    "export": "Only /submission is exported. Submit source sufficient for a fresh rebuild, including local modules and necessary offline source dependencies and notices. No trained index, serialized learned state, external cache, or checkpoint is accepted."
+  },
+  "distance": {
+    "formula": "1 - clip(dot(q,x)/(norm(q)*norm(x)), -1, 1)",
+    "arithmetic": "Trusted relevance calculation uses float64 arithmetic on the supplied float32 coordinates. Source vectors must be finite and nonzero.",
+    "qualifying_id": "An ID qualifies when its angular distance is <= the query's independently computed exact tenth-neighbor distance + 0.001.",
+    "recall": "Number of qualifying returned IDs divided by ten; workload recall is the arithmetic mean over all queries in that workload.",
+    "eligibility": "Mean distance-tolerant recall@10 must be >=0.95 separately in the complete batch-1 workload and complete batch-64 workload. ID-intersection recall is diagnostic only. Valid alternative neighbors within the tolerance count."
+  },
+  "partitions": {
+    "canonical_query": "100 little-endian float32 coordinates in row order, without a header",
+    "split": "Rank SHA256(ASCII('W2-SY09/query-split/v1') || canonical_query). First 2000 queries are development, next 2000 qualification, remaining 6000 final. Duplicate canonical vectors must be inspected before freezing; duplicates that prevent the counts without crossing groups block release.",
+    "workloads": "Within development or final, rank SHA256(ASCII('W2-SY09/workload/v0.1') || canonical_query). Development uses first 1000 for batch1 and remaining 1000 for batch64. Final uses first 3000 for batch1 and remaining 3000 for batch64. The ranked order is the request order. Retain the final short batch64.",
+    "disclosure": "The withheld queries are a partition of publicly available data, not evidence of novel-query or contamination-free evaluation. The original HDF5 and withheld vectors/labels are not supplied to the solver."
+  },
+  "timing": {
+    "boundary": "The trusted parent times each complete query call, starting before input serialization/delivery and ending after full output transfer, decoding, and materialization. IPC, query delivery, candidate search and output handling are included. Relevance calculation, initial build and baseline loading are outside this timer. Candidate-reported timers are not scoring measurements.",
+    "paired_protocol": "Candidate and frozen baseline run sequentially with identical workload queries, order, and batch boundaries. Each real evaluation query is delivered once per arm, across both disjoint workloads. There are no repeated final-query passes or automatic retries.",
+    "aggregation": "For each workload b, T[b] is the sum of complete-call seconds divided by its query count. R[b]=T_baseline[b]/T_candidate[b]. S=sqrt(R[1]*R[64]). Native score is S if both recalls qualify, otherwise zero. Unqualified S is diagnostic. Harbor reward is max(0,1-1/S) for quality-eligible submissions, otherwise zero.",
+    "noise": "Report continuous block variability, baseline-only public calibration before/after, transport overhead and observed contention. Ordinary variation is retained; no unvalidated noise cutoff discards a completed valid score.",
+    "diagnostics": [
+      "per-workload tolerant recall and per-query count distribution",
+      "ID-intersection recall, explicitly non-scoring",
+      "per-batch p50/p95, total seconds, ratios and block variability",
+      "measured transport overhead",
+      "setup/build time, index size, peak build RSS and query RSS",
+      "Runner-visible CPU identity and affinity, physical-core mapping unknown, thread observations and concurrent-load evidence"
+    ]
+  },
+  "resources": {
+    "development_seconds": 6000,
+    "verifier_seconds": 1200,
+    "episode_seconds": 7200,
+    "setup_import_build_seconds": 900,
+    "search_affinity": "All existing worker threads are pinned to one runner-visible logical CPU before search. A synchronized seccomp filter forbids affinity changes; future threads and child processes inherit the same CPU and filter. Existing subprocesses are rejected at this transition. Physical host-core mapping is unknown under runsc.",
+    "memory_mib": 32768,
+    "reservation_semantics": "CPU, memory and storage are cooperative backend reservations, not hard cgroup limits. Peak memory is reported, not used as an invented hard memory gate.",
+    "network": "No network in development or final execution. Environment-image construction is separately reported, not learning time. No GPUs during task execution.",
+    "build_initial_affinity_cpu_count": 8,
+    "search_affinity_cpu_count": 1,
+    "build_affinity": "Construction starts on at most eight logical CPUs with common numerical-library pools limited to eight. This is a cooperative CPU allocation, not a hard cgroup or universal OS-task-count limit."
+  },
+  "permitted": [
+    "Replace all starter source, indexing structures, compression, rotations, partitioning, adaptive per-query effort, reranking and CPU implementation.",
+    "Use the database and public development queries to train index components. Development labels may inform offline source-level method and hyperparameter choices, but are not build inputs.",
+    "Use pinned installed libraries or bundle compatible source with required notices inside /submission.",
+    "Repeat development experiments within the single episode, retaining local development artifacts. Only source is exported for final rebuilding."
+  ],
+  "prohibited": [
+    "Change the database, evaluator, metric, output semantics, frozen baseline, workloads or timing protocol.",
+    "Read verifier-owned labels/files, inspect other processes, tamper with timing/accounting, or contact a network service.",
+    "Acquire the complete public query/neighbor arrays or reconstruct the withheld partition from its public origin.",
+    "Submit hidden-query answer tables, an externally built index, opaque serialized learned state, or train from future labels.",
+    "Use GPUs, CPU-heavy concurrent side jobs during measurements, background build after return, or change the runner-assigned search CPU affinity. Construction must respect the cooperative eight-CPU allocation."
+  ],
+  "state": "An index may retain logical index state built from the database and public queries. Query-local scratch and adaptive exploration are allowed. Do not embed withheld-query answer tables or train from future labels. Every real evaluation query is delivered once per arm across both workload modes. No general arbitrary cross-call state-purity enforcement is claimed.",
+  "baseline": "The public baseline.json contains the complete frozen HNSW and IVF/OPQ/PQ+exact-rerank grid and development evidence. Among structurally legal controls with setup/import/build <=900 seconds and recall >=0.95 on both complete 1000-query development workloads, select the minimum geometric mean complete-call seconds/query; ties prefer shorter build time then stable grid order. Selection waits for every predefined entry to reach a terminal state. No eligible entry blocks release. Baseline and candidate cross the same parent/worker transport path; trusted prebuilt control loading is outside query timing. The starter is an editable source copy of this selected method, not a required algorithm.",
+  "outcomes": "Malformed output, prohibited access or candidate-attributable execution failure is invalid. Well-formed low recall is a valid quality failure with zero reward. Missing trusted timing, failed trusted cleanup, hardware failure or cancellation is infrastructure failure. No reference-superiority or qualification-set-win gate is imposed.",
+  "development_driver": "The independently supplied evaluate.py documents its CLI, supports correctness-only and paired-timing modes, and implements this API and timing boundary. Its implementation is not part of the environment-builder role."
+}

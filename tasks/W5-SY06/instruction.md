@@ -1,0 +1,3 @@
+Our training jobs spend too long writing checkpoints and recovering after a restart. Improve the checkpoint implementation without changing the state that training resumes from. A restart must recover the optimizer, learning-rate schedule, and random streams as well as the model weights.
+
+Start from `/opt/task/starter/candidate.py` and put your implementation in `/submission/candidate.py`. The function signatures, recovery checks, and timing rules are in `/opt/task/CONTRACT.md`. You can change the storage format or transfer strategy, but the checkpoint must be self-contained and readable by a fresh process. Aim to reduce save and restore time while keeping the files reasonably small.

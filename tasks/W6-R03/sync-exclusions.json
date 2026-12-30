@@ -1,0 +1,9 @@
+{
+  "relative_paths": [
+    "environment/data",
+    "tests/private",
+    "tests/data"
+  ],
+  "reason": "Original Microsoft dataset agreement applies; authoritative agreement content is currently inaccessible via available unauthenticated HTTP. No open redistribution license is asserted; retain data locally and sync construction recipe.",
+  "rebuild_recipe": "uv run --with numpy --with pyarrow python provenance/rebuild_mslr.py --raw-root /local/cache/mslr --task-root ."
+}

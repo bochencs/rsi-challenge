@@ -1,0 +1,42 @@
+{
+  "file": "W5-CV02.zip",
+  "bytes": 275378718,
+  "sha256": "1522b51b39f7f83eb504a3702b423cbfec588db0e420b3d48eff59b09becd4a2",
+  "members": {
+    "environment/data/base.npz": {
+      "sha256": "1cda2ac1479e838edb61278c3211ed0050202c9915ca4be817b44f77917d04b9",
+      "bytes": 106169070,
+      "paths": [
+        "environment/data/base.npz"
+      ]
+    },
+    "environment/data/dev.npz": {
+      "sha256": "25f440a3e69967f991745bf325b71e5f1b26fa9f6966e14ce48ae8759988c99f",
+      "bytes": 19907310,
+      "paths": [
+        "environment/data/dev.npz"
+      ]
+    },
+    "tests/data/fit.npz": {
+      "sha256": "a827a78bc0db4d5ef7c0d048b835520f343556cef0bbf24a051e1d3365ed5e6c",
+      "bytes": 126075630,
+      "paths": [
+        "tests/data/fit.npz"
+      ]
+    },
+    "tests/private/episodes.json": {
+      "sha256": "5c1e4bcd82bfe6237318fe2a75217f89e8fbda1bf39dbbe47cf9a9422a6118a3",
+      "bytes": 8159,
+      "paths": [
+        "tests/private/episodes.json"
+      ]
+    },
+    "tests/private/final.npz": {
+      "sha256": "3acd4c4c955cdf1ecf047ad8377b8de1a34d17c60c9dc112a000dbbf33e32961",
+      "bytes": 23225070,
+      "paths": [
+        "tests/private/final.npz"
+      ]
+    }
+  }
+}

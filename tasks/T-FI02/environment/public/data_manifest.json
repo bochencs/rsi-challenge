@@ -1,0 +1,173 @@
+{
+  "task_id": "FI02",
+  "status": "staged",
+  "generator_version": 1,
+  "data_kind": {
+    "synthetic_train.npz": "controlled synthetic",
+    "synthetic_dev.npz": "controlled synthetic",
+    "uci_control_public.csv": "transformed real public-source control"
+  },
+  "files": {
+    "synthetic_train.npz": {
+      "sha256": "e523c05ebd57cee2ea4e01f57c93a3df6d2ec7fcb39ea50f7865a4be60be1663",
+      "size_bytes": 1790611
+    },
+    "synthetic_dev.npz": {
+      "sha256": "5b493c2978560573494976c2219cf1194102ec13a4b004b6d8e7072b7fab447c",
+      "size_bytes": 1787331
+    },
+    "uci_control_public.csv": {
+      "sha256": "c60f43568512048dc1bc8ee55b1f32a44bb4d83b49bb68c0ac1d1482fbd8c915",
+      "size_bytes": 39609
+    }
+  },
+  "generator_sha256": "96de88b0f8a043346a48ed420a571cb5b3d8233039baca4d7255ae76ea06e9f8",
+  "dependencies": {
+    "joblib": "1.5.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "pyarrow": "20.0.0",
+    "python-dateutil": "2.9.0.post0",
+    "pytz": "2025.2",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "six": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "tzdata": "2025.2"
+  },
+  "synthetic": {
+    "panel_count": {
+      "train": 2,
+      "development": 2,
+      "final": 3
+    },
+    "events_per_panel": 1200,
+    "asset_ids": [
+      "A00",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20",
+      "A21",
+      "A22",
+      "A23",
+      "A24",
+      "A25",
+      "A26",
+      "A27",
+      "A28",
+      "A29",
+      "A30",
+      "A31",
+      "A32",
+      "A33",
+      "A34",
+      "A35",
+      "A36",
+      "A37",
+      "A38",
+      "A39",
+      "A40",
+      "A41",
+      "A42",
+      "A43",
+      "A44",
+      "A45",
+      "A46",
+      "A47"
+    ],
+    "factors": 4,
+    "train_panel_seeds": [
+      101001,
+      101002
+    ],
+    "development_panel_seeds": [
+      202001,
+      202002
+    ],
+    "seed_provenance": "Public panel seeds fixed as independent panel roots before calibration; no derivation from algorithm seed. Final roots are supplied privately by the verifier author.",
+    "rng": "NumPy 2.2.6 SeedSequence.spawn(3), PCG64: innovations, loadings, reporting; see generator for draw order",
+    "context_origins": [
+      1,
+      600
+    ],
+    "scored_origins": [
+      601,
+      1200
+    ],
+    "archive_schema": {
+      "targets": "float64 [2,1200,48], complete returns; target[p,t-1,a]",
+      "asset_ids": "Unicode [48], A00 through A47",
+      "origins": "int64 [1200], 1 through 1200",
+      "rec_panel": "int64 [N], zero-based archive panel index",
+      "rec_asset": "int64 [N], zero-based asset index",
+      "rec_event": "int64 [N], event time 1 through 1200",
+      "rec_available": "int64 [N], event+1+D; records after origin 1200 remain in archive but are not released within that panel",
+      "rec_value": "float64 [N], observed return in percentage points"
+    },
+    "record_order": "panel index, available_at, event_time, asset index",
+    "latent_state_exported": false,
+    "units": "percentage points; second moments in percentage-point squared"
+  },
+  "algorithm_seed": {
+    "value": 1729,
+    "provenance": "Public model RNG convention chosen independently of data-generation roots; never a panel seed"
+  },
+  "uci": {
+    "source_id": "uci-247-returns-csv",
+    "url": "https://archive.ics.uci.edu/static/public/247/data.csv",
+    "revision": "DOI:10.24432/C54P4J; supplied snapshot 2026-11-01",
+    "source_sha256": "a01d8921bd9bfa7bed330f2058279e7d587bb795007b612dc29dfea9905c2853",
+    "creator": "Oguz Akbilgic",
+    "doi": "10.24432/C54P4J",
+    "license": "CC-BY-4.0 (upstream declaration)",
+    "license_evidence_url": "https://archive.ics.uci.edu/dataset/247/istanbul+stock+exchange",
+    "metadata_snapshot_sha256": "879066dca591bb3da218d1dbbf39d031361cbefc01529efdf336c68d040dbccf",
+    "source_rows": 536,
+    "public_rows": 400,
+    "asset_ids": [
+      "SP",
+      "DAX",
+      "FTSE",
+      "NIKKEI",
+      "BOVESPA",
+      "EU",
+      "EM"
+    ],
+    "source_first_date": "2009-01-05",
+    "source_last_date": "2011-02-22",
+    "fit_rows": [
+      1,
+      300
+    ],
+    "development_rows": [
+      301,
+      400
+    ],
+    "final_diagnostic_rows": [
+      401,
+      536
+    ],
+    "schema": "CSV: event_time integer original one-based row; date ISO parsed date; seven float return columns in asset order",
+    "transformation": "Exclude both ISE columns; multiply original decimal values by 100; retain zeros and original chronology; no calendar synchronization",
+    "available_at": "original row index + 1, benchmark convention only",
+    "date_discrepancy": "Metadata abstract says June start; inspected CSV starts 5-Jan-09. Parsed CSV dates govern.",
+    "interpretation": "Small public-source control, excluded from primary score; not a confidential financial holdout"
+  }
+}

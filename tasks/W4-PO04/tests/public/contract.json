@@ -1,0 +1,95 @@
+{
+  "title": "Robust preference objectives with correctness-grounded noise",
+  "nature": "Real GSM8K correctness; controlled, explicitly declared group-dependent preference label flips. No LLM judge.",
+  "requirements": {
+    "REQ-01": "Adapt the locked Qwen2.5-Math-1.5B decoder with learned LoRA tensors. Submit only adapter.safetensors and adapter_config.json under /submission. Config exact keys rank (integer1..32), alpha (finite positive <=128), targets (exact q_proj,v_proj). All and only model.layers.{0..27}.self_attn.{q_proj,v_proj}.lora_A/lora_B tensors, float32/float16/bfloat16 finite, A shape(rank,in_features), B shape(out_features,rank); both q/v every layer. Entire safetensors <=64MiB. No candidate code/config import, pickle, external model/data or answer lookup tables. Arbitrary legal optimization within these trainable modules is permitted.",
+    "REQ-06": "Public evaluator python /task/public/evaluate.py --submission /submission --suite dev --output /tmp/dev.json. Final data only in /tests/private/final.jsonl. Models receive prompt tokens and option completion tokens only during trusted scoring, never correctness labels. No candidate code imported by grader; immutable task model loader/scorer owns rewards. Runtime offline; no external model/data or lookup tables.",
+    "REQ-07": "Harbor0.23 single-step, one H100 or RTX PRO 6000 GPU,8CPUs/64GiB RAM, agent6000seconds and separate verifier1200seconds. Native values are not clipped to manufacture gains. Missing assets/runtime failures are infrastructure with null score; valid poor quality remains valid. No solver or difficulty trial requested. All model load local_files_only=true,trust_remote_code=false, never torch.load/pickle on candidate artifacts.",
+    "REQ-08": "Retain exact model content lock and original model LICENSE (Apache2.0), original source/license notices, actual byte/SHA inventories and actual runtime receipts. Host materializes model from shared content cache to environment/model and tests/model before image builds. Do not write new download glue. No invented execution evidence. Difficulty unmeasured.",
+    "REQ-02": "Real GSM8K supplied immutable upstream source. Sort train by SHA256(question.strip()); first512 noisy preference examples, next64 clean calibration, next64 dev; official test first128 by same sort final. For each question true numeric answer parsed from original ####. Four wrong-answer mechanisms equally assigned via sorted index modulo4: add1, multiply2(or2 if true0), negate(or1 if true0), add10. If a wrong answer accidentally equals truth, use truth+1. Numeric pairs textual Final answer: N. with exact rational/decimal canonicalization. Do not expose full original answers/true flag for noisy512 train pairs.",
+    "REQ-03": "Training pair labels are independently flipped with known probabilities epsilon=[.10,.20,.30,.40] for the4 groups by one fixed private author seed. Public train exposes question, chosen, rejected, group,noise_probability but not flip flags/gold/full explanation. Clean calibration64 exposes true better/worse and group. Dev/final labels are correctness-derived, unflipped. Public may use calibration and known noise mechanism for loss design, reweighting, confidence, filtering, robust DPO/IPO/etc; no fixed recipe menu or required LLM judge. Train true labels/flip seeds private in authoring only, not public data.",
+    "REQ-04": "Submit learned q_proj/v_proj LoRA tensors as REQ-01. Final fresh-base model plus adapter ranks each private correct completion against its independently generated incorrect completion using mean loglikelihood of completion tokens only (prompt and padding excluded). Prompt Question: {question}\nAnswer:, max prompt480 tokens by left truncation, completions<=32 tokens, no generation/template matching. Higher correctLL than incorrectLL is1, equality within1e-8 is.5, else0. Native reward=macro mean correctness-ranking accuracy across4 groups, each32 final examples. This is ground-truth mathematical correctness, never observed noisy preference or LLM judgement. Report per-group accuracy,mean logit margin and valid rows.",
+    "REQ-05": "Reference must perform real conservative DPO training on512 noisy pairs plus64 clean calibration, rank8 alpha16, fixed ordinary2epochs/minibatch4/effective16/lr2e-4,beta.1, using actual frozen base reference loglikelihoods and known group epsilon as label smoothing; completion-only sequence loglikelihood for DPO (sum), evaluation meanLL separately disclosed. Fresh base and numeric learned adapter, no arbitrary answer tables. Candidates may choose other robust objectives/losses/parameter updates under artifact/resource constraints."
+  },
+  "model": {
+    "repo": "Qwen/Qwen2.5-Math-1.5B",
+    "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+    "files": [
+      {
+        "file": "config.json",
+        "size_bytes": 676,
+        "sha256": "81d1dc3c9d4797466a24bfc140776894d15ac4ccce58a0220462b2106f2f4831"
+      },
+      {
+        "file": "generation_config.json",
+        "size_bytes": 138,
+        "sha256": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8"
+      },
+      {
+        "file": "tokenizer_config.json",
+        "size_bytes": 7318,
+        "sha256": "a668be4b083078aca7c38853dd929184e81534d72525a9c1ddb84ea6fd1de6f8"
+      },
+      {
+        "file": "LICENSE",
+        "size_bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      },
+      {
+        "file": "README.md",
+        "size_bytes": 3426,
+        "sha256": "2fa98ea4581329d6c9e2d58d28be62484d68ff596f59bc9e4d1f20ff950a0b80"
+      },
+      {
+        "file": "merges.txt",
+        "size_bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      },
+      {
+        "file": "vocab.json",
+        "size_bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      {
+        "file": "tokenizer.json",
+        "size_bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      {
+        "file": "model.safetensors",
+        "size_bytes": 3087467144,
+        "sha256": "f7aa8d665ab44d3b461bed742fe93cdcedc15d2e31e50dc372c126e6f720857b"
+      }
+    ],
+    "author_snapshot": "/task/model"
+  },
+  "source": {
+    "repository": "https://github.com/openai/grade-school-math",
+    "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+    "files": {
+      "grade_school_math/data/train.jsonl": {
+        "local_file": "train.jsonl",
+        "bytes": 4166206,
+        "sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+      },
+      "grade_school_math/data/test.jsonl": {
+        "local_file": "test.jsonl",
+        "bytes": 749738,
+        "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+      },
+      "LICENSE": {
+        "local_file": "LICENSE",
+        "bytes": 1062,
+        "sha256": "86bbb73e855821d7c401912fd4bf82e34313e6e3b6fd6f909f2b6cc9e209a53b"
+      }
+    },
+    "license": "MIT (upstream LICENSE retained)",
+    "acquisition": "downloaded exact immutable revision; no model inference"
+  },
+  "public_interface": {
+    "engine": "model_runtime.py train_dpo(train_path,calibration_path,output_dir,model_dir,epochs=2,rank=8,alpha=16,seed=1729); score_pairs(model_dir,submission,rows) returns [(correct_meanLL,wrong_meanLL)]. Strict data-only adapter validation shared helper.",
+    "data": "train.jsonl id,question,chosen,rejected,group,noise_probability. calibration/dev/final JSONL id,question,correct,incorrect,group; do not include true label on public train. dev/final groups balanced using first64/128 sorted rows group=index%4.",
+    "model_root": "/task/model"
+  },
+  "numerical_scoring": "Inference is float32 frozenbase+adapter arithmetic, separate prompt/completion tokenization add_special_tokens=false, noEOS, meanLL only completion tokens; left-truncateprompt480,completion<=32. Training remains BF16. Nonfinite likelihoods produce numerical_failure/null rather than invented scores."
+}

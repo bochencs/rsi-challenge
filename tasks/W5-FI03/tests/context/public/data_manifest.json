@@ -1,0 +1,25 @@
+{
+  "artifacts": {
+    "data/dev.npz": {
+      "bytes": 61040,
+      "sha256": "8e5359b6f8909aabcbdff9f588e41a6c409f68e910b0d0e4ceffcc9e8bf2ab02"
+    },
+    "data/train.npz": {
+      "bytes": 155330,
+      "sha256": "cd583f47d56b346b98c4263c29b52d55cf357c049056d1e2a990a870ed2a15f8"
+    },
+    "public/datacard.json": {
+      "bytes": 1960,
+      "sha256": "c09dbaa848ed220a530b938dcab2d851e55ac192ec68504413f483caf4b8dd61"
+    },
+    "public/feature_names.json": {
+      "bytes": 262,
+      "sha256": "ff2f72085de699c2b0e8b5848eb47555ef3a5da06f9aa5b95428a89c48490991"
+    },
+    "public/sourceREADME.md": {
+      "bytes": 806,
+      "sha256": "fde09b71cdf334adf6f4b720226816111a20d4f92dd6581fbb6d698e71b2bd2a"
+    }
+  },
+  "task_id": "W5-FI03"
+}

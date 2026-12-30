@@ -1,0 +1,4 @@
+# NumPy 2.2.6 and threadpoolctl 3.6.0 are pinned base-image dependencies.
+# This offline overlay is installed with --no-deps and --require-hashes.
+faiss-cpu==1.12.0 --hash=sha256:c2e4963c7188f57cfba248f09ebd8a14c76b5ffb87382603ccd4576f2da39d74
+packaging==25.0 --hash=sha256:29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484

@@ -1,0 +1,84 @@
+{
+  "status": "source_notice_bytes_collected",
+  "files": [
+    {
+      "source_wheel": "faiss_cpu-1.12.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "member": "faiss_cpu-1.12.0.dist-info/licenses/LICENSE",
+      "local_path": "notices/faiss_cpu/LICENSE",
+      "sha256": "5887ac7856fc5e52ac8a9d3b4ad9420c77984c2304f6a96f8314abc90a5f73ee"
+    },
+    {
+      "source_wheel": "faiss_cpu-1.12.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "member": "faiss_cpu-1.12.0.dist-info/licenses/NOTICE",
+      "local_path": "notices/faiss_cpu/NOTICE",
+      "sha256": "3d222a0110dea4f44124712b1a7a1701249b7869667863fb8c57f417e9a418f7"
+    },
+    {
+      "source_wheel": "packaging-25.0-py3-none-any.whl",
+      "member": "packaging-25.0.dist-info/licenses/LICENSE",
+      "local_path": "notices/packaging/LICENSE",
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+    },
+    {
+      "source_wheel": "packaging-25.0-py3-none-any.whl",
+      "member": "packaging-25.0.dist-info/licenses/LICENSE.APACHE",
+      "local_path": "notices/packaging/LICENSE.APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "source_wheel": "packaging-25.0-py3-none-any.whl",
+      "member": "packaging-25.0.dist-info/licenses/LICENSE.BSD",
+      "local_path": "notices/packaging/LICENSE.BSD",
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+    },
+    {
+      "source_wheel": "h5py-3.14.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "member": "h5py-3.14.0.dist-info/licenses/LICENSE",
+      "local_path": "notices/h5py/LICENSE",
+      "sha256": "e574b296655cfb0ca5180ec6eee3c95d122b0906736d3ca7e3ce19e0f297f0c9"
+    },
+    {
+      "source_wheel": "h5py-3.14.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "member": "h5py-3.14.0.dist-info/licenses/licenses/hdf5.txt",
+      "local_path": "notices/h5py/licenses/hdf5.txt",
+      "sha256": "2b82fef8ed8a020ba656ce2db2505ed858939cb7c3b6f7df084bd83032d77bc7"
+    },
+    {
+      "source_wheel": "h5py-3.14.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "member": "h5py-3.14.0.dist-info/licenses/licenses/license.txt",
+      "local_path": "notices/h5py/licenses/license.txt",
+      "sha256": "facf43e03193cf4cf8d8bcdd67ce04fc61ef6948dd06672a4e5da579e64a3948"
+    },
+    {
+      "source_wheel": "h5py-3.14.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "member": "h5py-3.14.0.dist-info/licenses/licenses/pytables.txt",
+      "local_path": "notices/h5py/licenses/pytables.txt",
+      "sha256": "9a2d5d6e815638c6a3c1130f66be7ccff09e84c0e821e573f2add69d44622414"
+    },
+    {
+      "source_wheel": "h5py-3.14.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "member": "h5py-3.14.0.dist-info/licenses/licenses/python.txt",
+      "local_path": "notices/h5py/licenses/python.txt",
+      "sha256": "8484e705c99c7f5dbf157723b4e3cd1daff9cfe41c740b572555878f05858984"
+    },
+    {
+      "source_wheel": "h5py-3.14.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "member": "h5py-3.14.0.dist-info/licenses/licenses/stdint.txt",
+      "local_path": "notices/h5py/licenses/stdint.txt",
+      "sha256": "1d4c0ba65d4daa23ef8d6c0571ebe96b30abaebda29c26d66ce13540d4f12b28"
+    },
+    {
+      "source_wheel": "h5py-3.14.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "member": "h5py-3.14.0.dist-info/licenses/lzf/LICENSE.txt",
+      "local_path": "notices/h5py/lzf/LICENSE.txt",
+      "sha256": "a8f8c54abc00d1acd157401557b3ec6f500ac76a5efd17a0eaa644e2d32e6beb"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/stanfordnlp/GloVe/master/README.md",
+      "local_path": "notices/GloVe-README.md",
+      "sha256": "db83634f2ad388e19724e18f3e50fb5d0e10117d908d623d50e198126f196139",
+      "asset_license_statement": "Pre-trained word vectors are made available under the Public Domain Dedication and License; code Apache2.0 separately."
+    }
+  ],
+  "dataset_provenance": "ANN-Benchmarks GloVe Twitter27B derived HDF5; public-source withheld partition, not contamination-free."
+}

@@ -1,0 +1,49 @@
+{
+  "file": "W6-CV03.zip",
+  "bytes": 184902680,
+  "sha256": "b4f25beeb10d2240973679d81f3980a6811100e1788a60b2650696c2f548d5f3",
+  "members": {
+    "environment/data/dev.npz": {
+      "sha256": "3d1013a3b01b048b2cd04113023276a7ad828abb13bb8af830a200f40d432277",
+      "bytes": 12328810,
+      "paths": [
+        "environment/data/dev.npz"
+      ]
+    },
+    "environment/data/manifest.json": {
+      "sha256": "3413f9939761c82466976e67b8114aec1ba9cd38721b5f67c6afc816af645dfb",
+      "bytes": 4515,
+      "paths": [
+        "environment/data/manifest.json"
+      ]
+    },
+    "environment/data/train.npz": {
+      "sha256": "33ebf38d2dc974babb70054a76905d92a994369d0933c93ac1df953b59d4d604",
+      "bytes": 73956482,
+      "paths": [
+        "environment/data/train.npz"
+      ]
+    },
+    "tests/data/fit.npz": {
+      "sha256": "2f807fc36a735bd323b63ffea0789aeafa0655cedd70511496f4c888d8966afe",
+      "bytes": 86284482,
+      "paths": [
+        "tests/data/fit.npz"
+      ]
+    },
+    "tests/private/asset_report.json": {
+      "sha256": "d8c38aa44124d78c49187d1a4a44cc7067131e2e49c5697f39b603673563a1de",
+      "bytes": 3380,
+      "paths": [
+        "tests/private/asset_report.json"
+      ]
+    },
+    "tests/private/final.npz": {
+      "sha256": "8766f91bb58f2ec38d26fc35c327f8e393083d6944705ca486b032f24ccd74e1",
+      "bytes": 12328810,
+      "paths": [
+        "tests/private/final.npz"
+      ]
+    }
+  }
+}

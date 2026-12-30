@@ -1,0 +1,58 @@
+{
+  "attribution_manifest_sha256": "09db188c4be5a5d14da2bcaddf1965e3d5024bdfb5b83838d2ddcef0ebc8520d",
+  "attribution_status": "Every manifest-listed object verified by constructor",
+  "licenses": "Upstream declarations retained; no independent legal determination",
+  "model": {
+    "attention_implementation": "eager",
+    "files": {
+      "README.md": {
+        "bytes": 14256,
+        "sha256": "9a572054d777a1380b67740844abf986e5e077f53e518afbf7dd2193935f4de7"
+      },
+      "config.json": {
+        "bytes": 567,
+        "sha256": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43"
+      },
+      "model.safetensors": {
+        "bytes": 166029852,
+        "sha256": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15"
+      },
+      "special_tokens_map.json": {
+        "bytes": 99,
+        "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad"
+      },
+      "tokenizer.json": {
+        "bytes": 2113710,
+        "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+      },
+      "tokenizer_config.json": {
+        "bytes": 396,
+        "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      }
+    },
+    "local_files_only": true,
+    "repository": "EleutherAI/pythia-70m",
+    "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+    "trust_remote_code": false,
+    "use_safetensors": true
+  },
+  "schema_version": 1,
+  "sources": {
+    "fineweb": {
+      "bytes": 2147292183,
+      "declared_license": "ODC-BY-1.0 plus Common Crawl terms",
+      "path": "sample/10BT/000_00000.parquet",
+      "repo": "HuggingFaceFW/fineweb",
+      "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+      "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b"
+    },
+    "stackoverflow": {
+      "bytes": 77370730,
+      "declared_license": "upstream card: CC-BY-SA-4.0 with attribution requirements",
+      "path": "data/Stackoverflow.com/train-00000-of-00335.parquet",
+      "repo": "HuggingFaceH4/stack-exchange-preferences",
+      "revision": "c7bda74048748f55749cd663c3d8d1025a841fd9",
+      "sha256": "0c34bb06984c7741e34bcf542f79fff2a57f43f8286a243156ddc8e75b3b2467"
+    }
+  }
+}

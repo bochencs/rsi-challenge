@@ -1,0 +1,30 @@
+{
+  "file": "W5-FI03.zip",
+  "bytes": 280616,
+  "sha256": "1e5ac21633d30d2cf280bb82401783f653451468414b8a2e56955fc83ae85a5e",
+  "members": {
+    "environment/data/dev.npz": {
+      "sha256": "8e5359b6f8909aabcbdff9f588e41a6c409f68e910b0d0e4ceffcc9e8bf2ab02",
+      "bytes": 61040,
+      "paths": [
+        "environment/data/dev.npz",
+        "tests/context/data/dev.npz"
+      ]
+    },
+    "environment/data/train.npz": {
+      "sha256": "cd583f47d56b346b98c4263c29b52d55cf357c049056d1e2a990a870ed2a15f8",
+      "bytes": 155330,
+      "paths": [
+        "environment/data/train.npz",
+        "tests/context/data/train.npz"
+      ]
+    },
+    "tests/private/final.npz": {
+      "sha256": "e5b9d7504e75b9427924fb2420a5523fb157ffefe162577715582913fa7e7db6",
+      "bytes": 63850,
+      "paths": [
+        "tests/private/final.npz"
+      ]
+    }
+  }
+}

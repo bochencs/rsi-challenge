@@ -1,0 +1,42 @@
+schema_version = "1.4"
+artifacts = [{ source = "/submission", destination = "submission-00" }, { source = "/logs/artifacts", destination = "excluded-implicit-artifacts", exclude = ["*"] }]
+
+[task]
+name = "rsi-challenge/W4-PO04"
+version = "0.1.0-draft"
+authors = []
+keywords = ["gpu", "robust-preference", "lora"]
+
+[metadata]
+author_name = "RSI Challenge"
+author_email = ""
+difficulty = "unknown"
+category = "machine-learning"
+tags = ["cuda", "source-submission", "synthetic"]
+
+[agent]
+timeout_sec = 6000.0
+network_mode = "no-network"
+
+[verifier]
+artifacts = [{ source = "/submission", destination = "submission" }, { source = "/logs/artifacts", exclude = ["*"] }]
+timeout_sec = 1200.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 8
+memory_mb = 65536
+storage_mb = 16384
+gpus = 1
+gpu_types = ["H100", "RTX PRO 6000"]
+
+[environment]
+build_timeout_sec = 1200.0
+network_mode = "no-network"
+cpus = 8
+memory_mb = 65536
+storage_mb = 16384
+gpus = 1
+gpu_types = ["H100", "RTX PRO 6000"]

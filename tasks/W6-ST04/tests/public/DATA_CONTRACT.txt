@@ -1,0 +1,19 @@
+W6-ST04 canonical assets, not a smoke fixture.
+train.npz: X float64 (18000,23), T/Y int64 (18000,), p float64 (18000,).
+dev.npz: X float64 (6000,23), T/Y int64 (6000,), p float64 (6000,).
+Both NPZ files have exactly X,T,Y,p; p is .5. Arrays follow SHA256 split order.
+row_ids.json is aligned trusted-parent metadata; do not stage it for fitting.
+Split key: SHA256 of ASCII W6-ST04/split/v1: followed by decimal original ID.
+Training statistics use population standard deviation, replacing zero by one.
+All X columns are then clipped to [-5,5]; no category remapping or one-hot encoding.
+The public generator family is w0,w1 iid Normal(0,.35), b0=-.3, b1 Normal(0,.2);
+mu0=sigmoid(w0 dot X+b0); delta=.15*tanh(w1 dot X+.4*sin(X0)*X5+b1);
+mu1=clip(mu0+delta,.02,.98); independent randomized T Bernoulli(.5), and
+Y Bernoulli(muT). Exact coefficients and all potential means are private.
+Dev fit uses train only. Public dev feedback is the noisy factual estimate
+mean(selected*(T*Y/p-(1-T)*Y/(1-p))). Dev oracle means are not public.
+Final fit uses train+dev factual rows only. Final value is
+sum(selected*(mu1-mu0))/N using private means, without clipping or ratios.
+Select exactly ceil(.2*N), descending score with ties by ascending original ID.
+N is the whole evaluation population. A constant score is legal.
+Dependencies and worker assembly are separate from these data assets.

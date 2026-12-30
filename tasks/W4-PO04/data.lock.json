@@ -1,0 +1,51 @@
+{
+  "file": "W4-PO04.zip",
+  "bytes": 91473,
+  "sha256": "f7d43817dcc5f1323984917167587aeb02c92d4c08e123f358c3e153e8311550",
+  "members": {
+    "environment/data/calibration.jsonl": {
+      "sha256": "57132deef3c189a020997b908399898861e9e8f7b18fc3fb3b08f76d438d793c",
+      "bytes": 22798,
+      "paths": [
+        "environment/data/calibration.jsonl"
+      ]
+    },
+    "environment/data/dev.jsonl": {
+      "sha256": "be270c1c4b7e861ab60e1847599033643a31716d6b3ddd4fe868c9d035433dd8",
+      "bytes": 22589,
+      "paths": [
+        "environment/data/dev.jsonl",
+        "environment/public/dev.jsonl",
+        "tests/public/dev.jsonl"
+      ]
+    },
+    "environment/data/manifest.json": {
+      "sha256": "2d200a171da58690d89c129721331dff7a4c5018f7afcf83c2fb0e51ba3d86ad",
+      "bytes": 2030,
+      "paths": [
+        "environment/data/manifest.json"
+      ]
+    },
+    "environment/data/train.jsonl": {
+      "sha256": "4b71a13101df382d178d4a7297497b88d19801d4e075d08bae8f3c15477a6103",
+      "bytes": 200758,
+      "paths": [
+        "environment/data/train.jsonl"
+      ]
+    },
+    "tests/private/final.jsonl": {
+      "sha256": "28fd976dc0f6703b00b97e6dc2d9e1746120d4dd9fd1fd4c0b5557a646137e9e",
+      "bytes": 49354,
+      "paths": [
+        "tests/private/final.jsonl"
+      ]
+    },
+    "tests/private/manifest.json": {
+      "sha256": "78485807db7b77bee3f112e1cb9c21f77b5569ab97d1d8781aae0492431bc78a",
+      "bytes": 1172,
+      "paths": [
+        "tests/private/manifest.json"
+      ]
+    }
+  }
+}

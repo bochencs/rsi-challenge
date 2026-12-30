@@ -1,0 +1,289 @@
+{
+  "W3-CL01": {
+    "source_id": "W3-CL01",
+    "task": "cl01-shift-calibration",
+    "domain": "Classical ML",
+    "scope": "open",
+    "cohorts": [
+      "P20",
+      "ID11",
+      "C6"
+    ]
+  },
+  "W4-PO02": {
+    "source_id": "W4-PO02",
+    "task": "po02-reasoning-curriculum",
+    "domain": "Post-Training",
+    "scope": "open",
+    "cohorts": [
+      "P20"
+    ]
+  },
+  "W4-PT02": {
+    "source_id": "W4-PT02",
+    "task": "pt02-deduplication-policy",
+    "domain": "Pretraining",
+    "scope": "open",
+    "cohorts": [
+      "P20"
+    ]
+  },
+  "W5-FI04": {
+    "source_id": "W5-FI04",
+    "task": "fi04-constrained-execution",
+    "domain": "Finance",
+    "scope": "open",
+    "cohorts": [
+      "P20",
+      "ID11",
+      "C6"
+    ]
+  },
+  "W6-R03": {
+    "source_id": "W6-R03",
+    "task": "r03-exposure-debiased-ranking",
+    "domain": "Retrieval",
+    "scope": "open",
+    "cohorts": [
+      "P20",
+      "ID11",
+      "C6"
+    ]
+  },
+  "W6-ST02": {
+    "source_id": "W6-ST02",
+    "task": "st02-stream-change-detection",
+    "domain": "Statistics",
+    "scope": "open",
+    "cohorts": [
+      "P20",
+      "ID11",
+      "C6"
+    ]
+  },
+  "W6-ST04": {
+    "source_id": "W6-ST04",
+    "task": "st04-uplift-policy",
+    "domain": "Statistics",
+    "scope": "open",
+    "cohorts": [
+      "P20",
+      "ID11"
+    ]
+  },
+  "W2-SY09": {
+    "source_id": "W2-SY09",
+    "task": "sy09-vector-search",
+    "domain": "ML Systems",
+    "scope": "constrained",
+    "cohorts": [
+      "P20"
+    ]
+  },
+  "W3-DE01": {
+    "source_id": "W3-DE01",
+    "task": "de01-teacher-distillation",
+    "domain": "Data Eng.",
+    "scope": "constrained",
+    "cohorts": [
+      "P20",
+      "ID11",
+      "C6"
+    ]
+  },
+  "W3-FI05": {
+    "source_id": "W3-FI05",
+    "task": "fi05-capacity-fraud",
+    "domain": "Finance",
+    "scope": "constrained",
+    "cohorts": [
+      "P20",
+      "ID11",
+      "C6"
+    ]
+  },
+  "W3-SY11": {
+    "source_id": "W3-SY11",
+    "task": "sy11-training-kernel-fusion",
+    "domain": "ML Systems",
+    "scope": "constrained",
+    "cohorts": [
+      "P20"
+    ]
+  },
+  "W4-PO04": {
+    "source_id": "W4-PO04",
+    "task": "po04-robust-preferences",
+    "domain": "Post-Training",
+    "scope": "constrained",
+    "cohorts": [
+      "P20"
+    ]
+  },
+  "W4-PO07": {
+    "source_id": "W4-PO07",
+    "task": "po07-adapter-merging",
+    "domain": "Post-Training",
+    "scope": "constrained",
+    "cohorts": [
+      "P20"
+    ]
+  },
+  "W4-PT03": {
+    "source_id": "W4-PT03",
+    "task": "pt03-length-curriculum",
+    "domain": "Pretraining",
+    "scope": "constrained",
+    "cohorts": [
+      "P3"
+    ]
+  },
+  "W4-PT04": {
+    "source_id": "W4-PT04",
+    "task": "pt04-memory-efficient-optimizer",
+    "domain": "Pretraining",
+    "scope": "constrained",
+    "cohorts": [
+      "P3"
+    ]
+  },
+  "W4-SY04": {
+    "source_id": "W4-SY04",
+    "task": "sy04-variable-length-attention",
+    "domain": "ML Systems",
+    "scope": "constrained",
+    "cohorts": [
+      "P20"
+    ]
+  },
+  "W5-CV02": {
+    "source_id": "W5-CV02",
+    "task": "cv02-fewshot-segmentation",
+    "domain": "Vision",
+    "scope": "constrained",
+    "cohorts": [
+      "P20",
+      "ID11"
+    ]
+  },
+  "W5-FI03": {
+    "source_id": "W5-FI03",
+    "task": "fi03-volatility-distribution",
+    "domain": "Finance",
+    "scope": "constrained",
+    "cohorts": [
+      "P20",
+      "ID11"
+    ]
+  },
+  "W5-FI06": {
+    "source_id": "W5-FI06",
+    "task": "fi06-credit-selection",
+    "domain": "Finance",
+    "scope": "constrained",
+    "cohorts": [
+      "P20",
+      "ID11"
+    ]
+  },
+  "W5-SY06": {
+    "source_id": "W5-SY06",
+    "task": "sy06-recoverable-checkpoint",
+    "domain": "ML Systems",
+    "scope": "constrained",
+    "cohorts": [
+      "P20"
+    ]
+  },
+  "W6-CV03": {
+    "source_id": "W6-CV03",
+    "task": "cv03-image-text-adaptation",
+    "domain": "Vision",
+    "scope": "constrained",
+    "cohorts": [
+      "P20",
+      "ID11"
+    ]
+  },
+  "W6-CV04": {
+    "source_id": "W6-CV04",
+    "task": "cv04-noisy-speech",
+    "domain": "Speech",
+    "scope": "constrained",
+    "cohorts": [
+      "P20"
+    ]
+  },
+  "W6-SC03": {
+    "source_id": "W6-SC03",
+    "task": "sc03-physical-surrogate",
+    "domain": "Science",
+    "scope": "constrained",
+    "cohorts": [
+      "P3"
+    ]
+  },
+  "D-CV01": {
+    "source_id": "W4-CV01",
+    "task": "cv01-longtail-domain-vision",
+    "domain": "Vision",
+    "scope": "open",
+    "cohorts": [
+      "OOD7"
+    ]
+  },
+  "D-M01": {
+    "source_id": "CPU-M01",
+    "task": "m01-molecular-activity",
+    "domain": "Chemistry",
+    "scope": "open",
+    "cohorts": [
+      "OOD7"
+    ]
+  },
+  "D-R02": {
+    "source_id": "W6-R02",
+    "task": "r02-sequential-recommendation",
+    "domain": "Retrieval",
+    "scope": "open",
+    "cohorts": [
+      "OOD7"
+    ]
+  },
+  "D-R04": {
+    "source_id": "W6-R04",
+    "task": "r04-multihop-evidence",
+    "domain": "Retrieval",
+    "scope": "open",
+    "cohorts": [
+      "OOD7"
+    ]
+  },
+  "D-SC02": {
+    "source_id": "W6-SC02",
+    "task": "sc02-spatiotemporal-graphs",
+    "domain": "Science",
+    "scope": "open",
+    "cohorts": [
+      "OOD7"
+    ]
+  },
+  "D-SY08": {
+    "source_id": "W5-SY08",
+    "task": "sy08-online-serving",
+    "domain": "ML Systems",
+    "scope": "constrained",
+    "cohorts": [
+      "OOD7"
+    ]
+  },
+  "T-FI02": {
+    "source_id": "FI02-v2",
+    "task": "fi02-covariance",
+    "domain": "Finance",
+    "scope": "constrained",
+    "cohorts": [
+      "OOD7"
+    ]
+  }
+}

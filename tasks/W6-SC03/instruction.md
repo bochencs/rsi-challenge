@@ -1,0 +1,1 @@
+Improve forecasts of the coarse reaction–diffusion fields within the supplied inference budget. Leave your source in /submission/candidate.py; evaluation fits it afresh on the supplied trajectories. Check a version with `python /task/public/evaluate.py --submission /submission --output /tmp/dev.json`. The physical model, interface and time budget are in /task/public/contract.md.

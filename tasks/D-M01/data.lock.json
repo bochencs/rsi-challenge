@@ -1,0 +1,70 @@
+{
+  "file": "D-M01.zip",
+  "bytes": 8964952,
+  "sha256": "e0e4a104d13ddca85071bb952a392907806793bcb0c2c07de43fcec4d698591f",
+  "members": {
+    "environment/data/dev_graphs.npz": {
+      "sha256": "54cd3c4b9f13b608900eebd1c88d513ac29e9ad6fb8aa0b97061b9f872e59034",
+      "bytes": 502555,
+      "paths": [
+        "environment/data/dev_graphs.npz"
+      ]
+    },
+    "environment/data/dev_labels.npy": {
+      "sha256": "f8e3b38cf8a7e584867230ee1bd6a67a8d06bf1c85803181dca83e2d1b861aca",
+      "bytes": 4241,
+      "paths": [
+        "environment/data/dev_labels.npy"
+      ]
+    },
+    "environment/data/train_graphs.npz": {
+      "sha256": "62570129d9f3fcd8f9f8e4d4211e4d248aa2857fc42ab8d96f5d8ec36d883ec2",
+      "bytes": 3589318,
+      "paths": [
+        "environment/data/train_graphs.npz"
+      ]
+    },
+    "environment/data/train_labels.npy": {
+      "sha256": "182e3b83b54d1d7ea4aff687d57124a8e18b1e2954e25536b23c3eae476da881",
+      "bytes": 33029,
+      "paths": [
+        "environment/data/train_labels.npy"
+      ]
+    },
+    "tests/private/conversion_alignment.json": {
+      "sha256": "fc70dc8209274e1b1c1f2715e3600004c7b0eefb3ac36451e49a2acf7bfce3da",
+      "bytes": 1523875,
+      "paths": [
+        "tests/private/conversion_alignment.json"
+      ]
+    },
+    "tests/private/fit_graphs.npz": {
+      "sha256": "1fa06208d47bbe21c30314c29a89c0c44278e556ddd55210a9928d7c0318da57",
+      "bytes": 4089712,
+      "paths": [
+        "tests/private/fit_graphs.npz"
+      ]
+    },
+    "tests/private/fit_labels.npy": {
+      "sha256": "6da23205a68961a5e1ab7c45c52b40f17a2212eafeb268323ef948df67a1a5c9",
+      "bytes": 37142,
+      "paths": [
+        "tests/private/fit_labels.npy"
+      ]
+    },
+    "tests/private/test_graphs.npz": {
+      "sha256": "bf4c3553743b593688f9760cef7f192076a2466139d2b7819712b9ac8048a417",
+      "bytes": 453771,
+      "paths": [
+        "tests/private/test_graphs.npz"
+      ]
+    },
+    "tests/private/test_labels.npy": {
+      "sha256": "506bd8cb74c312727251007be2952f9a05737178f0d30ebb4763d916fe53b734",
+      "bytes": 4241,
+      "paths": [
+        "tests/private/test_labels.npy"
+      ]
+    }
+  }
+}

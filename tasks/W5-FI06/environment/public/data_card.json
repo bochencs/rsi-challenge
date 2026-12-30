@@ -1,0 +1,49 @@
+{
+  "task_id": "W5-FI06",
+  "source": "UCI Default of Credit Card Clients",
+  "doi": "10.24432/C55S3H",
+  "source_url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+  "creators": [
+    "I-Cheng Yeh",
+    "Che-hui Lien"
+  ],
+  "license": "CC BY4.0, source page retains original link; factual borrower cohort, not counterfactual rejected applicants.",
+  "data_kind": "real factual defaults and X plus controlled MAR label selection",
+  "split_rows": {
+    "train": 18000,
+    "dev": 6000,
+    "final": 6000
+  },
+  "selected_training_labels": 9976,
+  "selection_formula": ".1+.8sigmoid(.6*((log1p(LIMIT_BAL)-11)/1.2)-.8PAY_0-.02(AGE-35))",
+  "features": [
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "target": "Original next-month default unchanged; public unobserved train labels replaced by -1 only.",
+  "limitations": [
+    "Random IDhashsplit of one borrower cohort, not chronological evaluation or a real approval mechanism.",
+    "Known observation propensity uses X only and does not establish real-lender selection behavior."
+  ]
+}

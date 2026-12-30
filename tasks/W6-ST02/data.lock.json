@@ -1,0 +1,37 @@
+{
+  "file": "W6-ST02.zip",
+  "bytes": 1494591,
+  "sha256": "bb9558bc2ae8c13f2d1294dd3de059ec3fdc9892a64c11a3f497b2937a9321f7",
+  "members": {
+    "environment/data/dev.npz": {
+      "sha256": "db012d058f8aba06fd3151a52938204fd30c4348180ac5701f1d4fd69552e148",
+      "bytes": 248974,
+      "paths": [
+        "environment/data/dev.npz",
+        "tests/data/dev.npz"
+      ]
+    },
+    "environment/data/train.npz": {
+      "sha256": "70fc88593d6b565d2d97ef3d6bd4ed199fd1008cb5f28f5c0cca94edb2e5d4d2",
+      "bytes": 892054,
+      "paths": [
+        "environment/data/train.npz",
+        "tests/data/train.npz"
+      ]
+    },
+    "tests/private/data_manifest.json": {
+      "sha256": "7558a934de11236d2a87bce2956e503f35fb7ec5339467bc60d709fd22f0bde6",
+      "bytes": 254,
+      "paths": [
+        "tests/private/data_manifest.json"
+      ]
+    },
+    "tests/private/final.npz": {
+      "sha256": "024a8844abca75da51e15173b0b408dfe141a972a3e9efdf8b627245a1469c29",
+      "bytes": 352854,
+      "paths": [
+        "tests/private/final.npz"
+      ]
+    }
+  }
+}

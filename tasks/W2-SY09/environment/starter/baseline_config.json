@@ -1,0 +1,11 @@
+{
+  "build": {
+    "kind": "hnsw",
+    "M": 48,
+    "ef_construction": 240
+  },
+  "search": {
+    "ef_search": 192,
+    "mode": "direct_top10"
+  }
+}

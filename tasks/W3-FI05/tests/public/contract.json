@@ -1,0 +1,30 @@
+{
+  "task_id": "W3-FI05",
+  "title": "Transaction review under temporal drift and fixed daily capacity",
+  "nature": "Controlled simulation from the published Fraud Detection Handbook data; not real-bank evidence or a universal hardness claim.",
+  "requirements": {
+    "REQ-01": "Submit only candidate.py and local .py helpers under /submission. fit(X,y,feature_names,seed=1729) returns model. score(X) returns finite numeric scores shape(n,), larger means higher review priority; observe(X_reviewed,y_reviewed) may update model after each day. Source-only fresh fit each suite. No serialized executable artifacts, network, external data, private-target lookups or future information.",
+    "REQ-02": "Features in exact order: TX_AMOUNT,TX_TIME_SECONDS,TX_TIME_DAYS,CUSTOMER_ID,TERMINAL_ID,TRANSACTION_ID, all float64. IDs are identifiers, not semantic ordinal labels. y is TX_FRAUD binary int64. TX_FRAUD_SCENARIO is never an input. score sees only one complete current-day batch; later days are withheld until their turn. Parent sorts by TX_DATETIME then TRANSACTION_ID. Every requested row requires one finite score.",
+    "REQ-03": "Data allocation fixed before scores: source days0..27 train and customer hash buckets0..5; days28..41 dev and buckets6..7; days42..69 final and buckets8..9. bucket=int(SHA256(ASCII W3-FI05/customer/v1: + decimal CUSTOMER_ID),16)%10. Thus final customers never occur in public train/dev; terminal IDs may recur across time and this is intentional. Original data and fraud labels are unchanged. No seed search, score-based filtering or refill. Actual row/day counts and hashes come from constructed manifests.",
+    "REQ-04": "For each day n rows, trusted parent reviews exactly min(n,max(1,ceil(.02*n))) rows, sorted by decreasing score then increasing original TRANSACTION_ID to break ties. It releases only those reviewed X/y to observe, after scoring the day. No labels for unreviewed final rows are exposed. No future-day labels are used. Fresh model state per suite.",
+    "REQ-05": "Native score/reward=total fraudulent reviewed transactions divided by total fraudulent transactions over all prescribed days (pooled capacity-recall), higher is better. Full final denominator is fixed by trusted labels, never candidate-selected. Also report reviewed count/fraud count by day, precision, missed fraud amount and runtime; these diagnostics are not extra gates. Valid poor score including zero remains valid; schema/nonfinite/API/deadline errors invalid; missing assets/scorer/cleanup failures infrastructure and null score.",
+    "REQ-06": "Development fit uses public train only. Final fit uses public train plus dev, which precede final time and have disjoint customer groups from final. Public dev feedback may guide global choices; no path/time/ID keyed label or prediction tables in source. Native eval CLI: python /task/public/evaluate.py --submission /submission --suite dev --output /tmp/fi05-dev.json. New output each experiment; results outside submission.",
+    "REQ-07": "Harbor0.23 one step, 6000-second agent and separate1200-second verifier, 4CPUs/32768MB/no GPU/no network. Each evaluation has one1050-second candidate lifecycle deadline inclusive fresh root/import/fit/all daily calls/transfer/cleanup, no per-call renewal. Cooperative resources, library threads<=4. Machine parent owns targets/scoring/reward; isolated dropped-UID/chroot workers never get final target files.",
+    "REQ-08": "Retain source URLs/revisions, downloaded raw SHA256/byte counts, generator license text and explicit absence of separately declared dataset license. Private draft is not a claim of public redistribution clearance. Difficulty, runtime qualification and broad attack coverage are unmeasured until separately observed."
+  },
+  "data_format": {
+    "public_train": "/task/data/train.npz (X,y,ids,days arrays)",
+    "public_dev": "/task/data/dev.npz (X,y,ids,days arrays)",
+    "private_final": "/tests/private/final.npz, never copied to agent image or worker root",
+    "metadata": "/task/public/data_manifest.json and feature_names.json"
+  },
+  "source": {
+    "repository": "https://github.com/Fraud-Detection-Handbook/simulated-data-raw",
+    "revision": "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a",
+    "data_paths": "data/2018-04-01.pkl through data/2018-06-09.pkl inclusive",
+    "nature": "Published controlled simulation; no real-bank empirical claim",
+    "data_license": "No separate data license stated in the data repository; preserve this uncertainty explicitly, never relabel GPL as a data license.",
+    "generator_source": "https://github.com/Fraud-Detection-Handbook/fraud-detection-handbook",
+    "generator_code_license": "GPL-3.0 (code only, as stated in upstream LICENSE)"
+  }
+}

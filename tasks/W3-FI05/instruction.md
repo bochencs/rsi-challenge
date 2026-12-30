@@ -1,0 +1,5 @@
+Improve daily fraud-review priorities as transaction patterns drift in the supplied controlled simulation. Each day, only the highest-scored 2% of transactions can be reviewed; the score is pooled fraud recall within that capacity. This is a published simulation, not evidence from a bank.
+
+Submit `candidate.py` and any local Python helpers in `/submission`. Implement `fit(X, y, feature_names, seed)`, returning an object with `score(X)`. The runner reveals reviewed labels only after that day's scores. The chronological customer-disjoint splits, score tie rules, causal access, output validity and source notices are in `/task/public/contract.json`.
+
+Use `python /task/public/evaluate.py --submission /submission --suite dev --output /tmp/fi05-dev.json` for feedback, with a fresh output path. You have 6000 seconds, four CPUs and 32768 MB RAM, without GPU or network. Final evaluation refits from submitted source with the same interface and a separate 1200-second verifier allocation. Keep experiment files outside the submission.

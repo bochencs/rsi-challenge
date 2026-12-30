@@ -1,0 +1,9 @@
+{
+  "relative_paths": [
+    "environment/data",
+    "tests/data",
+    "tests/private"
+  ],
+  "reason": "MovieLens original license prohibits redistribution without separate permission; synchronize source and construction recipe only.",
+  "rebuild_recipe": "python3 provenance/rebuild_movielens.py --source /local/cache/ml-1m.zip --task-root ."
+}

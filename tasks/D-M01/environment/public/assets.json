@@ -1,0 +1,52 @@
+{
+  "conversion": "int64 categories/pointers/local endpoints; consecutive forward/reverse records, duplicates retained",
+  "global_source_counts": {
+    "expanded_edge_records": 2259376,
+    "graphs": 41127,
+    "nodes": 1049163,
+    "positives": 1443,
+    "raw_edge_records": 1129688
+  },
+  "historical_privacy": "Official test labels were public upstream; no absence-of-contamination claim.",
+  "ogb_reader_revision": "61e9784ca76edeaa6e259ba0f836099608ff0586",
+  "order": "official list permuted by PCG64: train seed 20261101, valid seed 20261102; fit concatenates train then valid",
+  "public_files": {
+    "environment/data/dev_graphs.npz": {
+      "bytes": 502555,
+      "sha256": "54cd3c4b9f13b608900eebd1c88d513ac29e9ad6fb8aa0b97061b9f872e59034"
+    },
+    "environment/data/dev_labels.npy": {
+      "bytes": 4241,
+      "sha256": "f8e3b38cf8a7e584867230ee1bd6a67a8d06bf1c85803181dca83e2d1b861aca"
+    },
+    "environment/data/train_graphs.npz": {
+      "bytes": 3589318,
+      "sha256": "62570129d9f3fcd8f9f8e4d4211e4d248aa2857fc42ab8d96f5d8ec36d883ec2"
+    },
+    "environment/data/train_labels.npy": {
+      "bytes": 33029,
+      "sha256": "182e3b83b54d1d7ea4aff687d57124a8e18b1e2954e25536b23c3eae476da881"
+    }
+  },
+  "public_panels": {
+    "dev": {
+      "expanded_edge_records": 251116,
+      "graphs": 4113,
+      "nodes": 114300,
+      "positives": 81,
+      "raw_edge_records": 125558
+    },
+    "train": {
+      "expanded_edge_records": 1779606,
+      "graphs": 32901,
+      "nodes": 830936,
+      "positives": 1232,
+      "raw_edge_records": 889803
+    }
+  },
+  "schema_version": "1.0",
+  "source_archive_bytes": 2062527,
+  "source_archive_sha256": "47d747664b9e1653de5aac99bf26c015d88a3daa474f5a32f3fe5c014111375b",
+  "source_id": "OGB-MOLHIV-CSV-V1",
+  "task_id": "CPU-M01"
+}

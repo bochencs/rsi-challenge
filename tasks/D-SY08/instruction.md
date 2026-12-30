@@ -1,0 +1,3 @@
+Our request bursts make the serving queue unpredictable: some users wait too long for the first token, while others see pauses midway through a response. Improve the scheduler so both kinds of delay stay low.
+
+The local simulator replays real request traces with a fixed service-cost model. Start from `/opt/task/starter/candidate.py` and submit your scheduler in `/submission/candidate.py`. The callback interface and scoring rules are in `/opt/task/CONTRACT.md`. You may use the history observed so far, but future arrivals and unfinished response lengths are unavailable. Keep every request, respect the batch and cache limits, and use the public evaluator to compare your changes.

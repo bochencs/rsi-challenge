@@ -1,0 +1,109 @@
+{
+  "file": "W4-PT02.zip",
+  "bytes": 132726239,
+  "sha256": "52c311b2a59c813bc75315dc5bd19b4712389f233cd8a8fdf0ccf69fcd4c1b33",
+  "members": {
+    "environment/data/dev/documents.jsonl": {
+      "sha256": "5a5b13751e4f4972247743c3ed8891075b52fc6cc7269d8416d8849c71ec277c",
+      "bytes": 14618109,
+      "paths": [
+        "environment/data/dev/documents.jsonl"
+      ]
+    },
+    "environment/data/dev/manifest.json": {
+      "sha256": "9eb6cde94c271e4f2353d2a48040bb6cdc931ff1ff2d58d08f164f03609f78d5",
+      "bytes": 994,
+      "paths": [
+        "environment/data/dev/manifest.json"
+      ]
+    },
+    "environment/data/dev/offsets.u64": {
+      "sha256": "614c9c2482e35bc7d852dfe3f5236b47fcb8479b573e57dba0a501bb2261c440",
+      "bytes": 21848,
+      "paths": [
+        "environment/data/dev/offsets.u64"
+      ]
+    },
+    "environment/data/dev/tokens.u32": {
+      "sha256": "60bc4ed3e4ff57ed64e05671c1a766152870bf027a1aa97e1de58f1b5f48cab6",
+      "bytes": 8989628,
+      "paths": [
+        "environment/data/dev/tokens.u32"
+      ]
+    },
+    "environment/data/train/documents.jsonl": {
+      "sha256": "a965e399484dc03be577f42bbf8ee5375dae6b24cd469bbc9c619aecf5a5d388",
+      "bytes": 190231189,
+      "paths": [
+        "environment/data/train/documents.jsonl",
+        "tests/data/train/documents.jsonl"
+      ]
+    },
+    "environment/data/train/manifest.json": {
+      "sha256": "d715237399046b9ff44ad9943fc87a5905b85899ab624b737f471c8a2dceb807",
+      "bytes": 1179,
+      "paths": [
+        "environment/data/train/manifest.json",
+        "tests/data/train/manifest.json"
+      ]
+    },
+    "environment/data/train/offsets.u64": {
+      "sha256": "5299cf17ebb031540756cf0d90d51ae36235ea22a27b508c3796157b33ed82c0",
+      "bytes": 341456,
+      "paths": [
+        "environment/data/train/offsets.u64",
+        "tests/data/train/offsets.u64"
+      ]
+    },
+    "environment/data/train/tokens.u32": {
+      "sha256": "68f69158ea10dc84cd50df72f156a9c08ba7b5531d45124f322804c2e99f0340",
+      "bytes": 131951484,
+      "paths": [
+        "environment/data/train/tokens.u32",
+        "tests/data/train/tokens.u32"
+      ]
+    },
+    "tests/private/asset-lock.json": {
+      "sha256": "ffe5e64d6f0298b3411af0ccf8bccce6febc85e5e37ebab01b3ae4f6cb45c456",
+      "bytes": 446,
+      "paths": [
+        "tests/private/asset-lock.json"
+      ]
+    },
+    "tests/private/final/documents.jsonl": {
+      "sha256": "22f66e4ce54f633a242ac23d61add1a98ca3ff992507c760a347a04d625f4137",
+      "bytes": 6974270,
+      "paths": [
+        "tests/private/final/documents.jsonl"
+      ]
+    },
+    "tests/private/final/manifest.json": {
+      "sha256": "ce51c24a53990b818b7b9d2921ed50f964dfc796b0054eda0baa3de064164e1c",
+      "bytes": 994,
+      "paths": [
+        "tests/private/final/manifest.json"
+      ]
+    },
+    "tests/private/final/offsets.u64": {
+      "sha256": "9b97046c40ca948bf2561e6c9c9abdd260ed7590ac9b4c273e0c1e680045619e",
+      "bytes": 10984,
+      "paths": [
+        "tests/private/final/offsets.u64"
+      ]
+    },
+    "tests/private/final/tokens.u32": {
+      "sha256": "4a605f19ae783ce3afec7be25144ec682bfb0295f1817b5cab539ab54372183d",
+      "bytes": 4195636,
+      "paths": [
+        "tests/private/final/tokens.u32"
+      ]
+    },
+    "tests/private/seed.json": {
+      "sha256": "f68d5d549ac64f50f3e5dad700309cbf370741097ae23520d4e6ecfd6ba79b4e",
+      "bytes": 15,
+      "paths": [
+        "tests/private/seed.json"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Data: Jock Blackard, Covertype, UCI Machine Learning Repository. DOI: https://doi.org/10.24432/C50K5N. Source: https://archive.ics.uci.edu/dataset/31/covertype. Licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). These caches transform the original data into frozen model probabilities and standardized covariates.

@@ -1,0 +1,56 @@
+{
+  "file": "W3-CL01.zip",
+  "bytes": 10084934,
+  "sha256": "fa4e575733d5a0ad2f4bf876d5a11656ea9fea2fcb0a86092a357fe087a81e78",
+  "members": {
+    "environment/data/calibration.npz": {
+      "sha256": "adf6cca7c46034d5f90ea194ff9bf1e623491b45f612f9c37ce5ce9a54774fba",
+      "bytes": 4028737,
+      "paths": [
+        "environment/data/calibration.npz"
+      ]
+    },
+    "environment/data/dev.npz": {
+      "sha256": "eb07fb4d6def521b8302f5d5405a696da1d00b9b986b57ee0f47c099494a0241",
+      "bytes": 1201133,
+      "paths": [
+        "environment/data/dev.npz"
+      ]
+    },
+    "environment/data/feature_schema.json": {
+      "sha256": "f06f7a2a1d2672f410c41c5897ee61dbb80dcc3a2ae447ba4ce8a4bae21f78c2",
+      "bytes": 1147,
+      "paths": [
+        "environment/data/feature_schema.json"
+      ]
+    },
+    "environment/data/manifest.json": {
+      "sha256": "6cc24aff9ecc7cafd822a5fe8fbc65bcbd139bd7333de5a392ae240c6546d6c7",
+      "bytes": 752,
+      "paths": [
+        "environment/data/manifest.json"
+      ]
+    },
+    "environment/data/target.npz": {
+      "sha256": "9a79af62b1f182de1b68e14ec641589a4713a1eda7609304b01e5adf2d543088",
+      "bytes": 2420134,
+      "paths": [
+        "environment/data/target.npz"
+      ]
+    },
+    "tests/private/final.npz": {
+      "sha256": "fdcbd52e6bba957476ff4167d24b531b24edbf167f2bd08a14a01b37abf360ef",
+      "bytes": 2432836,
+      "paths": [
+        "tests/private/final.npz"
+      ]
+    },
+    "tests/private/manifest.json": {
+      "sha256": "db8ddb5eb4f6318e21bc94c05c792bbff33741cd201f23c579d5b36c20645d47",
+      "bytes": 402,
+      "paths": [
+        "tests/private/manifest.json"
+      ]
+    }
+  }
+}

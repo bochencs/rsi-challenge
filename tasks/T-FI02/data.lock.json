@@ -1,0 +1,49 @@
+{
+  "file": "T-FI02.zip",
+  "bytes": 6304627,
+  "sha256": "62db8ac145ff43ae0d85be3543f8bf847a75160fa66bd40b411b29c1f670eb96",
+  "members": {
+    "environment/data/synthetic_dev.npz": {
+      "sha256": "5b493c2978560573494976c2219cf1194102ec13a4b004b6d8e7072b7fab447c",
+      "bytes": 1787331,
+      "paths": [
+        "environment/data/synthetic_dev.npz"
+      ]
+    },
+    "environment/data/synthetic_train.npz": {
+      "sha256": "e523c05ebd57cee2ea4e01f57c93a3df6d2ec7fcb39ea50f7865a4be60be1663",
+      "bytes": 1790611,
+      "paths": [
+        "environment/data/synthetic_train.npz"
+      ]
+    },
+    "environment/data/uci_control_public.csv": {
+      "sha256": "c60f43568512048dc1bc8ee55b1f32a44bb4d83b49bb68c0ac1d1482fbd8c915",
+      "bytes": 39609,
+      "paths": [
+        "environment/data/uci_control_public.csv"
+      ]
+    },
+    "tests/private/generation_seeds.json": {
+      "sha256": "81704736d51422ac0e51f72653d3ff16706068018595c71c05cf998fe0279c26",
+      "bytes": 1090,
+      "paths": [
+        "tests/private/generation_seeds.json"
+      ]
+    },
+    "tests/private/manifest.json": {
+      "sha256": "ad68d2356bde639ea096232b82df9099b64cf6e42d17757e6733f70809a972f0",
+      "bytes": 1692,
+      "paths": [
+        "tests/private/manifest.json"
+      ]
+    },
+    "tests/private/panels.npz": {
+      "sha256": "70b57071c4182a0d9290f1ab420ddc460cb947413ca35a00a420501bc05abf0b",
+      "bytes": 2708433,
+      "paths": [
+        "tests/private/panels.npz"
+      ]
+    }
+  }
+}

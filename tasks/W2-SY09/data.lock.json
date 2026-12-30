@@ -1,0 +1,77 @@
+{
+  "file": "W2-SY09.zip",
+  "bytes": 439490394,
+  "sha256": "ef1aaa052c506417e2483cd9e2961675e788fb8ff94de75c3afd9a9dce81ac63",
+  "members": {
+    "environment/data/database.npy": {
+      "sha256": "1b9996a96818d3d9e828a31c48f6a8dc5641721820aae484bb62323777ef0763",
+      "bytes": 473405728,
+      "paths": [
+        "environment/data/database.npy"
+      ]
+    },
+    "environment/data/development_d10.npy": {
+      "sha256": "13abb03a479b05898024fc0d35aff40d19cd0f6898c46d852af7584e3b66ab30",
+      "bytes": 16128,
+      "paths": [
+        "environment/data/development_d10.npy"
+      ]
+    },
+    "environment/data/development_neighbors10.npy": {
+      "sha256": "5feed6fe824f0d06b912fd43408319af446f3de1af875536239353a2d384d98e",
+      "bytes": 160128,
+      "paths": [
+        "environment/data/development_neighbors10.npy"
+      ]
+    },
+    "environment/data/development_queries.npy": {
+      "sha256": "c7dcbae8828d6469c6359921e8701bc184176633fc7e34098926d645e0ea43c5",
+      "bytes": 800128,
+      "paths": [
+        "environment/data/development_queries.npy"
+      ]
+    },
+    "environment/public/baseline.json": {
+      "sha256": "fb396c3e95ff93488aef1ca76614770827f8c067fb361769d493f968f8df5a69",
+      "bytes": 17674360,
+      "paths": [
+        "environment/public/baseline.json"
+      ]
+    },
+    "tests/private/assets.json": {
+      "sha256": "0528d6e03dbe0d9f5030717fd407607b07c454ee0df77aa632f8e7aa65c3054f",
+      "bytes": 71533,
+      "paths": [
+        "tests/private/assets.json"
+      ]
+    },
+    "tests/private/final_d10.npy": {
+      "sha256": "8352caa2b5faec40d9be993088813bf475f4b817e5f063b98a9577bfe41b42a0",
+      "bytes": 48128,
+      "paths": [
+        "tests/private/final_d10.npy"
+      ]
+    },
+    "tests/private/final_neighbors10.npy": {
+      "sha256": "53426aa6c92d33324e37d9d42036a7fe4c089ae410fa2c6645f6358bf25f6676",
+      "bytes": 480128,
+      "paths": [
+        "tests/private/final_neighbors10.npy"
+      ]
+    },
+    "tests/private/final_queries.npy": {
+      "sha256": "92d35a0b7bf940e8fa8c32c36ec24a6322bb67ea6ce5a23b21161212122585af",
+      "bytes": 2400128,
+      "paths": [
+        "tests/private/final_queries.npy"
+      ]
+    },
+    "tests/private/workload.json": {
+      "sha256": "383b4318f06c6982813e06a5f003047bafb873c561b1c8eb244070f8c665619f",
+      "bytes": 59028,
+      "paths": [
+        "tests/private/workload.json"
+      ]
+    }
+  }
+}

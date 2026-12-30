@@ -1,0 +1,28 @@
+{
+  "file": "D-R04.zip",
+  "bytes": 52575494,
+  "sha256": "0e34951eeb97770d0fe9fb6cbd3ae708b546038adf7e7684db4b78e3f6d4a667",
+  "members": {
+    "environment/data/dev.jsonl.gz": {
+      "sha256": "5b23796fbac406399ff3282e32ba5e82d362552a708f4b6d38ce9544e2dfc02b",
+      "bytes": 4510852,
+      "paths": [
+        "environment/data/dev.jsonl.gz"
+      ]
+    },
+    "environment/data/train.jsonl.gz": {
+      "sha256": "2eace917cf669d0b6caea5e0f9d0fe3f4b97741326d2462ef98f1fc2d1e15988",
+      "bytes": 43599283,
+      "paths": [
+        "environment/data/train.jsonl.gz"
+      ]
+    },
+    "tests/private/final.jsonl.gz": {
+      "sha256": "d728cff9a3a3624cea0b01a6b3e5118d3b3482e24f7c25724b14c1cb91d41781",
+      "bytes": 4464933,
+      "paths": [
+        "tests/private/final.jsonl.gz"
+      ]
+    }
+  }
+}

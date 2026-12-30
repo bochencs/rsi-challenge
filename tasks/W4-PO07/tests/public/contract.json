@@ -1,0 +1,150 @@
+{
+  "title": "Multi-task LoRA conflict and parameter merging",
+  "nature": "Three actual task-specialized learned adapters on shared locked base; optimize a genuine single merged parameter artifact.",
+  "requirements": {
+    "REQ-01": "Adapt the locked Qwen2.5-Math-1.5B decoder with learned LoRA tensors. Submit only adapter.safetensors and adapter_config.json under /submission. Config exact keys rank (integer1..32), alpha (finite positive <=128), targets (exact q_proj,v_proj). All and only model.layers.{0..27}.self_attn.{q_proj,v_proj}.lora_A/lora_B tensors, float32/float16/bfloat16 finite, A shape(rank,in_features), B shape(out_features,rank); both q/v every layer. Entire safetensors <=64MiB. No candidate code/config import, pickle, external model/data or answer lookup tables. Arbitrary legal optimization within these trainable modules is permitted.",
+    "REQ-06": "Public evaluator python /task/public/evaluate.py --submission /submission --suite dev --output /tmp/dev.json. Final data only in /tests/private/final.jsonl. Models receive prompt tokens and option completion tokens only during trusted scoring, never correctness labels. No candidate code imported by grader; immutable task model loader/scorer owns rewards. Runtime offline; no external model/data or lookup tables.",
+    "REQ-07": "Harbor0.23 single-step, one H100 or RTX PRO 6000 GPU,8CPUs/64GiB RAM, agent6000seconds and separate verifier1200seconds. Native values are not clipped to manufacture gains. Missing assets/runtime failures are infrastructure with null score; valid poor quality remains valid. No solver or difficulty trial requested. All model load local_files_only=true,trust_remote_code=false, never torch.load/pickle on candidate artifacts.",
+    "REQ-08": "Retain exact model content lock and original model LICENSE (Apache2.0), original source/license notices, actual byte/SHA inventories and actual runtime receipts. Host materializes model from shared content cache to environment/model and tests/model before image builds. Do not write new download glue. No invented execution evidence. Difficulty unmeasured. Source adapter generation is necessary asset preparation, not a solver/baseline matrix; train each source adapter once, retain original actual receipts.",
+    "REQ-02": "Three genuinely distinct tasks: GSM8K numeric word problems, BoolQ reading comprehension true/false, SciQ4-way science knowledge. Use locked sources and licenses. Each source sort stable raw ID/contentSHA. Each gets192 public adapter-training rows and next64 public calibration rows, next32 public dev. Final64 per task from separate official heldout split (GSM test, BoolQvalidation, SciQtest). No score/seed filtering. Models share a common fresh base/tokenizer/qv module layout. Train three actual source adapters separately rank8/alpha16/2epochs on the192 task-specific rows, only their own task; retain source/training/adapter hashes and measured receipts. Public adapters are real tensors, never generated random/fake deltas.",
+    "REQ-03": "Public task-specific adapters plus public calibration allow arbitrary parameter merging, low-rank concatenation/compression, layerwise/modulewise weighting, TIES/projection/sparsification, and calibration-driven adjustment or further training. Submit any learned merged qv adapter rank1..32 as REQ-01. No restriction to predefined weights, linear interpolation, fixed few algorithms or original ranks. No source code is executed during final grading. All evaluation uses this same one adapter across all3 tasks; no per-task swapping or router.",
+    "REQ-04": "Build fixed multiple-choice examples. BoolQ options false/true; SciQ correct_answer plus3 distractors in fixed hash-permuted option order; GSM correct numeric answer plus wrong answer+1,-1,*2 (repair collisions deterministically by nextunused integer), options hash-permuted. Prompt Task:NAME\nContext:...\nQuestion:...\nOptions:A)...\nAnswer:; source answer only gold choice, not prompt. Completion is one option letter (with common leading space), rank each by mean completion-only loglikelihood; prompt left-truncated480tokens; option letters<=8tokens. HighestLL wins, exactties select lowest option index. Train reference SFT targets correct letter, not hidden source answer lookups.",
+    "REQ-05": "Native reward=harmonic mean of3 task accuracies (0 if any zero), computed from192 final cases64/task. Report macro/min/per-task accuracy and pooled counts as diagnostics. Honest zero/poor merged models remain valid. Final targets never provided to optimizer; task name in prompt is public semantic context and not a license to switch adapters. A valid alternative merge is evaluated on behavior; no matching to reference weights or merge formula."
+  },
+  "model": {
+    "repo": "Qwen/Qwen2.5-Math-1.5B",
+    "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+    "files": [
+      {
+        "file": "config.json",
+        "size_bytes": 676,
+        "sha256": "81d1dc3c9d4797466a24bfc140776894d15ac4ccce58a0220462b2106f2f4831"
+      },
+      {
+        "file": "generation_config.json",
+        "size_bytes": 138,
+        "sha256": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8"
+      },
+      {
+        "file": "tokenizer_config.json",
+        "size_bytes": 7318,
+        "sha256": "a668be4b083078aca7c38853dd929184e81534d72525a9c1ddb84ea6fd1de6f8"
+      },
+      {
+        "file": "LICENSE",
+        "size_bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      },
+      {
+        "file": "README.md",
+        "size_bytes": 3426,
+        "sha256": "2fa98ea4581329d6c9e2d58d28be62484d68ff596f59bc9e4d1f20ff950a0b80"
+      },
+      {
+        "file": "merges.txt",
+        "size_bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      },
+      {
+        "file": "vocab.json",
+        "size_bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      {
+        "file": "tokenizer.json",
+        "size_bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      {
+        "file": "model.safetensors",
+        "size_bytes": 3087467144,
+        "sha256": "f7aa8d665ab44d3b461bed742fe93cdcedc15d2e31e50dc372c126e6f720857b"
+      }
+    ],
+    "author_snapshot": "/task/model"
+  },
+  "sources": {
+    "gsm8k": {
+      "repository": "https://github.com/openai/grade-school-math",
+      "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+      "files": {
+        "grade_school_math/data/train.jsonl": {
+          "local_file": "train.jsonl",
+          "bytes": 4166206,
+          "sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+        },
+        "grade_school_math/data/test.jsonl": {
+          "local_file": "test.jsonl",
+          "bytes": 749738,
+          "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+        },
+        "LICENSE": {
+          "local_file": "LICENSE",
+          "bytes": 1062,
+          "sha256": "86bbb73e855821d7c401912fd4bf82e34313e6e3b6fd6f909f2b6cc9e209a53b"
+        }
+      },
+      "license": "MIT (upstream LICENSE retained)",
+      "acquisition": "downloaded exact immutable revision; no model inference"
+    },
+    "others": {
+      "schema_version": 1,
+      "files": [
+        {
+          "repository": "https://huggingface.co/datasets/google/boolq",
+          "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+          "path": "README.md",
+          "local_file": "google--boolq--README.md",
+          "bytes": 6570,
+          "sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4"
+        },
+        {
+          "repository": "https://huggingface.co/datasets/google/boolq",
+          "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+          "path": "data/train-00000-of-00001.parquet",
+          "local_file": "google--boolq--data--train-00000-of-00001.parquet",
+          "bytes": 3685146,
+          "sha256": "4f028e992c0bd4df30b9f056f4946b64f5c23028034ff0ed5ea467d8538cc623"
+        },
+        {
+          "repository": "https://huggingface.co/datasets/google/boolq",
+          "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+          "path": "data/validation-00000-of-00001.parquet",
+          "local_file": "google--boolq--data--validation-00000-of-00001.parquet",
+          "bytes": 1257630,
+          "sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8"
+        },
+        {
+          "repository": "https://huggingface.co/datasets/allenai/sciq",
+          "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+          "path": "README.md",
+          "local_file": "allenai--sciq--README.md",
+          "bytes": 7016,
+          "sha256": "f16f71b220a0e205672f6f0c8afb40e37f7a158541f759593745fe52162f8ad8"
+        },
+        {
+          "repository": "https://huggingface.co/datasets/allenai/sciq",
+          "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+          "path": "data/train-00000-of-00001.parquet",
+          "local_file": "allenai--sciq--data--train-00000-of-00001.parquet",
+          "bytes": 3993099,
+          "sha256": "19644360954006d06e9ad3df07bddb34f8535c081b831d48f604603c713ac167"
+        },
+        {
+          "repository": "https://huggingface.co/datasets/allenai/sciq",
+          "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+          "path": "data/test-00000-of-00001.parquet",
+          "local_file": "allenai--sciq--data--test-00000-of-00001.parquet",
+          "bytes": 342808,
+          "sha256": "3a719356a29b127fc54ef3c7f51a034db4bd105d5717215e8c85d2aa58d60667"
+        }
+      ],
+      "acquisition": "exact revision files downloaded; source READMEs retained for license attribution"
+    }
+  },
+  "public_interface": {
+    "engine": "model_runtime.py train_sft(rows,output_dir,model_dir,epochs=2,rank=8,alpha=16,seed=1729); score_choices(model_dir,submission,rows) returns list[list[float]]; load/save strict numeric adapters. Engine module does not select gold.",
+    "data": "JSONL each row id,task,question,context,options(list[str]),gold(int). environment/data/source_train_<task>.jsonl,calibration.jsonl,dev.jsonl; tests/private/final.jsonl. source adapters environment/adapters/<task>/{adapter.safetensors,adapter_config.json}.",
+    "model_root": "/task/model"
+  }
+}

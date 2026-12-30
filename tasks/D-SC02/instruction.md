@@ -1,0 +1,3 @@
+We have hourly pollution and weather readings from twelve monitoring stations. Build a forecaster that predicts PM2.5 one, six, and twelve hours ahead, including periods with missing sensor readings. We care about consistent accuracy across stations and forecast horizons, rather than doing well only at the easiest sites.
+
+Start from `/app/starter/candidate.py` and submit your implementation in `/submission/candidate.py`. The data layout, training split, and scoring rules are in `/app/CONTRACT.md`. You can use relationships between stations or model each station separately. Fit using the supplied training observations, use the public development split to choose your approach, and keep all required source under `/submission`.

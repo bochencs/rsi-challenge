@@ -1,0 +1,13 @@
+[
+  "asset_is_eth",
+  "logRV_prev1d",
+  "logRV_mean3d",
+  "logRV_mean7d",
+  "logRV_mean14d",
+  "return_prev1d",
+  "mean_abs_return_prev24h",
+  "max_abs_return_prev24h",
+  "mean_log_highlow_prev24h",
+  "log1p_basevolume_prev1d",
+  "log1p_meanbasevolume_prev7d"
+]

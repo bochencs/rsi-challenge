@@ -1,0 +1,44 @@
+{
+  "file": "W4-PO02.zip",
+  "bytes": 348813,
+  "sha256": "4594db92d34c8cc31d6e2aaec1667468f3101dd3ddbcc2b4598b046a0f27ddfc",
+  "members": {
+    "environment/public/dev.jsonl": {
+      "sha256": "ed1803fa75e7058c8041490d07568769776d1bd30b3ddafc797579e8c4225c58",
+      "bytes": 36609,
+      "paths": [
+        "environment/public/dev.jsonl",
+        "tests/public/dev.jsonl"
+      ]
+    },
+    "environment/public/train.jsonl": {
+      "sha256": "5a5d0da791e91e01b9326586f6198af008e0dc6065e2c1da4c8ca2eaf13b0cb9",
+      "bytes": 654936,
+      "paths": [
+        "environment/public/train.jsonl",
+        "tests/public/train.jsonl"
+      ]
+    },
+    "environment/starter/schedule.json": {
+      "sha256": "1bc9190752966dfd89f645498d4dbe7d7bfe26e344257e3afb5050528eab780f",
+      "bytes": 147476,
+      "paths": [
+        "environment/starter/schedule.json"
+      ]
+    },
+    "tests/private/final.jsonl": {
+      "sha256": "e3822828b27dccd393e56d600b8fcb64b2e68ccdb55f0f9e29f78990a35c9371",
+      "bytes": 87053,
+      "paths": [
+        "tests/private/final.jsonl"
+      ]
+    },
+    "tests/private/manifest.json": {
+      "sha256": "848c949881585127a29bdfd481379b1262488f8e0a7a93fcef9b891a8d3444d9",
+      "bytes": 856,
+      "paths": [
+        "tests/private/manifest.json"
+      ]
+    }
+  }
+}

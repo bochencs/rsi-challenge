@@ -1,0 +1,22 @@
+{
+  "file": "W3-SY11.zip",
+  "bytes": 1533,
+  "sha256": "22c99147fa285dc383790c6adbc94c4b9345972edc522565a9c44feacfb3b5a1",
+  "members": {
+    "environment/public_cases.json": {
+      "sha256": "ad632927ea048abb760fa3b9c8d78048053fafd0c555003ec5b764e5d71440ef",
+      "bytes": 3284,
+      "paths": [
+        "environment/public_cases.json",
+        "tests/runtime/public_cases.json"
+      ]
+    },
+    "tests/private_cases.json": {
+      "sha256": "6697eecc5fd821d5711e1bb469fcfda317f425de94f50e5aa3d2e97238653482",
+      "bytes": 2599,
+      "paths": [
+        "tests/private_cases.json"
+      ]
+    }
+  }
+}

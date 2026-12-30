@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = [{ source = "/submission", destination = "submission-00" }, { source = "/logs/artifacts", destination = "excluded-implicit-artifacts", exclude = ["*"] }]
+
+[task]
+name = "rsi-challenge/D-SC02"
+version = "0.1.0"
+authors = []
+keywords = ["forecasting", "air-quality", "real-data"]
+
+[metadata]
+author_name = "RSI Challenge"
+author_email = ""
+difficulty = "unknown"
+category = "machine-learning"
+tags = ["cpu", "forecasting", "real-data"]
+
+[agent]
+timeout_sec = 6000.0
+network_mode = "no-network"
+
+[verifier]
+artifacts = [{ source = "/submission", destination = "submission" }, { source = "/logs/artifacts", exclude = ["*"] }]
+timeout_sec = 1200.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 8
+memory_mb = 8192
+storage_mb = 8192
+gpus = 0
+
+[environment]
+build_timeout_sec = 1200.0
+network_mode = "no-network"
+cpus = 8
+memory_mb = 8192
+storage_mb = 8192
+gpus = 0

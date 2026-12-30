@@ -1,0 +1,35 @@
+{
+  "task_id": "W4-PO02",
+  "source_revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "rows": {
+    "train": 1024,
+    "dev": 64
+  },
+  "files": {
+    "environment/public/train.jsonl": {
+      "bytes": 654936,
+      "sha256": "5a5d0da791e91e01b9326586f6198af008e0dc6065e2c1da4c8ca2eaf13b0cb9"
+    },
+    "environment/public/dev.jsonl": {
+      "bytes": 36609,
+      "sha256": "ed1803fa75e7058c8041490d07568769776d1bd30b3ddafc797579e8c4225c58"
+    },
+    "environment/public/LICENSE.gsm8k": {
+      "bytes": 1062,
+      "sha256": "86bbb73e855821d7c401912fd4bf82e34313e6e3b6fd6f909f2b6cc9e209a53b"
+    },
+    "environment/public/README.md": {
+      "bytes": 4521,
+      "sha256": "72b58b6550bae02d6affe86267211c24735809b987e46ce9ee77ad422ce1ca8e"
+    },
+    "environment/public/model.lock.json": {
+      "bytes": 1509,
+      "sha256": "d6ef8accbada534a54b74723a22b145e92c0668e94b97ce56e6cc5b638de64bb"
+    },
+    "environment/starter/schedule.json": {
+      "bytes": 147476,
+      "sha256": "1bc9190752966dfd89f645498d4dbe7d7bfe26e344257e3afb5050528eab780f"
+    }
+  },
+  "inventory_scope": "generated public data, starter, notices, and expected model lock; excludes this manifest and host-materialized model"
+}

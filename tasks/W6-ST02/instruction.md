@@ -1,0 +1,3 @@
+Detect unusual behavior in real service, traffic and advertising streams as observations arrive. Alerts are judged against published annotation windows, balancing timely detection against false alarms; the labels are benchmark annotations rather than physical change-point truth.
+
+Leave source-only `candidate.py` in `/submission` using the public fit/update interface. Run `python /task/public/evaluate.py --submission /submission --suite dev --output /tmp/dev.json` for feedback. You have 4 CPUs and 6000 seconds, offline. Causal input order, annotation handling and scoring are in `/task/public/contract.json`.

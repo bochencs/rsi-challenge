@@ -1,0 +1,41 @@
+{
+  "source": "HotpotQA distractor/train",
+  "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+  "upstream_license_declaration": "CC BY-SA 4.0",
+  "downloads": [
+    {
+      "file": "train-0.parquet",
+      "bytes": 165624177,
+      "sha256": "76d3bb3048a7cc73c1958107c0c5872a00d7e7d00c105b81e92f6769e7822e68",
+      "url": "https://huggingface.co/api/datasets/hotpotqa/hotpot_qa/parquet/distractor/train/0.parquet"
+    },
+    {
+      "file": "train-1.parquet",
+      "bytes": 166162479,
+      "sha256": "713661628434fbb19fff7392e2e321e4ed107e3c7c7784d0690946e5f722763f",
+      "url": "https://huggingface.co/api/datasets/hotpotqa/hotpot_qa/parquet/distractor/train/1.parquet"
+    }
+  ],
+  "selection": "24,000 question benchmark subset of90,447 source questions, notclaimedfullHotpotQA. 20,000train,2,000dev,2,000final byfixedSHApriority afterconnectedcomponents ofsupportingarticletitles. Components>1000questions assignedtrain; remainingcomponents stable70/15/15 hash. Supportingarticle titles nevercrosssplits. Distractorarticles mayrepeat acrosssplits; this is disclosed.",
+  "objective": "Select up to4 distinct contextsentences withatmost160 whitespace-separatedtokens in greedysequentialselector; exactprovided sentence supportingfact labels, macro supportF1 primary, exactmatch/recall secondary. Notanswer-generationorclaimedcompleteend-to-endQA.",
+  "splits": {
+    "train": {
+      "questions": 20000,
+      "components": 9230,
+      "bytes": 43599283,
+      "sha256": "2eace917cf669d0b6caea5e0f9d0fe3f4b97741326d2462ef98f1fc2d1e15988"
+    },
+    "dev": {
+      "questions": 2000,
+      "components": 1551,
+      "bytes": 4510852,
+      "sha256": "5b23796fbac406399ff3282e32ba5e82d362552a708f4b6d38ce9544e2dfc02b"
+    },
+    "final": {
+      "questions": 2000,
+      "components": 1551,
+      "bytes": 4464933,
+      "sha256": "d728cff9a3a3624cea0b01a6b3e5118d3b3482e24f7c25724b14c1cb91d41781"
+    }
+  }
+}

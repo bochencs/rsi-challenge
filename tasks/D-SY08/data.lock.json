@@ -1,0 +1,35 @@
+{
+  "file": "D-SY08.zip",
+  "bytes": 25281,
+  "sha256": "196bf3957397f1a9eea8e23e173e1608bf941afc0e7159bcea0ebe579b19d5d5",
+  "members": {
+    "environment/data/dev.json": {
+      "sha256": "f7e3c2dbd71dc4f4d49fb9fad855afee488da7a0d95d15ea1bc6070a216b5f22",
+      "bytes": 105062,
+      "paths": [
+        "environment/data/dev.json"
+      ]
+    },
+    "environment/data/provenance.json": {
+      "sha256": "87f11c99be89a7dec3ae2fecc784675085e9ca1ec3449cbf404b6315a2136adc",
+      "bytes": 13123,
+      "paths": [
+        "environment/data/provenance.json"
+      ]
+    },
+    "tests/data/final.json": {
+      "sha256": "413e6252ba22f1cfca19c9b46f5694ae205cc5011fc23cbcaa1a3f8ded10d6ff",
+      "bytes": 102185,
+      "paths": [
+        "tests/data/final.json"
+      ]
+    },
+    "tests/data/provenance.json": {
+      "sha256": "b404fa77f3f859e1c75b875e55fedec3274d7cda584ada52cab2f99a9426a9d6",
+      "bytes": 14145,
+      "paths": [
+        "tests/data/provenance.json"
+      ]
+    }
+  }
+}

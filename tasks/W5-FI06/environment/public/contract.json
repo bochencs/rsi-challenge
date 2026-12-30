@@ -1,0 +1,31 @@
+{
+  "task_id": "W5-FI06",
+  "title": "Credit risk under verifiable label selection",
+  "nature": "Realborrowerdefaultlabels plus explicitlysemisyntheticMARtraininglabelmask. No counterfactualnever-fundeddefaultlabels.",
+  "requirements": {
+    "REQ-01": "Source-only candidate.py plus local.py helpers under /submission. No pickle/executable/model downloads/lookup tables. Candidate code is imported only in the supplied droppedUID/chroot numericIPCworker, not scorer parent. Fresh fit for each suite, no future targets. Trusted parent owns data/reward. Candidate sees legal training data and current inference features only.",
+    "REQ-07": "Harbor0.23single-step,6000-secondagent,separate1200-secondverifier,4CPU/32768MB/noGPU/offline. One1050-secondcandidate lifecycle includes import,freshfit,inference,transport,cleanup. Reuse supplied CPUworker template and dataprotocol without weakening isolation. No candidate code in parent, no hiddendata inside workerroot, no privatepath read or rewardwrite. Missingassets/runtime/cleanupfailures=infra/nullscore; valid poorbehavior honest numericalscore; no solver/difficultymeasurement.",
+    "REQ-08": "Retain exact source URLs, downloaded per-fileSHA/bytes, original notices, actual construction hashes/counts and execution receipts. No success invented. Market data are one exchange/two crypto assets, not universal markets; no redistribution-clearance claim. Credit defaults are factual for original borrower cohort, not counterfactual never-fundedapplicants. Controlled assumptions explicitly labelled.",
+    "REQ-02": "RealUCIDefaultofcreditcardclients30,000Taiwanborrowers,23features/originalnextmonthdefaultY, suppliedactualZIPxls andmetadataSHA. FeatureorderoriginalX1..X23 includinglimit,sex,education,marriage,age,repaymentstatus,bills/payments; excludeID/target. All sourcevalues preserved inclnegativebills/unusualcategorycodes, no arbitraryfilter/imputation. SortallrowsbySHA256(ASCII W5-FI06/split/v1:+decimalID); first18000train,next6000dev,last6000final. Allactualdefaultsareobservedintheoriginalborrowercohort, not inferredforrejectedpeople.",
+    "REQ-03": "Explicitsemisyntheticlabelselectiononlywithintrainingoriginalborrowers: z=(log1p(LIMIT_BAL)-11)/1.2; p=.1+.8*sigmoid(.6*z-.8*PAY_0-.02*(AGE-35)). DrawindependentU fromfixedprivateauthorseedHMAC-SHA256(ID), mask=U<p; noYusedinselection. Positivityp\u2208(.1,.9); publicformulaandperrowpropensityknown. PublictrainhasallX,observedmask,propensity and y=-1forunobserved; originalunobservedtrainlabels+seedstayauthor-only. Dev/finalusefactualoriginalYwithoutselection. LabelselectioniscontrolledMARcovariatebias, notclaimaboutreallenderapprovalmechanism.",
+    "REQ-04": "fit(Xtrain,y_observed,observed_mask,propensity,feature_names,seed=1729) returnmodel; predict(X) finitefloat64shape(n,) probability[0,1]. Trainusesonlyselectedfactuallabels andallunlabelledfeatures/knownp; method mayIPW,semisupervised,calibration,etc, nofixedrecipes. Canonicalfitreceivespublictrainonlyinbothsuites; devmayguideglobalchoices butnotpassedtofit. Candidate code maynotreadprivate/unobservedfulltruth. Sourceonly freshfit withsameisolation.",
+    "REQ-05": "NativeBrierscore=mean((probability-originalY)**2) over6000allheldoutborrowers; reward=-Brier, units probabilitysquared, maximize. No policyvalueorLLMjudge. Allheldoutcohortlabelsfactual; no fabricatednever-fundedoutcomes. AlsoAUROC/loglossclippedp[1e-15,1-1e-15] and calibrationbins diagnostics, notadditionalgates. Constantprobability legalandhasthehonestscore; malformedshape/nonfinite/outofrange invalid,missingruntimeinfra/null.",
+    "REQ-06": "NPZpublictrain X(float64(n,23)),y(int64,-1whenunobserved),observed(bool),propensity(float64); dev/final X,yoriginal. Publicfeature_names/sourcecard preserveoriginalcolumnnames andknownselectionformula. Builderreadlockedtrustedxls author-only usingpandas+xlrd2.0.1, noxls atcandidateruntime. PublicdevCLI python /task/public/evaluate.py --submission /submission --suite dev --output /tmp/dev.json. No falsechronological/approval/generalpopulationinterpretation."
+  },
+  "source": {
+    "source": "UCI Default of credit card clients",
+    "source_id": 350,
+    "archive_url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+    "files": {
+      "default-credit.zip": {
+        "bytes": 5539494,
+        "sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602"
+      },
+      "uci-metadata.json": {
+        "bytes": 7253,
+        "sha256": "b92ff7a69d5b65179f61f0b01c456dc6cf69e783fbd02eb2be0a014abce1ad2b"
+      }
+    },
+    "license": "CC BY4.0 per UCI metadata; attribution required; factual defaults are observed for original borrower cohort, not counterfactual rejected applicants."
+  }
+}

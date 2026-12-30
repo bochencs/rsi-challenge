@@ -1,0 +1,42 @@
+{
+  "file": "W6-SC03.zip",
+  "bytes": 50030844,
+  "sha256": "6591cbf6aa03d149784772dce967bdcb7803640fa74da4f24537b39b8f89abc4",
+  "members": {
+    "environment/data/dev.npz": {
+      "sha256": "57ba8c28f3a9211e90b4006250f9e1b193cd05aa51ad022bc51acec6e8622507",
+      "bytes": 2873181,
+      "paths": [
+        "environment/data/dev.npz"
+      ]
+    },
+    "environment/data/manifest.json": {
+      "sha256": "964b0c6ae4506180955d4c9085a5850219b6a3f9943ef88df37089f2cef1828e",
+      "bytes": 2003,
+      "paths": [
+        "environment/data/manifest.json"
+      ]
+    },
+    "environment/data/train.npz": {
+      "sha256": "ddb93b8e919817b59bc7d9b6beac34fc7b6107829ab7939bd4e3781735cf207b",
+      "bytes": 19179538,
+      "paths": [
+        "environment/data/train.npz"
+      ]
+    },
+    "tests/data/fit.npz": {
+      "sha256": "49d54d94f81ec390b89ef24cfbd139575f3663d8c5b203143547516279dd2af4",
+      "bytes": 22052190,
+      "paths": [
+        "tests/data/fit.npz"
+      ]
+    },
+    "tests/private/final.npz": {
+      "sha256": "e2dfe6d228d8d72a473c3cec65fdb2403c3f8a90b2390e8af200b17acdd8ad42",
+      "bytes": 5924426,
+      "paths": [
+        "tests/private/final.npz"
+      ]
+    }
+  }
+}
